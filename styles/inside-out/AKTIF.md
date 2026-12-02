@@ -44,8 +44,15 @@ Caption sudah membawa informasinya — teks layar yang mengulang caption harus d
 
 ## 5. Hook 3 detik pertama
 Detik 0–3 memuat tiga hal sekaligus: **angka/nama**, **janji hasil**, **tekanan ke penonton**.
-Contoh yang dipakai: "Empat bersaudara dapat modal yang sama persis" → langsung grafik 4 batang + tombol
-"kamu yang mana?".
+Contoh: "Empat bersaudara dapat modal yang sama persis" → 4 pria + 4 lembar uang + tanda "=" sudah di layar
+di detik 0, lalu "kamu yang mana?" muncul di detik berikutnya.
+
+**Hook visual:** pada detik 0–1, angka atau benda besar sudah ada di layar **sebelum suara mulai**
+(`lead` 0,45 s) — bukan layar kosong, bukan fade-in lambat. Nilai dan label besar yang menyampaikan hook
+(angka di judul, uang, barang) ditaruh tanpa animasi masuk; yang boleh muncul belakangan hanya tambahan.
+`main.js` sengaja tidak lagi fade-in dari hitam supaya frame 0 tidak pernah kosong.
+Cek: `node tools/capture.mjs frames review/hook "0,0.5,1,2"` — keempat frame harus berisi sesuatu yang
+konkret (angka, nama, atau benda besar).
 
 ## 6. Tahan penonton di tengah
 Di sekitar 40–50% durasi, taruh **pertanyaan yang belum dijawab** ("Koperasi bertanya, kalau sapinya sakit

@@ -7,21 +7,31 @@ Same contract as scripts/voice.py (one line = one cut; lines are grouped into wh
 spoken in ONE pass so the intonation flows), except the word timings come from edge-tts WordBoundary instead of
 Whisper — so no English-only model is involved and words.py is not needed.
 
-script.json: { "voice": "id-ID-ArdiNeural", "speed": 1.0, "lead": 0.5, "outro": 1.0, "gap": 0.3, "lines": [...] }
+script.json: { "voice": "id-ID-ArdiNeural", "speed": 1.0, "pitch": 0, "lead": 0.5, "outro": 1.0, "gap": 0.3, "lines": [...] }
+
+"voice", "speed" and "pitch" are RECORDS of what was used, not a choice: speed is randomised 1.05-1.15 and pitch
+-6..+6 Hz on every run so no two videos sound the same; they are written back to script.json. Pin with
+--voice / --speed / --pitch. A line may carry "pre": 0.3 for a short pause before it (e.g. before a key number).
+Word count: warns above 110 (too long for 35-50 s) and below 90 (too short); the target is 90-110.
 """
-import argparse, asyncio, json, re, subprocess, sys, tempfile
+import argparse, asyncio, json, random, re, subprocess, sys, tempfile
 from pathlib import Path
 
 import numpy as np
 from scipy.io import wavfile
 
+# Male Indonesian voice only: Gadis (id-ID-GadisNeural) was tried and sounds bad on this channel.
+VOICES = ['id-ID-ArdiNeural']
+MAX_WORDS = 110             # 35-50 s including lead/gap/outro at speed ~1.1 (90 is the floor)
+MIN_WORDS = 90
+
 SR = 24000
 norm = lambda w: re.sub(r'[^a-z0-9]+', '', w.lower())
 
 
-async def _say(text, voice, rate):
+async def _say(text, voice, rate, pitch):
     import edge_tts
-    c = edge_tts.Communicate(text, voice, rate=rate, boundary='WordBoundary')
+    c = edge_tts.Communicate(text, voice, rate=rate, pitch=pitch, boundary='WordBoundary')
     audio, words = bytearray(), []
     async for ch in c.stream():
         if ch['type'] == 'audio':
@@ -32,8 +42,8 @@ async def _say(text, voice, rate):
     return bytes(audio), words
 
 
-def say(text, voice, rate):
-    mp3, words = asyncio.run(_say(text, voice, rate))
+def say(text, voice, rate, pitch):
+    mp3, words = asyncio.run(_say(text, voice, rate, pitch))
     with tempfile.NamedTemporaryFile(suffix='.mp3', delete=False) as f:
         f.write(mp3); tmp = f.name
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', tmp, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'],
@@ -82,7 +92,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('project', nargs='?')
     ap.add_argument('--list', nargs='?', const='', default=None)
-    ap.add_argument('--voice'); ap.add_argument('--speed', type=float)
+    ap.add_argument('--voice'); ap.add_argument('--speed', type=float); ap.add_argument('--pitch', type=float)
     a = ap.parse_args()
 
     if a.list is not None:
@@ -95,9 +105,28 @@ def main():
 
     P = Path(a.project)
     S = json.loads((P / 'script.json').read_text())
-    voice = a.voice or S.get('voice', 'id-ID-ArdiNeural')
-    speed = a.speed or S.get('speed', 1.0)
+
+    # voice: rotate only across VOICES (one entry = always Ardi)
+    # speed / pitch: randomised every run so no two videos sound the same. Pin with --voice / --speed / --pitch.
+    voice = a.voice or VOICES[0]
+    speed = a.speed or round(round(random.uniform(1.05, 1.15) / 0.05) * 0.05, 2)
+    pitch = float(a.pitch) if a.pitch is not None else round(random.uniform(-6, 6))
+    pitch = max(-6.0, min(6.0, pitch))
+    if S.get('voice') != voice or S.get('speed') != speed or S.get('pitch') != pitch:
+        S['voice'], S['speed'], S['pitch'] = voice, speed, pitch
+        (P / 'script.json').write_text(json.dumps(S, ensure_ascii=False, indent=1) + '\n')
+        print(f'script.json: voice={voice} speed={speed} pitch={pitch:+.0f}Hz (ditulis balik)')
+    nw = sum(len(ln['text'].split()) for ln in S['lines'])
+    # 2.27 words/s at speed 1.0, measured on example-panjang (297 words / 118.97 s at x1.1)
+    print(f'{nw} kata ~ {nw / (2.27 * speed):.0f} detik (target 35-50 s = 90-110 kata)')
+    if nw > MAX_WORDS:
+        print(f'PERINGATAN: {nw} kata, di atas {MAX_WORDS}. Kalau user tidak minta video panjang, pangkas dulu '
+              '(jangan turunkan speed untuk mengakali).', file=sys.stderr)
+    elif nw < MIN_WORDS:
+        print(f'PERINGATAN: {nw} kata, di bawah {MIN_WORDS}. Tambah satu detail atau satu baris; '
+              'video akan terasa kosong.', file=sys.stderr)
     rate = f'{round((speed - 1) * 100):+d}%'
+    pitch_s = f'{pitch:+.0f}Hz'
 
     groups, cur = [], []
     for i, ln in enumerate(S['lines']):
@@ -111,21 +140,36 @@ def main():
     words = []
 
     for g in groups:
-        text = ' '.join(S['lines'][i]['text'] for i in g)
-        x, heard = say(text, voice, rate)
-        n = len(x) / SR
-        toks = [(w, i) for i in g for w in S['lines'][i]['text'].split() if norm(w)]
-        times = align([w for w, _ in toks], heard, n)
-        for (w, i), (s, e) in zip(toks, times):
-            words.append({'w': w, 'line': i, 's': round(t + s, 3), 'e': round(t + e, 3)})
+        # split the sentence where a line asks for a pause ("pre": 0.3), speak each part separately
+        subs, sub, pre = [], [], 0.0
         for i in g:
-            ws = [w for w in words if w['line'] == i]
-            lines[i] = {'i': i, 'text': S['lines'][i]['text'],
-                        'start': round(ws[0]['s'], 3), 'end': round(ws[-1]['e'], 3)}
-            print(f'{i:2d} {lines[i]["start"]:6.2f}-{lines[i]["end"]:6.2f}  {S["lines"][i]["text"]}', flush=True)
+            p = float(S['lines'][i].get('pre', 0) or 0)
+            if p > 0:
+                if sub: subs.append((sub, pre))
+                sub, pre = [i], p
+            else:
+                sub.append(i)
+        subs.append((sub, pre))
+        for sg, pre in subs:
+            if pre > 0:
+                out.append(np.zeros(int(pre * SR))); t += pre
+            text = ' '.join(S['lines'][i]['text'] for i in sg)
+            x, heard = say(text, voice, rate, pitch_s)
+            n = len(x) / SR
+            toks = [(w, i) for i in sg for w in S['lines'][i]['text'].split() if norm(w)]
+            times = align([w for w, _ in toks], heard, n)
+            for (w, i), (s, e) in zip(toks, times):
+                words.append({'w': w, 'line': i, 's': round(t + s, 3), 'e': round(t + e, 3)})
+            for i in sg:
+                ws = [w for w in words if w['line'] == i]
+                lines[i] = {'i': i, 'text': S['lines'][i]['text'],
+                            'start': round(ws[0]['s'], 3), 'end': round(ws[-1]['e'], 3)}
+                print(f'{i:2d} {lines[i]["start"]:6.2f}-{lines[i]["end"]:6.2f}  {S["lines"][i]["text"]}', flush=True)
+            out.append(x)
+            t += n
         gap = np.zeros(int(float(S['lines'][g[-1]].get('gap', S.get('gap', 0.3))) * SR))
-        out += [x, gap]
-        t += (len(x) + len(gap)) / SR
+        out.append(gap)
+        t += len(gap) / SR
 
     out.append(np.zeros(int(float(S.get('outro', 1.0)) * SR)))
     y = np.concatenate(out)
@@ -134,10 +178,10 @@ def main():
     wavfile.write(P / 'data/narration.wav', SR, (y * 32767).astype(np.int16))
     dur = len(y) / SR
     (P / 'data/lines.json').write_text(json.dumps({'duration': round(dur, 3), 'voice': voice, 'speed': speed,
-                                                   'lines': lines}, indent=1))
+                                                   'pitch': pitch, 'lines': lines}, indent=1))
     (P / 'data/words.json').write_text(json.dumps(words, indent=1))
     (P / 'data/words.txt').write_text('\n'.join(f"{w['s']:7.2f} {w['e']:7.2f}  L{w['line']:<2d} {w['w']}" for w in words))
-    print(f'data/narration.wav ({dur:.2f} s, {voice} x{speed}) + data/lines.json + data/words.json ({len(words)} words)')
+    print(f'data/narration.wav ({dur:.2f} s, {voice} x{speed} {pitch_s}) + data/lines.json + data/words.json ({len(words)} words)')
 
 
 if __name__ == '__main__':

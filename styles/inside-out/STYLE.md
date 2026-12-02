@@ -1,97 +1,111 @@
-# Inside Out: flat 2D "What happens if…?" shorts, 9:16
+# Inside Out: shorts flat 2D "Kalau… gimana?", 9:16
 
-Curious, slightly shocking, satisfying. A simple flat hero, x-ray cutaways into the body, organs and props as clean
-vector shapes, bold 1-3 word captions with one yellow word, and a cut every 1-3 seconds with the camera always moving.
-Example to study and copy: `example/` = **WHAT IF YOU SWALLOW GUM?** (30 s, 11 shots). Style sheet: `style-sheet.png`.
+Ingin tahu, sedikit bikin kaget, memuaskan. Pahlawan flat sederhana, potongan x-ray ke dalam tubuh, organ dan
+properti sebagai bentuk vektor bersih, caption tebal 1-3 kata dengan satu kata kuning, dan cut tiap 1-3 detik
+dengan kamera yang selalu bergerak.
+Contoh default untuk dipelajari dan disalin: `example-aktif/` = **KENAPA HARGA BERAKHIRAN SEMBILAN** (36 s, 13 shot,
+struktur `tanya`, penutup `loop`). Video panjang: `example-panjang/` = **EMPAT SAUDARA** (1:59).
+`example/` = contoh minimal upstream (KALAU KAMU MENELAN PERMEN KARET, 30 s, tanpa narasi).
+Style sheet: `style-sheet.png`.
 
-## 1. The look (rules from the sheet: do not break them)
-- **Flat shapes only.** No gradients, textures or realistic lighting. Depth comes from flat darker/lighter tones of the
-  same colour (shirt shade, organ highlight), never from blur or glow.
-- **Palette:** skin `#E8B89A` · organ pink `#E57A8A` · danger red `#D62839` · x-ray cyan `#4FD1E8` · highlight yellow
-  `#FFD43B` · background `#F4F1EA`, plus ink `#1A1A1E` and the derived shades in `lib.js` `C`.
-- **X-ray cyan is only for inside-the-body views** (skeleton, x-ray film background, gut glow). **Red marks danger or the
-  problem** (X, warning, blockage ring, stopwatch hand). **Yellow is the one keyword per caption**, impact bursts and acid.
-- **One visual mode per shot.** X-ray means the whole body is x-ray (arms, neck, legs), only the head stays normal.
-- Characters are minimal and friendly: round head, dot eyes with a highlight, simple tee and pants, expressive brows and
-  mouth. They react on the beat (gulp, shock, smirk, finger wag) and may look at the camera on the twist ending.
-- Mood: curious, slightly shocking, satisfying. Accurate science, no gore, no injury on screen.
+## 1. Tampilan (aturan dari sheet: jangan dilanggar)
+- **Hanya bentuk flat.** Tanpa gradien, tekstur, atau pencahayaan realistis. Kedalaman datang dari tone flat yang
+  lebih gelap/terang dari warna yang sama (bayangan baju, highlight organ), bukan dari blur atau glow.
+- **Palet:** kulit `#E8B89A` · organ pink `#E57A8A` · bahaya merah `#D62839` · x-ray cyan `#4FD1E8` · highlight
+  kuning `#FFD43B` · latar `#F4F1EA`, plus tinta `#1A1A1E` dan turunan shade di `lib.js` `C`.
+- **X-ray cyan hanya untuk tampilan di dalam tubuh** (tengkorak, latar film x-ray, cahaya usus). **Merah menandai
+  bahaya atau masalah** (X, peringatan, cincin penyumbatan, jarum stopwatch). **Kuning adalah satu kata kunci per
+  caption**, ledakan dampak, dan asam.
+- **Satu mode visual per shot.** X-ray berarti seluruh tubuh adalah x-ray (lengan, leher, kaki), hanya kepala yang
+  tetap normal.
+- Karakter minimal dan ramah: kepala bulat, mata titik dengan highlight, kaos dan celana sederhana, alis dan mulut
+  ekspresif. Mereka bereaksi tepat di ketukan (menelan, kaget, menyeringai, mengacungkan jari) dan boleh menatap
+  kamera di akhir twist.
+- Mood: ingin tahu, sedikit bikin kaget, memuaskan. Sains akurat, tanpa gore, tanpa cedera di layar.
 
 ## 2. Format
-- **1080x1920, 30 fps, 25-45 s.** Lead silence 0.45 s, outro 0.9 s (they're in `script.json`).
-- **Story shape:** hook question (hero + the thing) → x-ray: where it goes → close-up of what happens → the key fact →
-  myth busted (red X) → what really happens → time passes → **twist: "but if you…"** (danger, red) → the hero's punchy
-  last line to camera (loops back to the hook).
-- **One line = one shot = one cut**, and a sentence usually spans 2-3 lines (`"It slides down your throat and lands
-  right in your stomach,"` / `"where strong acid gets to work on it."`). The voice speaks each sentence in one pass, so
-  it sounds natural, and the cuts are found at the pauses inside it. Shots are 1.5-3.5 s; split a line that runs longer. Every cut gets a punch-in + a brief
-  white flash + a whoosh (automatic in `main.js`; add the whoosh cue yourself).
-- **Narration:** conversational, like explaining to a friend: flowing sentences with connecting words, never a list of
-  caption-like fragments. Kokoro `am_michael` x1.0 (or `am_puck` for playful, `af_heart` for a warm female voice). Calm, curious,
-  matter-of-fact. Numbers spelled as said.
+- **1080x1920, 30 fps, default 35–50 s** (90–110 kata). Jeda awal 0,45 s, outro 1,0 s (ada di `script.json`).
+- **Bentuk cerita:** pertanyaan hook (pahlawan + bendanya) → x-ray: ke mana bendanya pergi → close-up apa yang
+  terjadi → fakta kunci → mitos dibantah (X merah) → apa yang sebenarnya terjadi → waktu berlalu → **twist:
+  "tapi kalau kamu…"** (bahaya, merah) → kalimat pamungkas pahlawan ke kamera (menyambung ke hook).
+  Lima kerangka alternatif ada di `NASKAH.md` bagian 4 — pilih satu, jangan pakai yang sama dua video berturut-turut.
+- **Satu baris = satu shot = satu cut**, dan satu kalimat biasanya membentang 2-3 baris (`"It slides down your throat and lands
+  right in your stomach,"` / `"where strong acid gets to work on it."`). Suara mengucapkan tiap kalimat dalam satu
+  tarikan, jadi terdengar natural, dan cut ditemukan di jeda di dalamnya. Shot 1,5-3,5 s; pecah baris yang lebih
+  panjang. Setiap cut dapat punch-in + kilatan putih singkat + whoosh (otomatis di `main.js`; tambahkan cue
+  whoosh sendiri).
+- **Narasi:** percakapan, seperti menjelaskan ke teman: kalimat mengalir dengan kata penghubung, bukan daftar
+  pecahan caption. `id-ID-ArdiNeural` dengan speed 1,05–1,15 dan pitch −6..+6 Hz (`voice_id.py` yang mengacak dan
+  mencatatnya di `script.json`). Tenang, ingin tahu, apa adanya. Angka dieja seperti diucapkan.
+  Aturan lengkap: `NASKAH.md`.
 
-## 3. Captions
-`script.json` line: `{ "text": "Stuck for seven years? Total myth.", "caps": "STUCK 7 *YEARS? | TOTAL *MYTH" }`
-- `|` splits the line into caption chunks; `*` marks the ONE yellow word of each chunk. 1-3 words per chunk.
-- A chunk appears when its first word is spoken (matched by spelling, else by word count), pops in (0.2 s overshoot), and
-  stays until the next chunk. Inter Black 150 px, white, ink outline 30 px + drop, centred at y 1400 (`CAP` in captions.js).
-- Caps may differ from the spoken words ("7" for "seven") but should start with the same word as the spoken chunk.
-- Without `caps`, lines are auto-chunked (2-3 words, longest word yellow): fine for drafts, write caps for the final.
+## 3. Caption
+Baris `script.json`: `{ "text": "Stuck for seven years? Total myth.", "caps": "STUCK 7 *YEARS? | TOTAL *MYTH" }`
+- `|` memisahkan baris menjadi potongan caption; `*` menandai SATU kata kuning per potongan. 1-3 kata per potongan.
+- Potongan muncul saat kata pertamanya diucapkan (dicocokkan per ejaan, kalau tidak per jumlah kata), muncul dengan
+  pop (overshoot 0,2 s), dan bertahan sampai potongan berikutnya. Inter Black 150 px, putih, outline tinta 30 px +
+  drop, di tengah y 1400 (`CAP` di captions.js).
+- Caps boleh berbeda dari kata yang diucapkan ("7" untuk "tujuh") tapi harus mulai dengan kata yang sama dengan
+  potongan yang diucapkan.
+- Tanpa `caps`, baris dipecah otomatis (2-3 kata, kata terpanjang kuning): cukup untuk draf, tulis caps untuk final.
 
-## 4. Engine map (`example/`)
-| file | gives you |
+## 4. Peta engine (folder `example*/` mana pun)
+| file | memberi kamu |
 |---|---|
-| `script.json` | title, voice, speed, lead, outro, gap, music (`bed`·`none`·`audio/x.mp3`), sources, lines `{text, caps, gap}` |
-| `src/shots.js` | **the per-video file**: the shot list + sound cues |
-| `src/core/kit.js` | the component zoo (below) |
-| `src/core/lib.js` | `W H FPS`, palette `C`, `clamp lerp seg eo eio eob rnd`, `rr circle ell line fillAll bigText` |
-| `src/core/timing.js` | `L(i)` line start, `Le(i)` line end, `Wd(word, line)` word start (prefix match, throws if missing), `T.dur` |
-| `src/core/captions.js` | caption chunking + drawing (`CAP` = position/size) |
-| `src/main.js` | boot, camera (punch-in + slow push), cut flash, fades, `window.OP` for capture |
+| `script.json` | judul, suara, speed, lead, outro, gap, musik (`bed`·`none`·`audio/x.mp3`), structure, closing, sources, baris `{text, caps, gap}` |
+| `src/shots.js` | **file per video**: daftar shot + cue suara |
+| `src/core/kit.js` | kebun komponen (di bawah) |
+| `src/core/lib.js` | `W H FPS`, palet `C`, `clamp lerp seg eo eio eob rnd`, `rr circle ell line fillAll bigText` |
+| `src/core/timing.js` | `L(i)` awal baris, `Le(i)` akhir baris, `Wd(word, line)` awal kata (cocokkan prefix, melempar kalau tidak ada), `T.dur` |
+| `src/core/captions.js` | pemecahan + penggambaran caption (`CAP` = posisi/ukuran) |
+| `src/main.js` | boot, kamera (punch-in + push pelan), kilatan cut, fade, `window.OP` untuk capture |
 | `tools/capture.mjs` | `check` · `cues` · `sheet` · `frames` · `video [start end] [--draft]` · `preview` |
-| `tools/mix.py` | voice + music bed (ducked) + procedural effects → `data/mix.wav` |
+| `tools/mix.py` | suara + musik bed (ducked) + efek prosedural → `data/mix.wav` |
 | `data/` | `lines.json`, `words.json` (timing), `narration.wav`, `cues.json`, `mix.wav` |
 
-## 5. The component zoo (`kit.js`, `import * as K`)
-**Hero** `K.man({ x, y, s, arm, armL, finger, eyes, mouth, chew, brow, smirk, frown, look, xray, pulse, holding, inside })`
-- origin = chest centre; at `s: 1` he is ~1100 px tall (head top ≈ -480, feet ≈ +620). Close-up: `s: 1.6-2.0`, y 1150-1300.
-- `arm`: `K.ARM.down | mouth | point | wave | hip`, blend with `K.armPose(a, b, t)`. `finger`: angle (rad) shows a raised
-  index finger (wag with `Math.sin(lt * 11) * 0.35`).
-- `eyes`: `'n' | 'wide' | 'closed'` · `mouth`: `'smile' | 'smirk' | 'chew' | 'o' | 'flat' | 'grin'` · `brow` 0..1 raise.
-- `xray: true` turns the whole body into x-ray (skeleton, stomach), head stays normal. `pulse` 0..1 swells the stomach.
-- `holding: (x, y) => K.gum(x, y, 0.55)` draws a prop AT THE HAND (it follows the arm). `inside: [x, y, rot]` = a gum
-  inside the body in local coords; `K.foodAt(u)` walks mouth → throat → stomach (u 0..1).
-**Organs & props** `K.gum(x, y, s, rot, sx, sy)` · `K.stomach(x, y, s, pulse)` + `K.stomachTop(x, y, s)` · `K.heart(x, y, s, beat)`
-· `K.stopwatch(x, y, s, angle)` · `K.calendar(x, y, s, '7', 'YEARS', rot)` · `K.makeGut()` → `{ draw(), at(u) }` serpentine
-intestine · `K.gutTube(y, t)` straight gut close-up.
-**Graphics** `K.pill(text, x, y, size, bg, fg, scale)` · `K.tag(text, x, y, targetX, targetY, size, scale)` · `K.redX(x, y, s, alpha)`
-· `K.arrow(x, y, len, angle, alpha)` · `K.warning(x, y, s)` · `K.chomper(x, y, r, open, flip)` (enzymes) · `K.burst(x, y, s, a)`
-· `K.speedLines(x, y, a)` · `K.shockLines(x, y, r, a)` · `bigText(text, x, y, size, fill, rot, scale)` (e.g. "GULP!").
-**Backgrounds** `K.room()` (A, real world) · `K.xray(t)` (B, x-ray film + scan line) · `K.insideStomach(t, acid)` (C, macro).
-New topic = new components: add them to kit.js in the same look (flat fills, one darker shade, one light highlight, ink
-outlines only on graphics), document them here, and check them full size.
+## 5. Kebun komponen (`kit.js`, `import * as K`)
+**Pahlawan** `K.man({ x, y, s, arm, armL, finger, eyes, mouth, chew, brow, smirk, frown, look, xray, pulse, holding, inside })`
+- origin = pusat dada; pada `s: 1` tingginya ±1100 px (atas kepala ≈ -480, kaki ≈ +620). Close-up: `s: 1.6-2.0`, y 1150-1300.
+- `arm`: `K.ARM.down | mouth | point | wave | hip`, campur dengan `K.armPose(a, b, t)`. `finger`: sudut (rad) menunjukkan
+  jari telunjuk terangkat (goyangkan dengan `Math.sin(lt * 11) * 0.35`).
+- `eyes`: `'n' | 'wide' | 'closed'` · `mouth`: `'smile' | 'smirk' | 'chew' | 'o' | 'flat' | 'grin'` · `brow` 0..1 terangkat.
+- `xray: true` mengubah seluruh tubuh menjadi x-ray (tengkorak, lambung), kepala tetap normal. `pulse` 0..1 membesarkan lambung.
+- `holding: (x, y) => K.gum(x, y, 0.55)` menggambar properti DI TANGAN (mengikuti lengan). `inside: [x, y, rot]` = permen
+  di dalam tubuh dalam koordinat lokal; `K.foodAt(u)` berjalan mulut → tenggorokan → lambung (u 0..1).
+**Organ & properti** `K.gum(x, y, s, rot, sx, sy)` · `K.stomach(x, y, s, pulse)` + `K.stomachTop(x, y, s)` · `K.heart(x, y, s, beat)`
+· `K.stopwatch(x, y, s, angle)` · `K.calendar(x, y, s, '7', 'YEARS', rot)` · `K.makeGut()` → `{ draw(), at(u) }` usus
+berkelok · `K.gutTube(y, t)` close-up usus lurus.
+**Grafis** `K.pill(text, x, y, size, bg, fg, scale)` · `K.tag(text, x, y, targetX, targetY, size, scale)` · `K.redX(x, y, s, alpha)`
+· `K.arrow(x, y, len, angle, alpha)` · `K.warning(x, y, s)` · `K.chomper(x, y, r, open, flip)` (enzim) · `K.burst(x, y, s, a)`
+· `K.speedLines(x, y, a)` · `K.shockLines(x, y, r, a)` · `bigText(text, x, y, size, fill, rot, scale)` (mis. "GULP!").
+**Latar** `K.room()` (A, dunia nyata) · `K.xray(t)` (B, film x-ray + garis scan) · `K.insideStomach(t, acid)` (C, makro).
+Topik baru = komponen baru: tambahkan ke kit.js dengan tampilan yang sama (fill flat, satu shade lebih gelap, satu
+highlight terang, outline tinta hanya pada grafis), dokumentasikan di sini, dan cek ukuran penuh.
 
-## 6. A shot
+## 6. Sebuah shot
 ```js
-const st = cut(5), slam = Wd('myth', 5) - st - 0.05;          // cut just before line 5; the X lands on "myth"
-add({ id: 'S06', at: st, cam: [540, 800], zoom: 0.06, note: 'calendar drops, red X on "myth"',
-  draw(lt, d, t) {                                              // pure function of time: no state between frames
-    ctx.fillStyle = C.bg; ctx.fillRect(-300, -300, W + 600, H + 600);   // fill past the edges (the camera zooms)
+const st = cut(5), slam = Wd('myth', 5) - st - 0.05;          // cut tepat sebelum baris 5; X mendarat di "myth"
+add({ id: 'S06', at: st, cam: [540, 800], zoom: 0.06, note: 'kalender jatuh, X merah di "myth"',
+  draw(lt, d, t) {                                              // fungsi murni waktu: tanpa state antar frame
+    ctx.fillStyle = C.bg; ctx.fillRect(-300, -300, W + 600, H + 600);   // isi melewati tepi (kamera zoom)
     K.calendar(540, lerp(-400, 780, eob(seg(lt, 0, 0.45))), 1, '7', 'YEARS');
     if (lt > slam) K.redX(540, 780, lerp(1.9, 1, eo(seg(lt, slam, slam + 0.2))), 1);
   } });
 cue(st, 'whoosh'); cue(st + 0.4, 'thud'); cue(st + slam + 0.1, 'slam');
 ```
-`cam` = the point the camera pushes toward; `zoom` = how much it pushes over the shot (0.06 default, 0.3 = strong).
-Keep the hero and key objects between y 250 and 1250 so the caption (y 1250-1550) never covers them.
+`cam` = titik yang didorong kamera; `zoom` = seberapa kuat push sepanjang shot (0,06 default, 0,3 = kuat).
+Jaga pahlawan dan objek kunci di antara y 250 dan 1250 supaya caption (y 1250-1550) tidak menutupinya.
 
-**Sound cues** `cue(t, type, { gain, dur })`: `whoosh` (every cut) · `slide` (dur, something travelling) · `pop` (a label
-appears) · `plop` (lands in liquid) · `gulp` · `boing` (bounce, comedic beat) · `bubbles` (dur) · `sizzle` (dur, acid) ·
-`sparkle` (dur, dissolving / magic) · `thud` (something lands) · `slam` (the big X / impact) · `tock` (time passing,
-soft) · `zip` (fast exit) · `alarm` (dur, low danger pulse). All soft and rounded by design.
+**Cue suara** `cue(t, type, { gain, dur })`: `whoosh` (setiap cut) · `slide` (dur, sesuatu bergerak) · `pop` (label
+muncul) · `plop` (mendarat di cairan) · `gulp` · `boing` (pantulan, ketukan komedi) · `bubbles` (dur) · `sizzle`
+(dur, asam) · `sparkle` (dur, larut / sihir) · `thud` (sesuatu mendarat) · `slam` (X besar / dampak) · `tock`
+(waktu berlalu, lembut) · `zip` (keluar cepat) · `alarm` (dur, pulse bahaya rendah). Semua lembut dan bulat
+sesuai desain.
 
-## 7. QA pitfalls we've hit (check these first)
-- An x-ray body with normal shirt sleeves or skin arms → `xray: true` handles the whole body; never x-ray only part.
-- A prop floating where it will be, before the hand gets there → use `holding`, which follows the hand.
-- A moving object crossing a label or counter (the gum zipping through "DAY 3") → give moving things their own lane.
-- A caption landing a word early → put `caps` chunk boundaries on real spoken words; check `capture.mjs check` output.
-- Things hidden under the caption → keep key action above y 1250.
+## 7. Jebakan QA yang sudah pernah kena (cek ini dulu)
+- Tubuh x-ray dengan lengan baju atau lengan kulit normal → `xray: true` menangani seluruh tubuh; jangan x-ray sebagian.
+- Properti melayang di tempat tujuan sebelum tangan sampai → pakai `holding`, yang mengikuti tangan.
+- Objek bergerak menabrak label atau penghitung (permen melesat melewati "DAY 3") → beri benda bergerak jalurnya sendiri.
+- Caption mendarat satu kata lebih awal → taruh batas potongan `caps` di kata yang benar-benar diucapkan; cek output
+  `capture.mjs check`.
+- Benda tersembunyi di bawah caption → jaga aksi kunci di atas y 1250.

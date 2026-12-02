@@ -1,15 +1,19 @@
-# Script.json yang dipakai video contoh (Bahasa Indonesia, 1:59)
+# Script.json yang dipakai video contoh (Bahasa Indonesia)
 
-Ini isi asli `script.json` untuk video **Empat Saudara** — 35 baris, 118,97 detik, `id-ID-ArdiNeural` x1.1.
-Pakai sebagai cetakan: ganti isinya, jangan ubah bentuknya.
+Dua contoh: `example-aktif/` (Kenapa Harga Berakhiran Sembilan, 36 detik, default) dan `example-panjang/` (Empat Saudara,
+1:59, untuk video panjang). Bentuknya sama; pakai sebagai cetakan — ganti isinya, jangan ubah bentuknya.
+Timing di bawah berasal dari satu take rekaman; setelah narasi dibuat ulang, angkanya bergeser.
 
 ## Bentuk
 
 ```json
 {
   "title": "Empat Saudara Dapat Modal Sama, Hasilnya Beda Jauh",
+  "structure": "banding",
+  "closing": "tanya",
   "voice": "id-ID-ArdiNeural",
   "speed": 1.1,
+  "pitch": 0,
   "lead": 0.45,
   "outro": 1.0,
   "gap": 0.22,
@@ -18,13 +22,44 @@ Pakai sebagai cetakan: ganti isinya, jangan ubah bentuknya.
 }
 ```
 
-- `speed` 1.1–1.15 untuk narasi cepat khas Shorts. Jangan lewat 1.2, terdengar dikejar.
+- `structure` dan `closing` wajib, lihat `NASKAH.md` bagian 4 dan 6.
+- `voice`, `speed`, dan `pitch` **dicatat, bukan dipilih**: `voice_id.py` selalu memakai Ardi, mengacak
+  speed 1,05–1,15 dan pitch −6..+6 Hz tiap run, lalu menulis balik ke file. Nilai di atas hanya contoh
+  hasil run terakhir. Pin manual: `--speed 1.1 --pitch 0`.
 - `lead` 0.45 = jeda kosong sebelum kata pertama, supaya hook tidak nabrak di frame nol.
 - `gap` 0.22 = jeda antar kalimat; naikkan ke 0.35 kalau cerita butuh napas.
 - `lines` = satu baris satu shot. Kalimat penuh dipecah di koma, jadi 1 kalimat = 2–3 baris. Ini yang bikin layar berubah tiap 1,5–3 detik.
 - Jangan taruh tanda baca di akhir baris yang bukan akhir kalimat — `voice_id.py` memakai titik untuk mengelompokkan kalimat yang diucapkan dalam satu tarikan napas.
 
-## Isi video contoh (untuk dipelajari ritmenya)
+## Contoh default 36 detik: Kenapa Harga Berakhiran Sembilan (`example-aktif/`)
+
+```json
+{
+  "title": "Kenapa Begitu Banyak Harga Berakhiran Sembilan?",
+  "structure": "tanya",
+  "closing": "loop",
+  "lead": 0.45, "outro": 1.0, "gap": 0.22, "music": "bed",
+  "sources": ["Thomas, M. & Morwitz, V. (2005), 'Penny Wise and Pound Foolish: The Left-Digit Effect in Price Cognition', Journal of Consumer Research 32(1)"],
+  "lines": [
+    { "text": "Kenapa begitu banyak harga di toko berakhiran sembilan? Coba tebak dulu.", "caps": "HARGA *BERAKHIRAN SEMBILAN? | COBA *TEBAK" },
+    { "text": "Sembilan puluh sembilan ribu, padahal seratus ribu cuma seribu lebih mahal.", "caps": "SEMBILAN PULUH SEMBILAN RIBU | SERATUS RIBU *LEBIH MAHAL", "pre": 0.4 },
+    { "text": "Bedanya tipis. Tapi otak tidak membacanya begitu.", "caps": "*BEDANYA TIPIS | OTAK BACA *LAIN" },
+    { "text": "Penelitian menyebutnya efek angka kiri: angka pertama dibaca, sisanya sering kurang diperhatikan.", "caps": "EFEK *ANGKA KIRI | SISANYA *KURANG DIPERHATIKAN" },
+    { "text": "Otak membandingkan dari digit paling kiri: sembilan lawan satu sudah terasa seperti lompatan harga.", "caps": "OTAK *MEMBANDINGKAN | DARI *DIGIT KIRI | SEMBILAN LAWAN *SATU | TERASA *LOMPATAN HARGA" },
+    { "text": "Contoh lain: seratus sembilan puluh sembilan ribu terasa lebih murah dari seharusnya.", "caps": "CONTOH *LAIN | SERATUS SEMBILAN PULUH SEMBILAN RIBU | TERASA LEBIH *MURAH | DARI *SEHARUSNYA" },
+    { "text": "Padahal bedanya hanya seribu.", "caps": "PADAHAL BEDANYA *SERIBU" },
+    { "text": "Salah satu alasan toko memilih angka itu: harga berakhiran sembilan sering terasa lebih murah.", "caps": "SALAH SATU *ALASAN | HARGA *BERAKHIRAN SEMBILAN | SERING *TERASA LEBIH MURAH" },
+    { "text": "Sekali tahu, kamu akan melihatnya di hampir setiap rak.", "caps": "SEKALI *TAHU | LIHAT DI *SETIAP RAK" },
+    { "text": "Dan otakmu tertipu setiap hari.", "caps": "OTAKMU *TERTIPU | SETIAP *HARI" }
+  ]
+}
+```
+99 kata, satu ide (efek angka kiri), tanpa tokoh bernama, semua klaim menempel ke satu sumber di `"sources"`,
+penutup `loop` (empat papan harga di frame terakhir = frame pertama). `"pre": 0.4` di baris angka memberi jeda
+sebelum "sembilan puluh sembilan ribu" diucapkan, supaya penonton sempat menebak. Dua contoh di dalam naskah
+sama-sama efek angka kiri: 99 vs 100 (digit kiri 9 vs 1) dan 199 vs 200 (1 vs 2), bukan pasangan acak.
+
+## Isi video panjang (untuk dipelajari ritmenya)
 
 0.55 Empat bersaudara dapat modal yang sama persis.
 2.91 Setahun kemudian, hasilnya beda jauh. Kamu yang mana?
@@ -60,7 +95,7 @@ Pakai sebagai cetakan: ganti isinya, jangan ubah bentuknya.
 104.09 Anak ketiga rugi. Susunya sudah dijual setahun ke depan.
 107.89 Yang patungan rugi paling dalam.
 109.57 Utang itu seperti kaca pembesar. Untungnya dibesarkan, ruginya juga.
-114.26 Jadi, kamu anak nomor berapa? Tulis di komentar.
+114.17 Jadi, kamu anak nomor berapa?
 
 ## Kenapa ritmenya begitu
 
@@ -69,4 +104,11 @@ Pakai sebagai cetakan: ganti isinya, jangan ubah bentuknya.
 - **Tiap baris punya objek baru.** Baris yang tidak punya objek baru adalah baris yang salah tulis.
 - **Angka diucapkan penuh** ("sembilan puluh satu juta", bukan "91 juta") supaya word timing bisa dipakai menempelkan angka ke benda di layar.
 - **Pertanyaan yang belum dijawab** ditaruh di tengah (0:53 dan 1:30) sebagai penahan penonton.
-- **Baris penutup meminta komentar.** "Kamu anak nomor berapa?" — pertanyaan yang bisa dijawab satu karakter.
+- **Penutup `tanya`.** "Kamu anak nomor berapa?" — pertanyaan yang bisa dijawab satu kata. Alternatifnya
+  penutup `loop` (kalimat terakhir menyambung ke kalimat pertama); pilih salah satu, catat di `"closing"`
+
+## Catatan: contoh ini video panjang
+
+1:59 karena user memintanya. **Default skill sekarang 35–50 detik = 90–110 kata** — strukturnya dipadatkan
+menjadi 5 baris hook/isi/payoff/twist/penutup. Nama-nama seperti Pak Harjo dan anak-anaknya hanya dipakai
+kalau strukturnya memang butuh tokoh; struktur `hitung` dan `tanya` biasanya lebih pendek tanpa tokoh.

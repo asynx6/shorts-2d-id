@@ -1,25 +1,30 @@
 #!/bin/bash
-# Start a new video from a style's working example, so it renders straight away.
-#   bash new_video.sh <style> <short-name> [--plain] [--dir <parent>]
-#     default = styles/<style>/example-aktif when present (the busy, proven Indonesian example)
-#     --plain = styles/<style>/example (the upstream minimal example, no narration yet)
+# Start a new video from the inside-out working example, so it renders straight away.
+#   bash new_video.sh <short-name> [--plain] [--dir <parent>]     (old form "new_video.sh inside-out <name>" still works)
+#     default = styles/inside-out/example-aktif (Kenapa Harga Berakhiran Sembilan, 36 s, ready to rewrite)
+#     --plain = styles/inside-out/example (the upstream minimal example, no narration yet)
+#     --long  = styles/inside-out/example-panjang (Empat Saudara, 1:59 reference)
 #   bash new_video.sh --list
 set -eu
 SKILL="$(cd "$(dirname "$0")/.." && pwd)"
 if [ "${1:-}" = "--list" ]; then for d in "$SKILL"/styles/*/; do echo "$(basename "$d")"; done; exit 0; fi
-USAGE="usage: new_video.sh <style> <short-name> [--plain] [--dir <parent>]   (styles: $(ls "$SKILL/styles" | tr '\n' ' '))"
-STYLE="${1:?$USAGE}"; NAME="${2:?$USAGE}"; shift 2
-PARENT="$HOME/faceless-shorts"; PLAIN=0
+USAGE="usage: new_video.sh [<short-name>] [--plain|--long] [--dir <parent>]   (style: inside-out)"
+STYLE=inside-out
+# style arg is optional now that inside-out is the only style; accept both old and new call forms
+if [ -d "$SKILL/styles/${1:-}" ]; then shift; fi
+NAME="${1:?$USAGE}"; shift
+PARENT="$HOME/faceless-shorts"; PLAIN=0; LONG=0
 while [ $# -gt 0 ]; do case "$1" in
   --plain) PLAIN=1; shift ;;
+  --long) LONG=1; shift ;;
   --dir) PARENT="${2:?}"; shift 2 ;;
   *) echo "unknown option $1" >&2; exit 2 ;;
 esac; done
 [ -d "$SKILL/styles/$STYLE" ] || { echo "no style '$STYLE' ($USAGE)" >&2; exit 2; }
-if [ "$PLAIN" = 1 ] || [ ! -d "$SKILL/styles/$STYLE/example-aktif" ]; then
-  SRC="$SKILL/styles/$STYLE/example"
-else
-  SRC="$SKILL/styles/$STYLE/example-aktif"
+if [ "$PLAIN" = 1 ]; then SRC="$SKILL/styles/$STYLE/example"
+elif [ "$LONG" = 1 ]; then SRC="$SKILL/styles/$STYLE/example-panjang"
+elif [ -d "$SKILL/styles/$STYLE/example-aktif" ]; then SRC="$SKILL/styles/$STYLE/example-aktif"
+else SRC="$SKILL/styles/$STYLE/example"
 fi
 [ -d "$SRC" ] || { echo "no example in '$STYLE' ($USAGE)" >&2; exit 2; }
 DST="$PARENT/$NAME"

@@ -1,8 +1,8 @@
 # shorts-2d-id
 
-Bikin YouTube Shorts / TikTok / Reels **Bahasa Indonesia**, animasi **2D flat**, sampai **2 menit**, full di kode.
-Tanpa AI image/video generator, tanpa API key, tanpa kredit. Narasi pakai `edge-tts` (gratis), timing kata dari
-WordBoundary, render lewat Chrome headless + ffmpeg.
+Bikin YouTube Shorts / TikTok / Reels **Bahasa Indonesia**, animasi **2D flat**, default **35–50 detik**
+(90–120 detik hanya bila diminta), full di kode. Tanpa AI image/video generator, tanpa API key, tanpa kredit.
+Narasi pakai `edge-tts` (gratis), timing kata dari WordBoundary, render lewat Chrome headless + ffmpeg.
 
 Ini versi terkurasi dari [Faceless Shorts](https://github.com/kritagyadubey/Faceless-Shorts-Skill) — hanya style
 2D yang diambil, ditambah pipeline Bahasa Indonesia dan aturan "video aktif" yang lahir dari video contohnya.
@@ -23,22 +23,25 @@ Perbaikan nomor 2 jadi aturan inti di repo ini:
 
 ```
 SKILL.md                        aturan kerja lengkap (baca ini dulu)
-styles/inside-out/              explainer 2D — bisnis, uang, sains, angka   ← default
+NASKAH.md                       aturan penulisan naskah
+styles/inside-out/              satu-satunya style: explainer 2D — bisnis, uang, sains, angka
   STYLE.md                      aturan look + peta engine
-  AKTIF.md                      aturan "jangan diam" untuk style ini
-  CONTOH-SCRIPT.md              skrip 1:59 yang terbukti + alasan ritmenya
-  example/                      contoh minimal upstream (30 s)
-  example-aktif/                contoh penuh: Empat Saudara, 1:59, 34 shot, 164 cue
-styles/stick-story/             langkah survival, stick figure, kartu langkah emas
-styles/paper-atlas/             sejarah cut-paper, peta, pita tanggal
+  AKTIF.md                      aturan "jangan diam" + hook visual
+  CONTOH-SCRIPT.md              bentuk script.json + alasan ritmenya
+  example-aktif/                template default: Kenapa Harga Berakhiran Sembilan, 36 s, 13 shot, 38 cue
+  example-panjang/              contoh video panjang: Empat Saudara, 1:59
+  example/                      contoh minimal upstream (30 s, tanpa narasi)
 scripts/voice_id.py             narasi multi-bahasa + timing kata (edge-tts) — INI yang dipakai
 scripts/voice.py                narasi Inggris (Kokoro)
 scripts/words.py                timing kata via Whisper (Inggris saja, tidak dipakai untuk ID)
 scripts/estimate.py             timing perkiraan kalau belum ada voice
-scripts/new_video.sh            salin example-aktif jadi project baru
+scripts/new_video.sh            salin example-aktif jadi project baru (--plain: example minimal)
 scripts/py                      pembungkus python venv
 scripts/setup.sh                cek Node/ffmpeg/Chrome + bikin venv (dari upstream)
 ```
+
+Hasil akhir untuk user cuma dua file: `vidio.mp4` + `catatan.txt` (judul + deskripsi, siap copy-paste
+ke YouTube Studio).
 
 ## Pasang
 
@@ -58,11 +61,12 @@ Untuk Bahasa Indonesia model Whisper tidak perlu — cukup `edge_tts numpy scipy
 
 ```bash
 S=~/.hermes/skills/shorts-2d-id
-bash $S/scripts/new_video.sh inside-out video-baru     # salin example-aktif
+bash $S/scripts/new_video.sh video-baru                # salin example-aktif
 cd ~/faceless-shorts/video-baru
-# 1. tulis script.json (bentuknya: styles/inside-out/CONTOH-SCRIPT.md)
-$S/scripts/py $S/scripts/voice_id.py .                 # narasi + lines.json + words.json
-# 2. tulis src/shots.js (satu baris = satu shot, ikuti AKTIF.md)
+# 0. baca NASKAH.md; target default 35-50 detik = 90-110 kata, struktur beda dari 2 video terakhir
+# 1. tulis script.json (bentuknya: styles/inside-out/CONTOH-SCRIPT.md), cek jumlah kata
+$S/scripts/py $S/scripts/voice_id.py .                 # narasi + lines.json + words.json, Ardi + speed acak
+# 2. tulis src/shots.js (satu baris = satu shot, ikuti AKTIF.md; frame 0 sudah berisi objek besar)
 QS='&res=0.8&aa=0&shadow=1024' node tools/capture.mjs check     # harus CHECK OK
 node tools/capture.mjs cues
 $S/scripts/py tools/mix.py .                           # data/mix.wav
@@ -70,7 +74,7 @@ QS='&res=0.8&aa=0&shadow=1024' node tools/capture.mjs frames review/a "2,6,10,..
 QS='&res=0.8&aa=0&shadow=1024' FPS=30 node tools/capture.mjs video renders/out.mp4
 ```
 
-Durasi 2D: ±0,2 detik/frame. 3.600 frame (2 menit) ≈ 8 menit render di VPS tanpa GPU.
+Durasi 2D: ±0,2 detik/frame. 1.500 frame (50 detik) ≈ 5 menit render di VPS tanpa GPU.
 
 ## Bahasa Indonesia
 
@@ -78,10 +82,14 @@ Durasi 2D: ±0,2 detik/frame. 3.600 frame (2 menit) ≈ 8 menit render di VPS ta
 $S/scripts/py $S/scripts/voice_id.py --list id        # id-ID-ArdiNeural (pria), id-ID-GadisNeural (wanita)
 ```
 
-- `speed` 1.1–1.15. Jangan lewat 1.2.
+- Suara **selalu `id-ID-ArdiNeural`** (Gadis tidak dipakai — sudah dicoba, terdengar jelek). Yang diacak
+  `speed` 1,05–1,15 (jangan lewat 1,2) dan `pitch` −6..+6 Hz; nilainya ditulis balik ke `script.json`.
+  Pin manual: `--speed 1.1 --pitch 0`.
 - Angka ditulis seperti diucapkan: "sembilan puluh satu juta", bukan "91 juta" — supaya timing kata bisa
   dipakai menempelkan angka ke benda di layar.
 - Kalimat panjang dipecah 2–3 baris di koma → gambar berubah tiap 1,5–3 detik.
+- Baris angka boleh diberi `"pre": 0.3` untuk jeda ±0,3 detik sebelum diucapkan.
+- Detail lengkap: `NASKAH.md`.
 
 ## Aturan yang tidak boleh dilanggar
 
@@ -97,5 +105,10 @@ Engine, kit komponen, dan style aslinya dari **Faceless Shorts** oleh
 [@kritagyadubey](https://github.com/kritagyadubey/Faceless-Shorts-Skill). Repo ini memakai style 2D-nya,
 menambahkan pipeline narasi Indonesia, dan aturan "aktif per detik".
 
-Repo asal **tidak menyertakan file lisensi**. Selama repo ini private, aman dipakai sendiri. Kalau nanti mau
-dijadikan publik, minta izin penulis asli dulu dan cantumkan kreditnya.
+Repo asal **tidak menyertakan file lisensi**, artinya kode upstream tidak memberi izin pakai ulang secara
+eksplisit. **Repo ini saat ini PUBLIK.** Pilih salah satu sebelum repo dibagikan lebih jauh:
+
+- jadikan repo ini **private**, atau
+- **minta izin tertulis** ke penulis asli, dan cantumkan kreditnya.
+
+Jangan biarkan repo publik dalam keadaan ini tanpa salah satunya.

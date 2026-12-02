@@ -2,4 +2,5 @@ renders/
 review/
 data/narration.wav
 data/mix.wav
+**/data/words.txt
 *.zip
