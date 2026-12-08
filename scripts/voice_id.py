@@ -12,7 +12,7 @@ script.json: { "voice": "id-ID-ArdiNeural", "speed": 1.0, "pitch": 0, "lead": 0.
 "voice", "speed" and "pitch" are RECORDS of what was used, not a choice: speed is randomised 1.05-1.15 and pitch
 -6..+6 Hz on every run so no two videos sound the same; they are written back to script.json. Pin with
 --voice / --speed / --pitch. A line may carry "pre": 0.3 for a short pause before it (e.g. before a key number).
-Word count: warns above 110 (too long for 35-50 s) and below 90 (too short); the target is 90-110.
+Word count: warns above 340 (over ~2 min) and below 90 (too short); 90-340 is allowed, 200+ is fine when the story earns it.
 """
 import argparse, asyncio, json, random, re, subprocess, sys, tempfile
 from pathlib import Path
@@ -22,7 +22,7 @@ from scipy.io import wavfile
 
 # Male Indonesian voice only: Gadis (id-ID-GadisNeural) was tried and sounds bad on this channel.
 VOICES = ['id-ID-ArdiNeural']
-MAX_WORDS = 110             # 35-50 s including lead/gap/outro at speed ~1.1 (90 is the floor)
+MAX_WORDS = 340             # 1-2 min is allowed: 340 words ~ 2 min at speed ~1.05 incl lead/gap/outro
 MIN_WORDS = 90
 
 SR = 24000

@@ -5,10 +5,10 @@ description: Use when making a faceless YouTube Short / TikTok / Reels in Bahasa
 
 # Shorts 2D · Bahasa Indonesia
 
-Bikin Short **35–50 detik** penuh di kode: skrip, narasi Indonesia, caption sinkron kata, shot 2D yang
+Bikin Short **35 detik–2 menit** penuh di kode: skrip, narasi Indonesia, caption sinkron kata, shot 2D yang
 bergerak tiap detik, efek suara, render MP4. Tanpa AI image/video, tanpa API key, tanpa kredit.
 `SKILL` = folder file ini. Project jadi di `~/faceless-shorts/<nama>/`.
-Video 90–120 detik hanya bila user meminta eksplisit.
+Default 35–50 detik; 1–2 menit / 200+ kata sah bila ceritanya memang butuh.
 
 Aturan inti skill ini, dan alasan kenapa dia ada:
 
@@ -17,14 +17,14 @@ Aturan inti skill ini, dan alasan kenapa dia ada:
 > pecah jadi dua.**
 
 Penonton Shorts memutuskan dalam 1–2 detik. Video yang "bagus tapi diam" tetap di-skip. Video yang tiap
-detiknya ada yang muncul, tumbuh, atau berubah, ditonton sampai habis. Lihat `styles/inside-out/AKTIF.md`.
+detiknya ada yang muncul, tumbuh, atau berubah, ditonton sampai habis. Lihat `AKTIF.md`.
 
-**Satu style saja: Inside Out** (`styles/inside-out/`) — flat, karakter sederhana, objek vektor besar, untuk
+**Satu style saja: Inside Out** — flat, karakter sederhana, objek vektor besar, untuk
 explainer bisnis/uang/sains, angka, perbandingan, "kalau… gimana?", sejarah, dan survival steps.
-**90–110 kata untuk 35–50 detik** (termasuk lead, gap, outro).
-Template default: `styles/inside-out/example-aktif/` (Kenapa Harga Berakhiran Sembilan, 36 detik, struktur `tanya`,
-penutup `loop`). Contoh video panjang: `styles/inside-out/example-panjang/` (Empat Saudara, 1:59).
-Baca `styles/inside-out/CONTOH-SCRIPT.md` untuk bentuk script.json dan alasan ritmenya.
+**90–340 kata** (35 detik–2 menit, termasuk lead, gap, outro); 90–110 masih default.
+Template default: `example-aktif/` (Kenapa Harga Berakhiran Sembilan, 36 detik, struktur `tanya`,
+penutup `loop`). Contoh video panjang: `example-panjang/` (Empat Saudara, 1:59).
+Baca `CONTOH-SCRIPT.md` untuk bentuk script.json dan alasan ritmenya.
 
 **Aturan penulisan naskah ada di `NASKAH.md`, baca sebelum menulis.**
 
@@ -40,7 +40,7 @@ Kalau belum: `SKILL/scripts/py -m pip install edge-tts numpy scipy`.
 
 ## 1. Intake (maksimal SATU pesan, opsional)
 Tanya **topik** saja kalau belum jelas. Durasi, nada, struktur, dan penutup diputuskan sendiri
-(default 35–50 detik, lihat `NASKAH.md`). "Terserah/bebas" = jangan tanya, pilih topik sendiri.
+(default 35–50 detik, sampai 2 menit bila cerita butuh; lihat `NASKAH.md` §3). "Terserah/bebas" = jangan tanya, pilih topik sendiri.
 Jangan tanya hal yang bisa dijawab dari repo.
 
 Format `catatan.txt`: `JUDUL:` + `DESKRIPSI:` siap copy-paste ke YouTube Studio, tanpa timestamp.
@@ -54,8 +54,10 @@ bagian 3** — jangan berhenti untuk minta persetujuan "Bangun?"; user minta vid
 (Override: kalau user secara eksplisit bilang mau review naskah dulu, baru tampilkan dan tunggu.)
 
 **Aturan skrip (ringkas, detail di `NASKAH.md`).**
-- Baris pertama wajib: angka/nama + janji hasil + tekanan ke penonton. Tanpa pengenalan tokoh.
-- **90–110 kata** untuk 35–50 detik. `voice_id.py` memperingatkan kalau di atas 110 atau di bawah 90; pangkas/tambah dulu.
+- Baris pertama wajib: **adegan yang sedang berjalan** (seseorang + tindakan aneh) + angka/benda konkret.
+  Bukan pertanyaan konsep ("Kenapa X?"), bukan pengenalan tokoh. Lihat `NASKAH.md` bagian 5.
+- **90–340 kata** (35 detik–2 menit); 90–110 default. 200+ sah kalau tiap baris membawa kejadian baru.
+  `voice_id.py` memperingatkan kalau di atas 340 atau di bawah 90.
 - Satu baris = satu shot, dipecah di koma; angka ditulis seperti diucapkan.
 - Pilih struktur dan penutup, catat di `script.json` (`"structure"`, `"closing"`).
 - Tokoh bernama opsional; narasi langsung ke "kamu" juga sah.
@@ -65,11 +67,11 @@ bagian 3** — jangan berhenti untuk minta persetujuan "Bangun?"; user minta vid
 ## 3. Bangun
 1. `bash SKILL/scripts/new_video.sh <nama>` — menyalin `example-aktif` (sudah berisi semua pola
    aktif). Kalau mau versi polos: tambah `--plain` untuk menyalin `example/`.
-2. Tulis `script.json` (bentuknya lihat `styles/inside-out/CONTOH-SCRIPT.md`). Wajib berisi `"structure"`
+2. Tulis `script.json` (bentuknya lihat `CONTOH-SCRIPT.md`). Wajib berisi `"structure"`
    dan `"closing"`. `"voice"`/`"speed"` **diisi otomatis** oleh `voice_id.py` (langkah 4).
 3. **Cek jumlah kata dulu**: `SKILL/scripts/py -c "import json;print(sum(len(l['text'].split()) for l in json.load(open('script.json'))['lines']))"`
-   → harus 90–110. Di luar rentang: pangkas/tambah naskah dulu. (`voice_id.py` juga mencetak jumlah kata
-   dan memperingatkan kalau di atas 110 atau di bawah 90.)
+   → harus 90–340 (90–110 default). Di luar rentang: pangkas/tambah naskah dulu. (`voice_id.py` juga mencetak
+   jumlah kata dan memperingatkan kalau di atas 340 atau di bawah 90.)
 4. Suara + timing: `SKILL/scripts/py SKILL/scripts/voice_id.py .`
    → `data/narration.wav`, `data/lines.json`, `data/words.json`. Tanpa Whisper, tanpa `words.py`.
    **Suara selalu `id-ID-ArdiNeural`** (Gadis sudah dicoba, tidak dipakai). **Speed 1,05–1,15** (kelipatan
@@ -78,6 +80,11 @@ bagian 3** — jangan berhenti untuk minta persetujuan "Bangun?"; user minta vid
    Jeda sebelum angka kunci: taruh `"pre": 0.3` di baris angka itu (±0,3 detik sebelum baris diucapkan).
 5. Tulis `src/shots.js`. Satu baris = satu shot (baris panjang = 2 shot). Semua momen pakai
    `w('kata')` supaya objek muncul di kata yang tepat. Ikuti `AKTIF.md`, termasuk aturan **hook visual**.
+   - Karakter: `K.stand(x, fy, s, o)` (kaki di `fy` 1780–1840, kedip otomatis) + `K.emo(lt, base, ...steps)`
+     supaya **wajahnya berubah di kata kejadian**, bukan satu ekspresi sampai cut. Bungkus `add` dengan
+     `K.setNow(t)` (lihat `STYLE.md` §6).
+   - Latar: pakai `K.jalan()` / `K.ruko` / `K.trotoar()` bila cerita bisa di luar ruangan — jangan semua shot
+     di dalam ruangan. Pilih peran `K.CHAR` yang sesuai, jangan `default` untuk semua.
 6. Di folder project: `node tools/capture.mjs check` (harus **CHECK OK**) → `node tools/capture.mjs cues`
    → `SKILL/scripts/py tools/mix.py .` → QA (bagian 4) → `node tools/capture.mjs video renders/<nama>.mp4`.
 
@@ -91,7 +98,12 @@ lalu lihat tiap frame. Untuk tiap frame tanya:
 - **Objek muncul di kata yang benar?** Reveal harus mendarat di kata yang diucapkan, bukan sebelum/sesudah.
 - **Ada tabrakan?** Caption menempati y 1250–1550. Objek tinggi (kandang, tumpukan uang, gedung) taruh
   dengan dasar ≤ y 1200. Teks besar tambahan jangan pernah di y 1200–1550.
-- **Caption:** 1–3 kata, satu kata kuning, ejaan benar, kebaca di HP.
+- **Caption:** 104 px, 1–3 kata, kata yang SEDANG diucapkan kuning (real-time, dikelola `captions.js`),
+  ejaan benar, kebaca di HP. Kalau warnanya tidak berpindah per kata, `T.words` tidak sejajar — cek
+  `capture.mjs check`.
+- **Ekspresi wajah:** shot berkarakter harus terlihat wajahnya berubah di dalam shot (bukan sama persis
+  dengan frame sebelumnya). Tidak ada → tambahkan langkah `K.emo` di kata kejadian.
+- **Latar:** bukan semua di dalam ruangan. Cerita jualan/toko/jalan wajib pakai latar luar (`K.jalan`).
 - **Angka:** angka di layar harus sama dengan yang diucapkan di baris itu.
 Perbaiki → render ulang frame → cek lagi. Sebut ke user apa yang ditemukan dan diperbaiki.
 
@@ -104,7 +116,8 @@ Perbaiki → render ulang frame → cek lagi. Sebut ke user apa yang ditemukan d
 - `catatan.txt` berisi **hanya** dua field siap copy-paste:
   - `JUDUL:` — judul video.
   - `DESKRIPSI:` — 1–2 kalimat **unik per video** (bukan template, bukan ringkasan generik) + 2–3 hashtag
-    relevan. **Tanpa timestamp chapter** — tidak relevan untuk Shorts.
+    relevan, ditambah hashtag wajib `#animasi #animation #shorts #cerita`. **Tanpa timestamp chapter** — tidak
+    relevan untuk Shorts.
   - Tambahkan baris `Cerita ilustrasi` di deskripsi **hanya kalau** tokoh/kejadiannya rekaan — baris ini
     boleh ikut di-copy, bukan imbauan ke user.
 - **Variasi cover/thumbnail:** warna latar dan teks utama berganti antar video, tidak boleh sama dengan
@@ -119,6 +132,10 @@ Perbaiki → render ulang frame → cek lagi. Sebut ke user apa yang ditemukan d
 - **Caption menabrak objek** — lihat aturan zona y di atas.
 - **`-c copy` memotong segmen** — re-encode kalau menyambung potongan.
 - **`write_file` hasil aneh** — `rm -f` file lalu tulis ulang.
+- **Wajah karakter kaku** — satu ekspresi dari cut ke cut: penonton bilang "kayak di dalam ruangan mulu… ekspresi
+  gitu-itu aja". Pakai `K.emo` dengan langkah di kata kejadian (sekarang aturan wajib, `AKTIF.md` §1).
+- **Semua shot di dalam ruangan** — video terasa membosankan. `K.jalan()`/`K.ruko` untuk luar ruangan
+  (`AKTIF.md` §11). Caption terlalu besar → sekarang 104 px (`CAP.size`), jangan dinaikkan lagi.
 - **Jangan pakai `sleep` >420 s di satu perintah terminal** (timeout keras). Pakai `sleep 400` berulang.
 
 ## Never

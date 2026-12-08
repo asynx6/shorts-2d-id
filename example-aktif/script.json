@@ -1,0 +1,58 @@
+{
+ "title": "Kenapa Begitu Banyak Harga Berakhiran Sembilan?",
+ "structure": "tanya",
+ "closing": "loop",
+ "lead": 0.45,
+ "outro": 1.0,
+ "gap": 0.22,
+ "music": "bed",
+ "sources": [
+  "Thomas, M. & Morwitz, V. (2005), 'Penny Wise and Pound Foolish: The Left-Digit Effect in Price Cognition', Journal of Consumer Research 32(1) — efek angka kiri: selisih 99 dan 100 terasa jauh lebih besar dari nilainya, dan efeknya paling kuat saat digit paling kiri berbeda."
+ ],
+ "lines": [
+  {
+   "text": "Seorang pembeli berhenti di rak, menatap empat harga berakhiran sembilan. Coba tebak dulu.",
+   "caps": "PEMBELI *BERHENTI | EMPAT HARGA *BERAKHIRAN SEMBILAN | COBA *TEBAK"
+  },
+  {
+   "text": "Sembilan puluh sembilan ribu, padahal seratus ribu cuma seribu lebih mahal.",
+   "caps": "SEMBILAN PULUH SEMBILAN RIBU | SERATUS RIBU *LEBIH MAHAL",
+   "pre": 0.4
+  },
+  {
+   "text": "Bedanya tipis. Tapi otak tidak membacanya begitu.",
+   "caps": "*BEDANYA TIPIS | OTAK BACA *LAIN"
+  },
+  {
+   "text": "Penelitian menyebutnya efek angka kiri: angka pertama dibaca, sisanya sering kurang diperhatikan.",
+   "caps": "EFEK *ANGKA KIRI | SISANYA *KURANG DIPERHATIKAN"
+  },
+  {
+   "text": "Otak membandingkan dari digit paling kiri: sembilan lawan satu sudah terasa seperti lompatan harga.",
+   "caps": "OTAK *MEMBANDINGKAN | DARI *DIGIT KIRI | SEMBILAN LAWAN *SATU | TERASA *LOMPATAN HARGA"
+  },
+  {
+   "text": "Contoh lain: seratus sembilan puluh sembilan ribu terasa lebih murah dari seharusnya.",
+   "caps": "CONTOH *LAIN | SERATUS SEMBILAN PULUH SEMBILAN RIBU | TERASA LEBIH *MURAH | DARI *SEHARUSNYA"
+  },
+  {
+   "text": "Padahal bedanya hanya seribu.",
+   "caps": "PADAHAL BEDANYA *SERIBU"
+  },
+  {
+   "text": "Salah satu alasan toko memilih angka itu: harga berakhiran sembilan sering terasa lebih murah.",
+   "caps": "SALAH SATU *ALASAN | HARGA *BERAKHIRAN SEMBILAN | SERING *TERASA LEBIH MURAH"
+  },
+  {
+   "text": "Sekali tahu, kamu akan melihatnya di hampir setiap rak.",
+   "caps": "SEKALI *TAHU | LIHAT DI *SETIAP RAK"
+  },
+  {
+   "text": "Dan otakmu tertipu setiap hari.",
+   "caps": "OTAKMU *TERTIPU | SETIAP *HARI"
+  }
+ ],
+ "voice": "id-ID-ArdiNeural",
+ "speed": 1.15,
+ "pitch": -5
+}

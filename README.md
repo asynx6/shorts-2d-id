@@ -1,7 +1,7 @@
 # shorts-2d-id
 
 Bikin YouTube Shorts / TikTok / Reels **Bahasa Indonesia**, animasi **2D flat**, default **35–50 detik**
-(90–120 detik hanya bila diminta), full di kode. Tanpa AI image/video generator, tanpa API key, tanpa kredit.
+(1–2 menit / 200+ kata sah bila ceritanya butuh), full di kode. Tanpa AI image/video generator, tanpa API key, tanpa kredit.
 Narasi pakai `edge-tts` (gratis), timing kata dari WordBoundary, render lewat Chrome headless + ffmpeg.
 
 Ini versi terkurasi dari [Faceless Shorts](https://github.com/kritagyadubey/Faceless-Shorts-Skill) — hanya style
@@ -24,13 +24,13 @@ Perbaikan nomor 2 jadi aturan inti di repo ini:
 ```
 SKILL.md                        aturan kerja lengkap (baca ini dulu)
 NASKAH.md                       aturan penulisan naskah
-styles/inside-out/              satu-satunya style: explainer 2D — bisnis, uang, sains, angka
-  STYLE.md                      aturan look + peta engine
-  AKTIF.md                      aturan "jangan diam" + hook visual
-  CONTOH-SCRIPT.md              bentuk script.json + alasan ritmenya
-  example-aktif/                template default: Kenapa Harga Berakhiran Sembilan, 36 s, 13 shot, 38 cue
-  example-panjang/              contoh video panjang: Empat Saudara, 1:59
-  example/                      contoh minimal upstream (30 s, tanpa narasi)
+STYLE.md                        aturan look + peta engine (satu-satunya style: Inside Out)
+AKTIF.md                        aturan "jangan diam" + hook visual
+CONTOH-SCRIPT.md                bentuk script.json + alasan ritmenya
+style-sheet.png                 lembar visual style
+example-aktif/                  template default: Kenapa Harga Berakhiran Sembilan, 36 s, 13 shot, 38 cue
+example-panjang/                contoh video panjang: Empat Saudara, 1:59
+example/                        contoh minimal upstream (30 s, tanpa narasi)
 scripts/voice_id.py             narasi multi-bahasa + timing kata (edge-tts) — INI yang dipakai
 scripts/voice.py                narasi Inggris (Kokoro)
 scripts/words.py                timing kata via Whisper (Inggris saja, tidak dipakai untuk ID)
@@ -64,7 +64,7 @@ S=~/.hermes/skills/shorts-2d-id
 bash $S/scripts/new_video.sh video-baru                # salin example-aktif
 cd ~/faceless-shorts/video-baru
 # 0. baca NASKAH.md; target default 35-50 detik = 90-110 kata, struktur beda dari 2 video terakhir
-# 1. tulis script.json (bentuknya: styles/inside-out/CONTOH-SCRIPT.md), cek jumlah kata
+# 1. tulis script.json (bentuknya: CONTOH-SCRIPT.md), cek jumlah kata
 $S/scripts/py $S/scripts/voice_id.py .                 # narasi + lines.json + words.json, Ardi + speed acak
 # 2. tulis src/shots.js (satu baris = satu shot, ikuti AKTIF.md; frame 0 sudah berisi objek besar)
 QS='&res=0.8&aa=0&shadow=1024' node tools/capture.mjs check     # harus CHECK OK
