@@ -106,7 +106,7 @@ export function buildShots() {
         const a = eob(seg(lt, w('order', 0, -0.3), w('order', 0, 0.15)));
         if (a > 0) notifCard(540, 560, 0.92 * a, '...', false);
       } });
-    cue(st, 'whoosh'); cue(st + w('order', 0), 'pop'); }
+    cue(st, 'whoosh'); cue(st + w('order', 0), 'pop'); cue(st, 'room', { dur: 3.4 }); }
 
   // ══ S01b · nama pemesan: IBU ═══════════════════════════════════════════
   { const st = cut(1), w = (s, ln, o = 0) => at(s, ln) - st + o;
@@ -161,12 +161,12 @@ export function buildShots() {
         K.jalanMalam(lt, { lamps: 2, lampA: 0.22 + 0.78 * on });
         K.motor(800, 1600, 0.72, { light: 0.35 + 0.65 * on });
         const inn = eob(seg(lt, w('Raka', 3, -0.25), w('Raka', 3, 0.2)));
-        if (inn > 0) K.stand(300 + (1 - inn) * -140, 1840, 0.95, { look: 'ojol',
+        if (inn > 0) K.stand(300 + (1 - inn) * -140, 1840, 0.95, { look: 'ojol', light: { side: 1, rim: 0.3 },
           ...K.emo(lt, { mouth: 'flat', brow: 0.2, armL: K.ARM.hip }, [w('tiap', 4, -0.15), { mouth: 'smile', brow: 0.45 }]) });
         const k = eob(seg(lt, w('Driver', 3, -0.15), w('Driver', 3, 0.2)));
         if (k > 0) K.pill('DRIVER OJOL', 300, 430, 40, C.ink, C.lamp, k);
       } });
-    cue(st, 'whoosh'); cue(st + w('Raka', 3), 'pop'); cue(st + w('tiap', 4), 'slide', { dur: 0.5 }); }
+    cue(st, 'whoosh'); cue(st + w('Raka', 3), 'pop'); cue(st + w('tiap', 4), 'slide', { dur: 0.5 }); cue(st, 'street', { dur: 5 }); }
 
   // ══ S04 · close-up capek, kamar kosong di belakang ═════════════════════
   { const st = cut(5), w = (s, ln, o = 0) => at(s, ln) - st + o;
@@ -174,13 +174,14 @@ export function buildShots() {
       draw(lt) {
         K.kamarKosong(lt);
         ctx.save(); ctx.globalAlpha = 0.2; ctx.fillStyle = '#070C15'; ctx.fillRect(-300, -300, W + 600, H + 600); ctx.restore();
-        K.stand(540, 2200, 1.75, { look: 'ojol',
+        K.stand(540, 2200, 1.75, { look: 'ojol', light: { side: 1, rim: 0.28, shadow: 0.2 }, tilt: -0.03,
           ...K.emo(lt, { mouth: 'flat', brow: 0.25, eyes: 'n' },
             [w('kuat', 5, -0.15), { mouth: 'flat', brow: 0.55, eyes: 'closed' }],
             [w('sepi', 6, -0.15), { mouth: 'flat', brow: 0.72, eyes: 'n' }],
             [w('hafal', 7, -0.15), { mouth: 'flat', brow: 0.4, eyes: 'closed' }]) });
+        K.fgFrame(-1, 0.85);
       } });
-    cue(st, 'whoosh'); cue(st + w('kuat', 5), 'tock'); cue(st + w('sepi', 6), 'thud', { gain: 0.4 }); }
+    cue(st, 'whoosh'); cue(st + w('kuat', 5), 'tock'); cue(st + w('sepi', 6), 'thud', { gain: 0.4 }); cue(st, 'room', { dur: 5.2 }); }
 
   // ══ S05 · kontak IBU di HP, lalu kartu pesanan bubur ═══════════════════
   { const st = cut(8), w = (s, ln, o = 0) => at(s, ln) - st + o;
@@ -235,7 +236,7 @@ export function buildShots() {
 
   // ══ S07 · kilas balik: Ibu menaruh bubur saat Raka sakit ═══════════════
   { const st = cut(11), w = (s, ln, o = 0) => at(s, ln) - st + o;
-    add({ id: 'S07', at: st, cam: [540, 900], zoom: 0.03, note: 'kilas balik hangat: Ibu + bubur + Raka kecil sakit',
+    add({ id: 'S07', at: st, cam: [540, 900], zoom: 0.03, grade: ['#FFC96B', 0.07], note: 'kilas balik hangat: Ibu + bubur + Raka kecil sakit',
       draw(lt) {
         fillAll('#F3E4C8'); ctx.fillStyle = '#EAD7B4'; ctx.fillRect(-300, 1240, W + 600, 680);
         rr(720, 250, 280, 320, 12); ctx.fillStyle = '#E8D2A8'; ctx.fill();
@@ -245,7 +246,7 @@ export function buildShots() {
         rr(180, 1100, 700, 26, 10); ctx.fillStyle = P.wood; ctx.fill();
         K.bubur(540, 1080, 0.55, { steam: lt, spoon: 1 });
         K.man({ x: 280, y: 1180, s: 0.5, look: 'default', mouth: 'flat', eyes: 'closed', brow: 0.4 });
-        K.stand(810, 1840, 0.95, { look: 'ibu',
+        K.stand(810, 1840, 0.95, { look: 'ibu', light: { side: 1, rim: 0.22, shadow: 0.18 },
           ...K.emo(lt, { mouth: 'smile', brow: 0.1, arm: K.ARM.point }, [w('sakit', 11, -0.2), { mouth: 'flat', brow: 0.5 }]) });
         const k = eob(seg(lt, w('sakit', 11, -0.25), w('sakit', 11, 0.2)));
         if (k > 0) K.pill('SAKIT', 280, 860, 42, C.ink, C.red, k);
@@ -270,7 +271,7 @@ export function buildShots() {
         rr(70, 520, 940, 700, 16); ctx.fillStyle = P.paper; ctx.fill();
         ctx.save(); rr(70, 520, 940, 700, 16); ctx.clip();
         for (let i = 0; i < 7; i++) { ctx.fillStyle = 'rgba(60,70,90,0.10)'; ctx.fillRect(120, 620 + i * 86, 840, 3); }
-        ctx.font = 'italic 700 66px Inter'; ctx.fillStyle = P.ink; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+        ctx.font = '400 74px "Patrick Hand", Inter'; ctx.fillStyle = P.ink; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
         const p1 = eo(seg(lt, w('Anter', 13, -0.25), w('rumah', 13, 0.05)));
         const p2 = eo(seg(lt, w('Ibu', 13, -0.2), w('tunggu', 13, 0.15)));
         ctx.save(); ctx.beginPath(); ctx.rect(110, 620, 860 * p1, 110); ctx.clip();
@@ -285,7 +286,7 @@ export function buildShots() {
 
   // ══ S10 · rumah dijual: papan jatuh, lalu kosong ═══════════════════════
   { const st = cut(14), w = (s, ln, o = 0) => at(s, ln) - st + o;
-    add({ id: 'S10', at: st, cam: [540, 900], zoom: 0.03, note: 'papan DIJUAL jatuh; di "kosong" rumah jadi gelap',
+    add({ id: 'S10', at: st, cam: [540, 900], zoom: 0.03, grade: ['#8E9296', 0.10], note: 'papan DIJUAL jatuh; di "kosong" rumah jadi gelap',
       draw(lt) {
         K.rumahMalam({ lit: 0 });
         K.lampJalan(60, 1240, 660, 0.7);
@@ -342,8 +343,8 @@ export function buildShots() {
     add({ id: 'S12', at: st, cam: [540, 900], zoom: 0.04, note: 'warung: mangkuk berpindah, tangan gemetar, uang dibayar',
       draw(lt) {
         K.warungMalam(lt);
-        K.stand(790, 1840, 0.94, { look: 'pedagang', mouth: 'smile', brow: 0.1 });
-        K.stand(290, 1840, 0.94, { look: 'ojol',
+        K.stand(790, 1840, 0.94, { look: 'pedagang', mouth: 'smile', brow: 0.1, light: { side: 1, rim: 0.25 } });
+        K.stand(290, 1840, 0.94, { look: 'ojol', light: { side: -1, rim: 0.25 },
           ...K.emo(lt, { mouth: 'flat', brow: 0.3 }, [w('gemetar', 19, -0.2), { mouth: 'flat', brow: 0.65 }]) });
         const k = eio(seg(lt, w('beli', 19, -0.25), w('beli', 19, 0.4)));
         const shake = lt > w('gemetar', 19, -0.1) ? Math.sin(lt * 26) * 6 : 0;
@@ -356,7 +357,7 @@ export function buildShots() {
           ctx.fillText('5.000', 0, 0); ctx.restore();
         }
       } });
-    cue(st, 'whoosh'); cue(st + w('gemetar', 19), 'tock'); cue(st + w('beli', 19), 'plop'); }
+    cue(st, 'whoosh'); cue(st + w('gemetar', 19), 'tock'); cue(st + w('beli', 19), 'plop'); cue(st, 'street', { dur: 2.4 }); }
 
   // ══ S13 · motor melaju ke rumah lama ═══════════════════════════════════
   { const st = cut(20), w = (s, ln, o = 0) => at(s, ln) - st + o;
@@ -377,11 +378,11 @@ export function buildShots() {
           ctx.fillText('JL. KENANGA', 305, 448); ctx.restore();
         }
       } });
-    cue(st, 'whoosh'); cue(st + w('rumah', 20), 'slide', { dur: 0.5 }); }
+    cue(st, 'whoosh'); cue(st + w('rumah', 20), 'slide', { dur: 0.5 }); cue(st, 'street', { dur: 1.6 }); }
 
   // ══ S14 · rumah gelap, jendela dapur menyala ═══════════════════════════
   { const st = cut(21), w = (s, ln, o = 0) => at(s, ln) - st + o;
-    add({ id: 'S14', at: st, cam: [540, 860], zoom: 0.04, note: 'rumah gelap; jendela dapur menyala + hujan tipis',
+    add({ id: 'S14', at: st, cam: [540, 860], zoom: 0.04, grade: ['#0B1220', 0.10], fadeIn: 0.4, flash: 0, note: 'rumah gelap; jendela dapur menyala + hujan tipis',
       draw(lt) {
         const lit = eio(seg(lt, w('lampu', 22, -0.35), w('menyala', 22, 0.2)));
         K.rumahMalam({ lit });
@@ -391,7 +392,7 @@ export function buildShots() {
           circle(620, 900, 270, C.lamp); ctx.restore();
         }
       } });
-    cue(st, 'whoosh'); cue(st + w('lampu', 22), 'pop'); cue(st + w('menyala', 22), 'sparkle', { dur: 0.5 }); }
+    cue(st, 'whoosh'); cue(st + w('lampu', 22), 'pop'); cue(st + w('menyala', 22), 'sparkle', { dur: 0.5 }); cue(st, 'rain', { dur: 2.8 }); cue(st, 'room', { dur: 2.8 }); }
 
   // ══ S15 · pintu terbuka sedikit ════════════════════════════════════════
   { const st = cut(23), w = (s, ln, o = 0) => at(s, ln) - st + o;
@@ -401,7 +402,7 @@ export function buildShots() {
         K.pintu({ open });
         K.hujan(lt, 0.22);
       } });
-    cue(st, 'whoosh'); cue(st + w('terbuka', 23), 'slide', { dur: 0.6 }); }
+    cue(st, 'whoosh'); cue(st + w('terbuka', 23), 'slide', { dur: 0.6 }); cue(st, 'rain', { dur: 1.6 }); }
 
   // ══ S16 · siluet + gelombang suara menyebut nama ═══════════════════════
   { const st = cut(24), w = (s, ln, o = 0) => at(s, ln) - st + o;
@@ -417,39 +418,40 @@ export function buildShots() {
         const n = eo(seg(lt, w('namaku', 24, -0.25), w('namaku', 24, 0.2)));
         if (n > 0) { ctx.save(); ctx.globalAlpha = 0.45 * n; bigText('RAKA…', 560, 740, 68, C.lamp); ctx.restore(); }
       } });
-    cue(st, 'whoosh'); cue(st + w('suara', 24), 'tock'); cue(st + w('namaku', 24), 'thud', { gain: 0.4 }); }
+    cue(st, 'whoosh'); cue(st + w('suara', 24), 'tock'); cue(st + w('namaku', 24), 'thud', { gain: 0.4 }); cue(st, 'rain', { dur: 2.7 }); }
 
   // ══ S17 · Bu Tini keluar dari cahaya, memegang kunci ═══════════════════
   { const st = cut(25), w = (s, ln, o = 0) => at(s, ln) - st + o;
-    add({ id: 'S17', at: st, cam: [540, 900], zoom: 0.04, note: 'Bu Tini muncul; pill TETANGGA; kunci di tangan',
+    add({ id: 'S17', at: st, cam: [540, 900], zoom: 0.04, grade: ['#FFC96B', 0.05], note: 'Bu Tini muncul; pill TETANGGA; kunci di tangan',
       draw(lt) {
         K.pintu({ open: 0.5 });
         const k = eob(seg(lt, w('beli', 27, -0.25), w('beli', 27, 0.2)));
-        K.stand(540, 1840, 0.98, { look: 'nenek',
+        K.stand(540, 1840, 0.98, { look: 'nenek', light: { side: -1, rim: 0.5, shadow: 0.25 },
           ...K.emo(lt, { mouth: 'flat', brow: 0.7, eyes: 'closed' }, [w('menangis', 28, -0.2), { mouth: 'flat', brow: 0.9 }]),
           holding: k > 0 ? (x, y) => kunci(x, y, clamp(k)) : null });
         const p = eob(seg(lt, w('Tetangga', 26, -0.15), w('Tetangga', 26, 0.2)));
         if (p > 0) K.pill('TETANGGA KAMI', 540, 380, 38, C.ink, C.lamp, p);
       } });
-    cue(st, 'whoosh'); cue(st + w('Bu', 25), 'pop'); cue(st + w('beli', 27), 'tock'); }
+    cue(st, 'whoosh'); cue(st + w('Bu', 25), 'pop'); cue(st + w('beli', 27), 'tock'); cue(st, 'rain', { dur: 4.4 }); }
 
   // ══ S18a · close-up Bu Tini menangis, menyerahkan HP tua ═══════════════
   { const st = cut(28), w = (s, ln, o = 0) => at(s, ln) - st + o;
-    add({ id: 'S18a', at: st, cam: [540, 700], zoom: 0.04, note: 'close-up Bu Tini menangis; HP tua diserahkan',
+    add({ id: 'S18a', at: st, cam: [540, 700], zoom: 0.04, grade: ['#FFC96B', 0.06], note: 'close-up Bu Tini menangis; HP tua diserahkan',
       draw(lt) {
         fillAll('#0A111C');
         ctx.save(); ctx.globalAlpha = 0.12; ctx.fillStyle = C.lamp; ctx.fillRect(-300, -300, 900, H + 600); ctx.restore();
-        K.stand(480, 2200, 1.7, { look: 'nenek',
+        K.stand(480, 2200, 1.7, { look: 'nenek', light: { side: -1, rim: 0.45 }, tilt: -0.07,
           ...K.emo(lt, { mouth: 'flat', brow: 0.8, eyes: 'closed' }, [w('menangis', 28, -0.25), { mouth: 'o', brow: 0.9 }]) });
+        K.fgFrame(-1, 0.9);
         tears(420, 620, lt, 1); tears(548, 620, lt, 1);
         const p = eio(seg(lt, w('hape', 29, -0.25), w('hape', 29, 0.4)));
         if (p > 0) K.phone(lerp(790, 650, p), lerp(1200, 1080, p), 0.32, { screen: '#0A1220' });
       } });
-    cue(st, 'whoosh'); cue(st + w('menangis', 28), 'tock'); cue(st + w('hape', 29), 'slide', { dur: 0.4 }); }
+    cue(st, 'whoosh'); cue(st + w('menangis', 28), 'tock'); cue(st + w('hape', 29), 'slide', { dur: 0.4 }); cue(st, 'room', { dur: 4.5 }); }
 
   // ══ S18b · jangkar klaritas: HP yang mengirim order ════════════════════
   { const st = at('Dia', 29) - 0.08, w = (s, ln, o = 0) => at(s, ln) - st + o;
-    add({ id: 'S18b', at: st, cam: [540, 860], zoom: 0.05, note: 'close-up HP: PESANAN BARU / IBU / Bubur ayam',
+    add({ id: 'S18b', at: st, cam: [540, 860], zoom: 0.05, grade: ['#FFC96B', 0.05], note: 'close-up HP: PESANAN BARU / IBU / Bubur ayam',
       draw(lt) {
         fillAll('#0A111C');
         const k = eob(seg(lt, 0, 0.25));
@@ -468,7 +470,7 @@ export function buildShots() {
 
   // ══ S19 · foto Ibu + HP tua + pesan bubur ══════════════════════════════
   { const st = cut(30), w = (s, ln, o = 0) => at(s, ln) - st + o;
-    add({ id: 'S19', at: st, cam: [540, 900], zoom: 0.03, note: 'foto Ibu, HP, panah titip pesan; bubur di "bubur"',
+    add({ id: 'S19', at: st, cam: [540, 900], zoom: 0.03, grade: ['#FFC96B', 0.05], note: 'foto Ibu, HP, panah titip pesan; bubur di "bubur"',
       draw(lt) {
         fillAll('#0B1220');
         K.foto(310, 800, 0.95, { look: 'ibu' });
@@ -480,39 +482,38 @@ export function buildShots() {
         const c = eob(seg(lt, w('capek', 30, -0.15), w('capek', 30, 0.2)));
         if (c > 0) K.pill('CAPEK', 310, 480, 38, C.ink, C.red, c);
       } });
-    cue(st, 'whoosh'); cue(st + w('capek', 30), 'tock'); cue(st + w('bubur', 30), 'plop'); }
+    cue(st, 'whoosh'); cue(st + w('capek', 30), 'tock'); cue(st + w('bubur', 30), 'plop'); cue(st, 'room', { dur: 4.5 }); }
 
   // ══ S20 · buku catatan diserahkan ══════════════════════════════════════
   { const st = cut(31), w = (s, ln, o = 0) => at(s, ln) - st + o;
-    add({ id: 'S20', at: st, cam: [540, 900], zoom: 0.03, note: 'buku catatan meluncur dari kanan ke tengah',
+    add({ id: 'S20', at: st, cam: [540, 900], zoom: 0.03, grade: ['#FFC96B', 0.04], note: 'buku catatan meluncur dari kanan ke tengah',
       draw(lt) {
         fillAll('#0B1220');
         const k = eio(seg(lt, w('buku', 31, -0.3), w('buku', 31, 0.3)));
         K.buku(lerp(900, 540, k), 900, 1.1, { lines: [], rot: -0.06 + 0.06 * k });
-        ell(360, 1210, 92, 40, C.skin, -0.3); ell(720, 1210, 92, 40, C.skin, 0.3);
       } });
     cue(st, 'whoosh'); cue(st + w('buku', 31), 'slide', { dur: 0.5 }); }
 
   // ══ S21 · halaman dibalik, kalimat sama berulang ═══════════════════════
   { const st = cut(32), w = (s, ln, o = 0) => at(s, ln) - st + o;
-    add({ id: 'S21', at: st, cam: [540, 900], zoom: 0.04, note: 'halaman bertambah: kalimat yang sama berulang',
+    add({ id: 'S21', at: st, cam: [540, 900], zoom: 0.04, grade: ['#FFC96B', 0.04], note: 'halaman bertambah: kalimat yang sama berulang',
       draw(lt) {
         fillAll('#0B1220');
-        const n = Math.min(6, 1 + Math.floor(eo(seg(lt, w('berulang', 32, -0.25), w('berulang', 32, 0.45))) * 6));
+        const n = Math.min(6, 2 + Math.floor(eo(seg(lt, w('berulang', 32, -0.25), w('berulang', 32, 0.45))) * 5));
         K.buku(540, 900, 1.32, { repeat: n, repeatText: 'Raka sudah makan belum, ya?', rot: -0.03 });
         const p = eio(seg(lt, w('ditulis', 32, -0.25), w('ditulis', 32, 0.3)));
         if (p > 0) { ctx.save(); ctx.globalAlpha = 0.12 * (1 - p); ctx.fillStyle = '#000'; ctx.fillRect(220, 620, 640, 560); ctx.restore(); }
       } });
-    cue(st, 'whoosh'); cue(st + w('berulang', 32), 'slide', { dur: 0.6 }); }
+    cue(st, 'whoosh'); cue(st + w('berulang', 32), 'slide', { dur: 0.6 }); cue(st, 'room', { dur: 4.1 }); }
 
   // ══ S22 · close-up tulisan: Raka sudah makan belum, ya? ════════════════
   { const st = cut(33), w = (s, ln, o = 0) => at(s, ln) - st + o;
-    add({ id: 'S22', at: st, cam: [540, 900], zoom: 0.03, note: 'close-up tulisan Ibu; garis bawah di "makan"',
+    add({ id: 'S22', at: st, cam: [540, 900], zoom: 0.03, grade: ['#FFC96B', 0.04], note: 'close-up tulisan Ibu; garis bawah di "makan"',
       draw(lt) {
         fillAll('#0B1220');
         rr(60, 470, 960, 780, 16); ctx.fillStyle = P.paper; ctx.fill();
         ctx.save(); rr(60, 470, 960, 780, 16); ctx.clip();
-        ctx.font = 'italic 700 68px Inter'; ctx.fillStyle = P.ink; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+        ctx.font = '400 76px "Patrick Hand", Inter'; ctx.fillStyle = P.ink; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
         ctx.fillText('Raka sudah makan', 110, 700);
         ctx.fillText('belum, ya?', 110, 830);
         const u = eo(seg(lt, w('makan', 33, -0.15), w('makan', 33, 0.2)));
@@ -523,19 +524,19 @@ export function buildShots() {
 
   // ══ S23a · Raka menangis; siluet Ibu muncul di "pergi" ═════════════════
   { const st = cut(34), w = (s, ln, o = 0) => at(s, ln) - st + o;
-    add({ id: 'S23a', at: st, cam: [540, 820], zoom: 0.04, note: 'close-up Raka menangis; siluet Ibu samar di "pergi"',
+    add({ id: 'S23a', at: st, cam: [540, 820], zoom: 0.04, fadeIn: 0.35, flash: 0, note: 'close-up Raka menangis; siluet Ibu samar di "pergi"',
       draw(lt) {
         fillAll('#0A111C');
         const m = eo(seg(lt, w('pergi', 35, -0.35), w('pergi', 35, 0.3)));
         if (m > 0) { ctx.save(); ctx.globalAlpha = 0.16 * m; K.man({ x: 810, y: 1280, s: 0.9, look: 'ibu', mouth: 'smile' }); ctx.restore(); }
-        K.stand(210, 1840, 0.8, { look: 'nenek', mouth: 'flat', brow: 0.7, arm: K.ARM.point });
-        K.stand(560, 2200, 1.6, { look: 'ojol',
+        K.stand(210, 1840, 0.8, { look: 'nenek', mouth: 'flat', brow: 0.7, arm: K.ARM.point, light: { side: -1, rim: 0.2 } });
+        K.stand(560, 2200, 1.6, { look: 'ojol', light: { side: 1, rim: 0.3 }, tilt: 0.05,
           ...K.emo(lt, { mouth: 'flat', brow: 0.5, eyes: 'n' },
             [w('sadar', 34, -0.2), { mouth: 'flat', brow: 0.85, eyes: 'closed' }],
             [w('pergi', 35, -0.2), { mouth: 'flat', brow: 0.95, eyes: 'closed' }]) });
         tears(500, 680, lt, 1); tears(620, 680, lt, 1);
       } });
-    cue(st, 'whoosh'); cue(st + w('sadar', 34), 'tock'); cue(st + w('pergi', 35), 'sparkle', { dur: 0.8 }); }
+    cue(st, 'whoosh'); cue(st + w('sadar', 34), 'tock'); cue(st + w('pergi', 35), 'sparkle', { dur: 0.8 }); cue(st, 'room', { dur: 4.6 }); }
 
   // ══ S23b · Bu Tini menepuk pundak; kasih sayang pindah tangan ══════════
   { const st = cut(36), w = (s, ln, o = 0) => at(s, ln) - st + o;
@@ -544,9 +545,9 @@ export function buildShots() {
         fillAll('#0A111C');
         const m = 1 - eo(seg(lt, 0, 0.9));
         if (m > 0) { ctx.save(); ctx.globalAlpha = 0.14 * m; K.man({ x: 420, y: 1300, s: 0.9, look: 'ibu', mouth: 'smile' }); ctx.restore(); }
-        K.stand(350, 1840, 1.0, { look: 'nenek',
+        K.stand(350, 1840, 1.0, { look: 'nenek', light: { side: -1, rim: 0.3 },
           ...K.emo(lt, { mouth: 'flat', brow: 0.6, eyes: 'n' }, [w('orang', 36, -0.2), { mouth: 'smile', brow: 0.35, eyes: 'n' }]) });
-        K.stand(780, 1840, 1.0, { look: 'ojol', mouth: 'flat', brow: 0.7, eyes: 'closed' });
+        K.stand(780, 1840, 1.0, { look: 'ojol', mouth: 'flat', brow: 0.7, eyes: 'closed', light: { side: 1, rim: 0.3 } });
         const h = eo(seg(lt, w('orang', 36, -0.25), w('orang', 36, 0.2)));
         if (h > 0) { ctx.save(); ctx.globalAlpha = 0.95 * h; ell(650, 1000, 84, 36, C.skin, -0.35); ctx.restore(); }
       } });
@@ -564,7 +565,7 @@ export function buildShots() {
         const a = eob(seg(lt, w('bunyi', 37, -0.25), w('bunyi', 37, 0.2)));
         if (a > 0) notifCard(540, 560, 0.9 * a, 'IBU', 0);
       } });
-    cue(st, 'whoosh'); cue(st + w('bunyi', 37), 'pop'); }
+    cue(st, 'whoosh'); cue(st + w('bunyi', 37), 'pop'); cue(st, 'room', { dur: 2.5 }); cue(st + w('bunyi', 37), 'buzz'); }
 
   // ══ S25a · nama masih IBU; catatan kosong ══════════════════════════════
   { const st = cut(38), w = (s, ln, o = 0) => at(s, ln) - st + o;
@@ -598,7 +599,7 @@ export function buildShots() {
         for (let i = 0; i < 6; i++) { ctx.fillStyle = 'rgba(60,70,90,0.10)'; ctx.fillRect(110, 610 + i * 88, 860, 3); }
         const p = eo(seg(lt, w('Besok', 40, -0.25), w('makan', 40, 0.1)));
         ctx.save(); ctx.beginPath(); ctx.rect(100, 520, 880 * p, 660); ctx.clip();
-        ctx.font = 'italic 700 64px Inter'; ctx.fillStyle = P.ink; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+        ctx.font = '400 72px "Patrick Hand", Inter'; ctx.fillStyle = P.ink; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
         ctx.fillText('Besok temani', 110, 720);
         ctx.fillText('Bu Tini makan, ya.', 110, 850);
         ctx.restore();
@@ -621,7 +622,7 @@ export function buildShots() {
 
   // ══ S28 · penutup: dua mangkuk, kursi kosong, pertanyaan ═══════════════
   { const st = cut(42), w = (s, ln, o = 0) => at(s, ln) - st + o;
-    add({ id: 'S28', at: st, cam: [540, 900], zoom: 0.05, note: 'dua mangkuk + kursi kosong; siluet Ibu di "orang tuamu"',
+    add({ id: 'S28', at: st, cam: [540, 900], zoom: 0.05, grade: ['#FFC96B', 0.06], fadeIn: 0.5, flash: 0, note: 'dua mangkuk + kursi kosong; siluet Ibu di "orang tuamu"',
       draw(lt) {
         fillAll('#0B1220');
         ctx.fillStyle = '#121B28'; ctx.fillRect(-300, 0, W + 600, 1400);
@@ -632,20 +633,20 @@ export function buildShots() {
         ctx.fillStyle = '#0A1220'; ctx.fillRect(912, 220, 10, 300); ctx.fillRect(800, 360, 230, 10);
         // lampu gantung + kerucut cahaya
         line([[540, 0], [540, 250]], '#2A3444', 6); circle(540, 280, 34, C.lamp);
-        ctx.save(); ctx.globalAlpha = 0.05; circle(540, 300, 190, C.lamp); ctx.restore();
-        // meja + dua mangkuk
-        rr(80, 1120, 920, 40, 14); ctx.fillStyle = P.wood; ctx.fill();
-        K.bubur(350, 1080, 0.5, { steam: lt, spoon: 1 });
-        K.bubur(760, 1080, 0.5, { steam: 0 });
-        // kursi kosong: sandaran + dudukan + kaki
+        // kursi kosong (di belakang meja)
         const cx = 760, cy = 1080;
         ctx.fillStyle = '#2A3444'; rr(cx - 120, cy - 470, 240, 34, 12); ctx.fill();
         ctx.fillStyle = '#243040'; rr(cx - 120, cy - 436, 240, 220, 14); ctx.fill();
         ctx.fillStyle = '#3A4658'; rr(cx - 132, cy - 216, 264, 36, 10); ctx.fill();
-        line([[cx - 112, cy - 180], [cx - 122, cy]], '#1A2433', 16);
-        line([[cx + 112, cy - 180], [cx + 122, cy]], '#1A2433', 16);
+        line([[cx - 112, cy - 180], [cx - 122, cy + 70]], '#1A2433', 16);
+        line([[cx + 112, cy - 180], [cx + 122, cy + 70]], '#1A2433', 16);
+        // meja + dua mangkuk (menutup kaki kursi)
+        rr(80, 1120, 920, 40, 14); ctx.fillStyle = P.wood; ctx.fill();
+        ctx.fillStyle = '#0A111C'; ctx.fillRect(80, 1160, 920, 12);
+        K.bubur(350, 1080, 0.5, { steam: lt, spoon: 1 });
+        K.bubur(760, 1080, 0.5, { steam: 0 });
         // Raka
-        K.stand(230, 1840, 0.9, { look: 'ojol',
+        K.stand(230, 1840, 0.9, { look: 'ojol', light: { side: 1, rim: 0.35 }, tilt: 0.04,
           ...K.emo(lt, { mouth: 'flat', brow: 0.3, eyes: 'n' },
             [w('terakhir', 42, -0.2), { mouth: 'flat', brow: 0.5, eyes: 'n' }],
             [w('orang', 42, -0.2), { mouth: 'flat', brow: 0.65, eyes: 'n' }]) });
@@ -656,8 +657,9 @@ export function buildShots() {
           K.foto(540, 1010, 0.3, { look: 'ibu', ribbon: false, rot: 0.03 }); ctx.restore();
           ctx.save(); ctx.globalAlpha = 0.12 * m * (0.7 + 0.3 * Math.sin(lt * 2.5)); circle(540, 1010, 200, C.lamp); ctx.restore();
         }
+        K.fgFrame(1, 0.8);
       } });
-    cue(st, 'whoosh'); cue(st + w('terakhir', 42), 'tock'); }
+    cue(st, 'whoosh'); cue(st + w('terakhir', 42), 'tock'); cue(st, 'room', { dur: 3.6 }); }
 
   return { shots: S, cues: CUES };
 }

@@ -48,6 +48,21 @@ struktur `cerita`, penutup `tanya`, music `sad`). Palet malam dan ritme yang leb
   menurunkan ketiganya otomatis.
 - **Teks tulisan tangan** (`K.buku`, kertas catatan): minimal 40 px efektif pada kanvas 1080. Kalau tidak
   kebaca di layar HP, perbesar bukunya — jangan mengecilkan teks.
+- **Lighting pass:** karakter utama boleh diberi `light: { side, rim, shadow }` di `K.stand`/`K.man`.
+  Yang digambar: bayangan lantai (`K.shadow`) + specular pendek di mahkota rambut (`K.rim`). **Jangan**
+  menggambar busur penuh atau elips di belakang kepala — itu terbaca sebagai halo/band, bukan cahaya.
+- **Grade per shot:** `grade: ['#0B1220', 0.08]` untuk dingin, `['#FFC96B', 0.06]` untuk hangat. Satu wash
+  datar, bukan gradient. Dipakai untuk memisahkan babak (masa kini dingin, kilas balik hangat).
+- **Fade-in babak:** `fadeIn: 0.4, flash: 0` untuk pergantian lokasi/waktu. Jangan pakai fade di setiap cut.
+- **Foreground frame:** `K.fgFrame(side, a)` — tepi gelap 90 px di kiri/kanan + bar 44 px atas. Menambah
+  kedalaman tanpa parallax.
+- **Tipografi tulisan tangan:** `Patrick Hand` (OFL, `fonts/PatrickHand-Regular.ttf`) untuk buku, catatan,
+  dan kolom catatan HP. Inter tetap untuk caption, label, dan UI. Jangan memakai Inter italic untuk tulisan
+  tangan — terbaca sebagai font, bukan tulisan orang.
+- **Ambience:** `cue(t, 'rain'|'room'|'street'|'hum'|'buzz', { dur })`. Level sudah diatur di `mix.py`
+  (−24..−30 dB). Satu ambience per shot, jangan menumpuk.
+- **Napas & sway:** `K.man`/`K.stand` bernapas otomatis (2 px) dan kepala bergoyang halus. Foto memakai
+  `still: true` supaya tidak ikut bergerak.
 
 ## 2. Format
 - **1080x1920, 30 fps, default 35–50 s** (90–110 kata; sampai 2 menit / 340 kata bila cerita butuh — `NASKAH.md` §3). Jeda awal 0,45 s, outro 1,0 s (ada di `script.json`).
@@ -141,6 +156,9 @@ berkelok · `K.gutTube(y, t)` close-up usus lurus.
 **Grafis** `K.pill(text, x, y, size, bg, fg, scale)` · `K.tag(text, x, y, targetX, targetY, size, scale)` · `K.redX(x, y, s, alpha)`
 · `K.arrow(x, y, len, angle, alpha)` · `K.warning(x, y, s)` · `K.chomper(x, y, r, open, flip)` (enzim) · `K.burst(x, y, s, a)`
 · `K.speedLines(x, y, a)` · `K.shockLines(x, y, r, a)` · `bigText(text, x, y, size, fill, rot, scale)` (mis. "GULP!").
+**Lighting & framing** `K.shadow(x, fy, s, a)` bayangan lantai · `K.rim(x, headY, s, side, a)` specular
+rambut · `K.fgFrame(side, a)` tepi gelap foreground.
+
 **Naratif (mode `cerita`)**
 `K.night(t, o)` langit malam + bulan + silhouette atap · `K.jalanMalam(t, o)` jalan + ruko gelap + lampu ·
 `K.kamarMalam(o)` kamar + jendela bulan + kasur · `K.rumahMalam({ lit, door, sign })` rumah + jendela dapur ·
@@ -202,3 +220,10 @@ sesuai desain.
 - Jempol/tangan mengambang jauh dari tombol → ujung jari harus menyentuh tepi tombol, tambah lengan dari
   bawah layar supaya terbaca sebagai tangan.
 - Foto/buku kecil di tengah frame kosong → skala 1,3+, isi ruang dengan meja, lampu, atau jendela.
+- Rim light jadi halo/band di kepala → jangan gambar busur penuh atau elips di belakang kepala. Pakai
+  `K.rim` (specular pendek di rambut) + bayangan lantai; biarkan grade yang memisahkan karakter dari latar.
+- Tangan mengambang di samping buku → hapus, atau gambar lengan dari bawah layar. Tangan tanpa lengan
+  lebih buruk daripada tidak ada tangan.
+- Tulisan tangan masih terlihat seperti font → cek `@font-face` Patrick Hand dan `document.fonts.load`;
+  jangan pakai Inter italic sebagai pengganti.
+- Ambience menumpuk sampai suara penuh → satu ambience per shot, level −24..−30 dB.

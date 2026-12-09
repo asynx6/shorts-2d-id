@@ -9,7 +9,7 @@ const cv = document.getElementById('cv');
 setCtx(cv.getContext('2d'));
 const OP = (window.OP = { ready: false });
 
-function draw(t) {
+function draw(t, withCaption = true) {
   t = clamp(t, 0, T.dur - 1e-4);
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.letterSpacing = '0px';
   ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
@@ -26,6 +26,11 @@ function draw(t) {
   sh.draw(lt, d, t);
   ctx.restore();
   ctx.globalAlpha = 1; ctx.letterSpacing = '0px';
+  // color grade: satu wash datar per shot. Default mode cerita = biru malam tipis.
+  const g = sh.grade || (story ? ['#0B1220', 0.08] : null);
+  if (g) { ctx.save(); ctx.globalAlpha = g[1]; ctx.fillStyle = g[0]; ctx.fillRect(0, 0, W, H); ctx.restore(); }
+  // fade-in dari hitam untuk pergantian babak (mode cerita)
+  if (sh.fadeIn && lt < sh.fadeIn) { ctx.save(); ctx.globalAlpha = 1 - lt / sh.fadeIn; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H); ctx.restore(); }
   const flashA = sh.flash ?? (story ? 0.14 : 0.55);
   if (i > 0 && lt < 0.12) { ctx.fillStyle = '#FFFFFF'; ctx.globalAlpha = flashA * (1 - lt / 0.12); ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
   // fade to black at the end only: frame 0 must already show the hook object (no fade-in).
@@ -33,12 +38,13 @@ function draw(t) {
   const fadeDur = story ? 0.8 : 0.35;
   const fade = OP.script && OP.script.closing === 'loop' ? 1 : clamp((T.dur - t) / fadeDur);
   if (fade < 1) { ctx.fillStyle = '#000'; ctx.globalAlpha = 1 - fade; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
-  drawCaption(t);
+  if (withCaption) drawCaption(t);
 }
 
 (async () => {
   try {
     await document.fonts.load('900 100px Inter');
+    await document.fonts.load('400 40px "Patrick Hand"');
     const script = await (await fetch('script.json', { cache: 'no-store' })).json();
     await loadTiming();
     buildCaptions(script);
@@ -51,6 +57,26 @@ function draw(t) {
     OP.shots = () => shots.map((s, i) => ({ id: s.id, at: +s.at.toFixed(3), end: +(i < shots.length - 1 ? shots[i + 1].at : T.dur).toFixed(3), note: s.note || '' }));
     OP.captions = () => captionList().map((c) => ({ s: +c.s.toFixed(3), e: +c.e.toFixed(3), text: c.words.map((w) => (w.hi ? '*' : '') + w.txt).join(' ') }));
     OP.cues = () => cues.slice().sort((a, b) => a.t - b.t);
+    // cover: frame at t without captions + a title band. Used by tools/capture.mjs cover
+    OP.cover = (t, title) => {
+      draw(t, false);
+      ctx.save(); ctx.fillStyle = 'rgba(8,12,20,0.78)'; ctx.fillRect(0, 1060, W, 860); ctx.restore();
+      const words = String(title || '').toUpperCase().split(/\s+/).filter(Boolean), lines = []; let cur = '';
+      ctx.font = '900 92px Inter';
+      for (const w of words) {
+        const s = cur ? cur + ' ' + w : w;
+        if (ctx.measureText(s).width > 900 && cur) { lines.push(cur); cur = w; } else cur = s;
+      }
+      if (cur) lines.push(cur);
+      ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#FFD43B'; ctx.strokeStyle = '#1A1A1E'; ctx.lineWidth = 18; ctx.lineJoin = 'round';
+      const y0 = 1370 + (lines.length - 1) * 54;
+      lines.forEach((ln, i) => { ctx.strokeText(ln, W / 2, y0 + i * 108); ctx.fillText(ln, W / 2, y0 + i * 108); });
+      ctx.font = '700 32px Inter'; ctx.fillStyle = 'rgba(255,255,255,0.5)';
+      ctx.fillText('CERITA ILUSTRASI', W / 2, 1680);
+      ctx.restore();
+      return cv.toDataURL('image/jpeg', 0.92);
+    };
     OP.ready = true;
     // preview mode (not capture): play in real time, ?t=12.3 to hold a frame
     const q = new URLSearchParams(location.search);

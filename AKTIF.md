@@ -138,3 +138,17 @@ wajib ada di gambar, bukan hanya di narasi:
 
 Kalau penonton masih bertanya "jadi siapa yang kirim?" atau "kenapa dia di sana?", jangkar 2 belum
 selesai. Perbaiki naskahnya dulu, jangan menambah efek.
+
+## 14. Hidup di frame (`cerita`)
+
+Frame yang "bersih" belum tentu hidup. Yang membuat penonton betah:
+
+- **Napas:** karakter naik-turun 2 px (otomatis di `K.man`). Jangan matikan kecuali untuk foto (`still: true`).
+- **Rambut/kepala:** sway halus 0,006 rad (otomatis). Foto tetap diam.
+- **Uap & hujan:** `K.bubur(..., { steam: lt })`, `K.hujan(lt, 0.3)`.
+- **Ambience:** room tone di dalam, hujan di luar, jalan saat motor. Satu per shot, level −24..−30 dB.
+- **Foreground:** `K.fgFrame` di 2–3 shot kunci, bukan semua.
+- **Lighting:** bayangan lantai + specular rambut. Jangan halo.
+
+Aturan: kalau frame terlihat seperti foto diam, tambahkan **satu** gerakan kecil — napas, uap, hujan, atau
+rambut. Jangan menambah objek baru hanya untuk "ramai".

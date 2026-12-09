@@ -37,6 +37,7 @@ style-sheet.png                 lembar visual style
 example-aktif/                  template explainer: Kenapa Harga Berakhiran Sembilan, 36 s, 13 shot, 38 cue
 example-panjang/                contoh video panjang: Empat Saudara, 1:59
 example-cerita/                 template mode cerita: Order Masuk Jam Dua Malam, 1:43, 30 shot
+example-cerita/fonts/PatrickHand-Regular.ttf   font tulisan tangan (OFL)
 example/                        contoh minimal upstream (30 s, tanpa narasi)
 scripts/voice_id.py             narasi multi-bahasa + timing kata (edge-tts) — INI yang dipakai
 scripts/voice.py                narasi Inggris (Kokoro)
@@ -79,6 +80,7 @@ QS='&res=0.8&aa=0&shadow=1024' node tools/capture.mjs check     # harus CHECK OK
 node tools/capture.mjs cues
 $S/scripts/py tools/mix.py .                           # data/mix.wav
 QS='&res=0.8&aa=0&shadow=1024' node tools/capture.mjs frames review/a "2,6,10,..."  # QA
+node tools/capture.mjs cover review/cover.jpg 5.5 "JUDUL VIDEO"   # thumbnail
 QS='&res=0.8&aa=0&shadow=1024' FPS=30 node tools/capture.mjs video renders/out.mp4
 ```
 
@@ -121,6 +123,18 @@ satu visual rantai.
 
 Komponen baru: `K.night`, `K.jalanMalam`, `K.kamarMalam`, `K.rumahMalam`, `K.pintu`, `K.kamarKosong`,
 `K.warungMalam`, `K.orderPhone`, `K.bubur`, `K.buku`, `K.motor`, `K.foto`, `K.hujan`, `CHAR.ojol`.
+
+### Visual credibility
+
+- **Lighting:** `K.shadow` (bayangan lantai) + `K.rim` (specular rambut) + `light` di `K.stand`/`K.man`.
+  Tanpa halo, tanpa gradient.
+- **Handwriting:** Patrick Hand (OFL, `fonts/PatrickHand-Regular.ttf`) untuk buku, catatan, dan kolom
+  catatan HP. Inter tetap untuk caption, label, dan UI.
+- **Grade & fade:** `grade` per shot (`['#0B1220', 0.08]` dingin, `['#FFC96B', 0.06]` hangat) + `fadeIn`
+  untuk pergantian babak.
+- **Ambience:** `rain`, `room`, `street`, `hum`, `buzz` di `mix.py`; satu per shot, −24..−30 dB.
+- **Life:** napas 2 px, sway kepala, uap, hujan. Foto memakai `still: true`.
+- **Cover:** `node tools/capture.mjs cover review/cover.jpg 5.5 "JUDUL"` — frame tanpa caption + band judul.
 
 ## Aturan yang tidak boleh dilanggar
 

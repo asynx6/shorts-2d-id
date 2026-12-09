@@ -86,6 +86,45 @@ def alarm(d=2.0, **_):
     for st in np.arange(0, d - 0.25, 0.5): i = int(st * SR); x[i:i + len(one)] += one
     return lp(x, 900) * 0.55
 
+def rain(d=3.0, **_):
+    """soft rain bed: band-passed noise + sparse droplets"""
+    n = noise(d); x = bp(n, 350, 5200) * 0.55
+    for _ in range(int(d * 26)):
+        st = int(rng.integers(0, max(1, len(x) - int(0.03 * SR))))
+        f = rng.uniform(1600, 3800); b = sweep(f, f * 0.7, 0.03) * env(int(0.03 * SR), 0.001, 9)
+        x[st:st + len(b)] += b * rng.uniform(0.04, 0.12)
+    e = np.minimum(1, np.linspace(0, 5, len(x))) * np.minimum(1, np.linspace(5, 0, len(x)))
+    return lp(x, 5600) * e * 0.5
+
+def room(d=3.0, **_):
+    """room tone: low brown noise + faint 50 Hz mains hum"""
+    t = tt(d); n = lp(noise(d), 180) * 0.5
+    hum = np.sin(2 * np.pi * 50 * t) * 0.02 + np.sin(2 * np.pi * 100 * t) * 0.008
+    x = n + hum
+    e = np.minimum(1, np.linspace(0, 4, len(x))) * np.minimum(1, np.linspace(4, 0, len(x)))
+    return x * e * 0.7
+
+def street(d=3.0, **_):
+    """night street: low rumble + occasional car passing"""
+    x = lp(noise(d), 420) * 0.5
+    for _ in range(max(1, int(d * 1.2))):
+        st = int(rng.integers(0, max(1, len(x) - int(0.9 * SR))))
+        car = bp(noise(0.9), 180, 900) * np.sin(np.pi * np.linspace(0, 1, int(0.9 * SR))) ** 2 * 0.18
+        x[st:st + len(car)] += car
+    e = np.minimum(1, np.linspace(0, 4, len(x))) * np.minimum(1, np.linspace(4, 0, len(x)))
+    return x * e * 0.8
+
+def hum(d=3.0, **_):
+    """fridge / fluorescent hum for interiors"""
+    t = tt(d); x = np.sin(2 * np.pi * 50 * t) * 0.06 + np.sin(2 * np.pi * 100 * t) * 0.025 + lp(noise(d), 120) * 0.2
+    e = np.minimum(1, np.linspace(0, 4, len(x))) * np.minimum(1, np.linspace(4, 0, len(x)))
+    return x * e
+
+def buzz(d=0.4, **_):
+    """phone vibration: short low buzz"""
+    t = tt(d); x = np.sign(np.sin(2 * np.pi * 170 * t)) * 0.25 + np.sin(2 * np.pi * 85 * t) * 0.15
+    return lp(x, 1200) * env(len(t), 0.005, 3)
+
 def inhale(d=1.0, **_):
     n = bp(noise(d), 300, 2600); k = np.linspace(0, 1, len(n)); e = np.sin(np.pi * np.minimum(1, k * 1.15)) ** 1.5 * (0.6 + 0.4 * k)
     return n / (np.abs(n).max() + 1e-9) * e * 0.5
@@ -94,9 +133,11 @@ def heartbeat(**_):
     x = np.concatenate([one(0.16, 58), np.zeros(int(0.09 * SR)), one(0.2, 52) * 0.75]); return lp(x, 300) * 1.0
 
 FX = dict(inhale=inhale, heartbeat=heartbeat, whoosh=whoosh, slide=slide, pop=pop, plop=plop, gulp=gulp, boing=boing, bubbles=bubbles, sizzle=sizzle,
-          sparkle=sparkle, thud=thud, slam=slam, tock=tock, zip=zip_, alarm=alarm)
+          sparkle=sparkle, thud=thud, slam=slam, tock=tock, zip=zip_, alarm=alarm,
+          rain=rain, room=room, street=street, hum=hum, buzz=buzz)
 LEVEL = dict(inhale=-15, heartbeat=-8, whoosh=-17, slide=-19, pop=-14, plop=-15, gulp=-11, boing=-15, bubbles=-21, sizzle=-18, sparkle=-17,
-             thud=-11, slam=-9, tock=-18, zip=-14, alarm=-17)
+             thud=-11, slam=-9, tock=-18, zip=-14, alarm=-17,
+             rain=-24, room=-30, street=-26, hum=-28, buzz=-16)
 
 
 # ---------- the music bed: soft pad + plucked arpeggio, 100 BPM, I–vi–IV–V ----------

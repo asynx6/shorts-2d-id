@@ -304,6 +304,8 @@ function skeletonTorso(pulse, sw = 164) {
 function head(o) {
   const P = o.P || CHAR.default, HS = P.hairStyle || 'short';
   ctx.save(); ctx.translate(0, -350);
+  const sway = o.still ? 0 : Math.sin(NOW * 1.1 + (o.x || 0) * 0.01) * 0.006;
+  ctx.rotate((o.tilt || 0) + sway);
   if (HS === 'long') { // hair mass behind the neck, down past the shoulders
     ctx.beginPath(); ctx.moveTo(-112, -60); ctx.quadraticCurveTo(-150, 40, -128, 150);
     ctx.quadraticCurveTo(-60, 186, 0, 178); ctx.quadraticCurveTo(60, 186, 128, 150);
@@ -417,6 +419,29 @@ function accHead(kind, P) {
 // film time of the frame being drawn; shots.js sets it in its `add` wrapper (K.setNow(t)).
 export let NOW = 0;
 export const setNow = (t) => (NOW = t);
+
+/** foreground frame: tepi gelap di kiri/kanan + bar tipis atas, untuk kedalaman. side = 1 kanan, -1 kiri */
+export function fgFrame(side = 1, a = 0.9) {
+  ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = '#04070D';
+  ctx.fillRect(side > 0 ? W - 90 : -300, -300, 390, H + 600);
+  ctx.fillRect(-300, 0, W + 600, 44);
+  ctx.restore();
+}
+
+/** bayangan lantai datar di bawah karakter. fy = garis kaki */
+export function shadow(x, fy, s = 1, a = 0.3) {
+  ctx.save(); ctx.globalAlpha = a; ell(x, fy + 10 * s, 200 * s, 36 * s, '#04070D'); ctx.restore();
+}
+/** rim light hangat di tepi kepala: glow lembut + highlight pendek di atas, bukan lingkaran penuh.
+ *  side = 1 (kanan) atau -1 (kiri) */
+export function rim(x, headY, s = 1, side = 1, a = 0.42) {
+  ctx.save(); ctx.lineCap = 'round';
+  // specular pendek di mahkota rambut, mengikuti lengkung kepala. Tanpa halo/busur penuh.
+  ctx.globalAlpha = a * 0.7; ctx.strokeStyle = C.lamp; ctx.lineWidth = 8 * s;
+  const a0 = side > 0 ? -1.35 : Math.PI - 1.05, a1 = side > 0 ? -0.75 : Math.PI + 0.35;
+  ctx.beginPath(); ctx.arc(x + side * 4 * s, headY, 104 * s, a0, a1); ctx.stroke();
+  ctx.restore();
+}
 /** stand(x, fy, s, o) = K.man with the FEET on fy (not the chest origin). fy 1780-1840 keeps the
  *  face above the caption band; eyes blink on a ~3 s cycle with a phase per x, so the face is alive.
  *  emo(lt, base, ...steps) = expression that reacts: emo(lt, { mouth: 'smile' }, [w('tidak'), { mouth: 'flat', brow: 0.6 }]) */
@@ -442,7 +467,15 @@ export function man(o) {
   const P = typeof o.look === 'string' ? { ...CHAR.default, ...(CHAR[o.look] || {}) } : { ...CHAR.default, ...(o.look || {}) };
   const sw = (P.body === 'f' ? 136 : 164);
   o.P = P; o._sw = sw;
-  ctx.save(); ctx.translate(o.x, o.y); ctx.scale(s, s);
+  // lighting pass: bayangan lantai + rim hangat, digambar SEBELUM karakter (jadi di belakangnya)
+  if (o.light) {
+    const L = typeof o.light === 'object' ? o.light : {};
+    shadow(o.x, o.y + 620 * s, s, L.shadow == null ? 0.3 : L.shadow);
+    rim(o.x, o.y - 350 * s, s, L.side == null ? 1 : L.side, L.rim == null ? 0.42 : L.rim);
+  }
+  // napas: gerak vertikal 2 px, cukup untuk membuat frame terasa hidup
+  const br = (o.still || o.breath === false) ? 0 : Math.sin(NOW * 2.1 + o.x * 0.01) * 2.2;
+  ctx.save(); ctx.translate(o.x, o.y + br); ctx.scale(s, s);
   if (XR) {
     for (const x of [-128, 6]) {
       rr(x, 180, 122, 440, 40); ctx.fillStyle = C.xnavy; ctx.fill(); ctx.lineWidth = 7; ctx.strokeStyle = C.cyan; ctx.stroke();
@@ -798,7 +831,7 @@ export function kamarKosong(t = 0) {
   rr(60, 1020, 170, 120, 8); ctx.fillStyle = '#9A7A4A'; ctx.fill();
   // bohlam (di kanan, supaya tidak memotong wajah karakter di tengah)
   line([[850, 0], [850, 250]], '#2A3444', 6); circle(850, 276, 26, '#3A4658');
-  ctx.save(); ctx.globalAlpha = 0.10; circle(850, 300, 170, C.lamp); ctx.restore();
+  ctx.save(); ctx.globalAlpha = 0.05; circle(850, 300, 170, C.lamp); ctx.restore();
   for (let i = 0; i < 16; i++) {
     ctx.save(); ctx.globalAlpha = 0.08 + 0.12 * Math.abs(Math.sin(t * 0.8 + i)); circle(180 + rnd(i) * 720, 380 + rnd(i + 7) * 760, 2.5, C.moon); ctx.restore();
   }
@@ -869,11 +902,11 @@ export function orderPhone(x, y, s, o = {}) {
       if (o.noteHi) { ctx.save(); ctx.globalAlpha = 0.85 * o.noteHi; rr(sx + 38, sy + 610, sw - 76, 112, 12); ctx.strokeStyle = C.lamp; ctx.lineWidth = 4; ctx.stroke(); ctx.restore(); }
       if (o.cursor) { ctx.save(); ctx.globalAlpha = 0.55 + 0.45 * Math.sin((o.t || 0) * 8); ctx.fillStyle = C.lamp; ctx.fillRect(sx + 52, sy + 632, 6, 42); ctx.restore(); }
       if (o.note) {
-        const lines = wrapLines(o.note, sw - 110, 'italic 700 30px Inter');
+        const lines = wrapLines(o.note, sw - 110, '400 36px "Patrick Hand", Inter');
         lines.forEach((ln, i) => {
           ctx.save(); ctx.globalAlpha = clamp((o.noteAt == null ? 1 : o.noteAt) * lines.length - i);
-          ctx.fillStyle = C.lamp; ctx.font = 'italic 700 30px Inter';
-          ctx.fillText(ln, sx + 50, sy + 640 + i * 40); ctx.restore();
+          ctx.fillStyle = C.lamp; ctx.font = '400 36px "Patrick Hand", Inter';
+          ctx.fillText(ln, sx + 50, sy + 642 + i * 42); ctx.restore();
         });
       }
       const by = sy + sh - 132, bw = (sw - 96) / 2;
@@ -931,12 +964,12 @@ export function buku(x, y, s, o = {}) {
   const lines = o.lines || [];
   lines.forEach((ln, i) => {
     ctx.save(); ctx.translate(-264, -176 + i * 56); ctx.rotate((rnd(i + 3) - 0.5) * 0.02);
-    ctx.font = 'italic 700 34px Inter'; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    ctx.font = '400 46px "Patrick Hand", Inter'; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
     ctx.fillStyle = o.hi === i ? C.ink : '#2E3C52'; ctx.fillText(ln, 0, 0); ctx.restore();
   });
   if (o.repeat) for (let i = 0; i < o.repeat; i++) {
     ctx.save(); ctx.translate(-264, -176 + i * 50); ctx.rotate((rnd(i + 9) - 0.5) * 0.02);
-    ctx.font = 'italic 700 34px Inter'; ctx.fillStyle = '#2E3C52';
+    ctx.font = '400 42px "Patrick Hand", Inter'; ctx.fillStyle = '#2E3C52';
     ctx.fillText(o.repeatText || 'Raka sudah makan belum, ya?', 0, 0); ctx.restore();
   }
   ctx.restore();
@@ -979,7 +1012,7 @@ export function foto(x, y, s, o = {}) {
   rr(-170, -220, 340, 440, 8); ctx.fillStyle = '#E9DCC2'; ctx.fill();
   ctx.save(); rr(-170, -220, 340, 440, 8); ctx.clip();
   ctx.fillStyle = '#E4D3B4'; ctx.fillRect(-170, -220, 340, 440);
-  man({ x: 0, y: 118, s: 0.44, look: o.look || 'ibu', mouth: o.mouth || 'smile', brow: 0.1 });
+  man({ x: 0, y: 118, s: 0.44, look: o.look || 'ibu', mouth: o.mouth || 'smile', brow: 0.1, still: true });
   ctx.restore();
   ctx.save(); ctx.globalAlpha = 0.10; ctx.fillStyle = '#FFFFFF';
   ctx.beginPath(); ctx.moveTo(-170, -220); ctx.lineTo(-30, -220); ctx.lineTo(-170, 40); ctx.closePath(); ctx.fill(); ctx.restore();

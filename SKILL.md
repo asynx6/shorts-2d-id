@@ -98,6 +98,8 @@ bagian 3** — jangan berhenti untuk minta persetujuan "Bangun?"; user minta vid
      di dalam ruangan. Pilih peran `K.CHAR` yang sesuai, jangan `default` untuk semua.
 6. Di folder project: `node tools/capture.mjs check` (harus **CHECK OK**) → `node tools/capture.mjs cues`
    → `SKILL/scripts/py tools/mix.py .` → QA (bagian 4) → `node tools/capture.mjs video renders/<nama>.mp4`.
+7. Cover: `node tools/capture.mjs cover review/cover.jpg 5.5 "JUDUL VIDEO"` — frame tanpa caption + band
+   judul. Ambil detik yang memuat hook (nama/benda), bukan frame kosong.
 
 ## 4. QA: jangan pernah kirim frame yang belum dilihat
 `node tools/capture.mjs frames review/a "2,6,10,..."` minimal 20 titik (satu per shot untuk video panjang),
@@ -119,6 +121,9 @@ lalu lihat tiap frame. Untuk tiap frame tanya:
 - **Klaritas (mode `cerita`):** dengan audio dimatikan, apakah urutan gambar masih menjawab siapa, apa,
   bagaimana, kenapa, dan apa artinya? Kalau penonton harus menyimpulkan mekanisme, tambahkan satu baris
   eksplisit + satu visual rantai (HP di tangan siapa, buku, `HAPE IBU → BU TINI → ORDER`).
+- **Lighting:** ada bayangan lantai? Rim tidak berbentuk halo/band? Karakter tidak terasa "ditempel" di latar?
+- **Tulisan tangan:** memakai Patrick Hand (bukan Inter italic)? Kebaca di layar HP?
+- **Ambience:** ada room tone/hujan/jalan di shot yang seharusnya? Tidak menumpuk sampai suara penuh?
 Perbaiki → render ulang frame → cek lagi. Sebut ke user apa yang ditemukan dan diperbaiki.
 
 ## 5. Kirim
@@ -134,8 +139,9 @@ Perbaiki → render ulang frame → cek lagi. Sebut ke user apa yang ditemukan d
     relevan untuk Shorts.
   - Tambahkan baris `Cerita ilustrasi` di deskripsi **hanya kalau** tokoh/kejadiannya rekaan — baris ini
     boleh ikut di-copy, bukan imbauan ke user.
-- **Variasi cover/thumbnail:** warna latar dan teks utama berganti antar video, tidak boleh sama dengan
-  2 video terakhir. Cek folder project sebelumnya sebelum memilih warna.
+- **Cover:** `node tools/capture.mjs cover review/cover.jpg <detik> "JUDUL"` — frame tanpa caption + band
+  judul. Pilih detik yang memuat hook (nama, angka, benda). Warna band dan teks berganti antar video,
+  tidak boleh sama dengan 2 video terakhir.
 
 ## 6. Gagal yang sudah pernah kejadian (jangan diulang)
 - **`word "X" not found in line N`** — `Wd()` melempar kalau kata tidak ada di baris itu. Penyebab tersering:
@@ -156,6 +162,9 @@ Perbaiki → render ulang frame → cek lagi. Sebut ke user apa yang ditemukan d
 - **Reveal tulisan terpotong di tengah kata** — reveal per baris (dua clip), bukan satu clip untuk dua baris.
 - **Shot malam jadi lubang hitam** — naikkan tone latar, tambah lampu/rim bulan; jangan menggelapkan karakter.
 - **Buku/foto terlalu kecil** — skala 1,3+, isi ruang dengan meja/lampu/jendela.
+- **Tulisan tangan masih Inter italic** — font Patrick Hand tidak ter-load; cek `index.html` + `document.fonts.load`.
+- **Rim jadi halo/band** — jangan gambar busur penuh di belakang kepala; pakai `K.rim` (specular rambut).
+- **Tangan mengambang di samping buku** — hapus, atau gambar lengan dari bawah layar.
 - **Jangan pakai `sleep` >420 s di satu perintah terminal** (timeout keras). Pakai `sleep 400` berulang.
 
 ## Never
