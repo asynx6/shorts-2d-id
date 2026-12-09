@@ -369,6 +369,8 @@ export const CHAR = {
   petani: { skin: '#B87A52', skinShade: '#A16845', hair: '#1D1610', hairHi: '#31261B', top: '#8DA86B', topShade: '#748D57', bottom: '#4E4234', acc: 'hat' },
   satpam: { skin: '#D8A07A', hair: '#221A14', hairHi: '#3A2C21', top: '#33465E', topShade: '#28384B', bottom: '#2A3546', bottomShade: '#1F2836', acc: 'badge' },
   kurir: { skin: '#DCA67F', hair: '#1F1813', hairHi: '#382A20', top: '#3E9E63', topShade: '#2F7E4E', bottom: '#3A4250', bottomShade: '#2E3541', acc: 'bag' },
+  // driver ojol malam: jaket hijau, celana gelap, tas selempang
+  ojol: { skin: '#D8A077', skinShade: '#C08A62', hair: '#1C1511', hairHi: '#33261C', top: '#2E9E5B', topShade: '#1F7343', bottom: '#2A3444', bottomShade: '#1F2836', acc: 'bag' },
 };
 
 /** body accessories: drawn with the torso, under the head */
@@ -495,10 +497,10 @@ export function phone(x, y, s, o = {}) {
 }
 
 /** status bar: clock, signal, wifi, battery */
-function statusBar(sx, sy, sw, dark) {
+function statusBar(sx, sy, sw, dark, clock = '21.04') {
   const c = dark ? '#FFFFFF' : '#111B21';
   ctx.save(); ctx.font = '700 26px Inter'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-  ctx.fillStyle = c; ctx.fillText('21.04', sx + 44, sy + 44);
+  ctx.fillStyle = c; ctx.fillText(clock, sx + 44, sy + 44);
   ctx.textAlign = 'right'; ctx.fillText('4G', sx + sw - 116, sy + 44);
   for (let i = 0; i < 4; i++) { const h = 8 + i * 6; rr(sx + sw - 104 + i * 12, sy + 48 - h, 8, h, 2); ctx.fillStyle = c; ctx.fill(); }
   ctx.beginPath(); ctx.arc(sx + sw - 118, sy + 44, 13, Math.PI * 1.25, Math.PI * 1.75); ctx.strokeStyle = c; ctx.lineWidth = 5; ctx.stroke();
@@ -648,4 +650,353 @@ export function waChat(x, y, s, o = {}) {
 export function foodAt(u) {
   const P = FOOD_PATH, n = P.length - 1, k = clamp(u) * n, i = Math.min(n - 1, Math.floor(k)), f = k - i;
   return [lerp(P[i][0], P[i + 1][0], f), lerp(P[i][1], P[i + 1][1], f)];
+}
+
+// ═════════════════════════ NARRATIVE KIT · mode "cerita" ═════════════════════════
+// Malam, jalan, rumah, HP order, bubur, buku, motor, foto. Semua flat: cahaya = bentuk
+// transparan datar, tanpa gradient atau blur. Dipakai example-cerita.
+
+/** langit malam: bulan, bintang, silhouette atap. o = { bg, roofs, moon, stars } */
+export function night(t = 0, o = {}) {
+  fillAll(o.bg || C.night);
+  if (o.moon !== false) {
+    ctx.save(); ctx.globalAlpha = 0.08; circle(858, 292, 190, C.moon); ctx.restore();
+    circle(858, 292, 86, C.moon);
+    circle(828, 266, 13, '#D8D1BC'); circle(890, 322, 19, '#D8D1BC'); circle(872, 244, 8, '#D8D1BC');
+  }
+  if (o.stars !== false) for (let i = 0; i < 22; i++) {
+    const x = rnd(i + 2) * W, y = 70 + rnd(i + 40) * 700;
+    ctx.save(); ctx.globalAlpha = 0.16 + 0.42 * Math.abs(Math.sin(t * 0.6 + i * 1.7));
+    circle(x, y, 1.5 + rnd(i + 9) * 2.2, C.moon); ctx.restore();
+  }
+  if (o.roofs !== false) {
+    ctx.fillStyle = C.nightDeep; ctx.beginPath(); ctx.moveTo(-300, 1010);
+    for (let i = 0; i < 10; i++) {
+      const x = -300 + i * 160, h = 90 + rnd(i + 5) * 190;
+      ctx.lineTo(x, 1010 - h); ctx.lineTo(x + 130, 1010 - h); ctx.lineTo(x + 130, 1010);
+    }
+    ctx.lineTo(W + 300, 1010); ctx.lineTo(W + 300, H + 300); ctx.lineTo(-300, H + 300); ctx.closePath(); ctx.fill();
+  }
+}
+
+/** tiang lampu jalan + kerucut cahaya. base = y tanah */
+export function lampJalan(x, base, h, a = 1) {
+  ctx.fillStyle = C.concreteHi; ctx.fillRect(x - 10, base - h, 20, h);
+  ctx.fillStyle = C.concreteHi; ctx.fillRect(x - 10, base - h, 160, 16);
+  circle(x + 150, base - h + 18, 24, C.lamp);
+  ctx.save(); ctx.globalAlpha = 0.10 * a; ctx.fillStyle = C.lamp;
+  ctx.beginPath(); ctx.moveTo(x + 150, base - h + 18); ctx.lineTo(x - 30, base); ctx.lineTo(x + 330, base); ctx.closePath(); ctx.fill(); ctx.restore();
+  ctx.save(); ctx.globalAlpha = 0.14 * a; circle(x + 150, base - h + 18, 62, C.lamp); ctx.restore();
+}
+
+/** jalan malam: deret ruko gelap, aspal, lampu. o = { lamps, lampA, wet } */
+export function jalanMalam(t = 0, o = {}) {
+  night(t, { roofs: false });
+  for (let i = 0; i < 5; i++) {
+    const x = -280 + i * 320, w = 330, h = 600 + rnd(i + 11) * 220, top = 1010 - h;
+    ctx.fillStyle = i % 2 ? '#111A29' : '#0E1624'; ctx.fillRect(x, top, w, h);
+    ctx.fillStyle = '#0A111C'; ctx.fillRect(x, top, w, 22);
+    if (i === 2 || i === 4) { ctx.fillStyle = 'rgba(255,201,107,0.14)'; ctx.fillRect(x + 60, top + 170, 100, 120); }
+  }
+  ctx.fillStyle = '#141C28'; ctx.fillRect(-300, 1240, W + 600, 700);
+  ctx.fillStyle = '#0F1621'; ctx.fillRect(-300, 1240, W + 600, 24);
+  for (let i = 0; i < 4; i++) { rr(-140 + i * 340, 1640, 210, 20, 8); ctx.fillStyle = 'rgba(255,255,255,0.32)'; ctx.fill(); }
+  const n = o.lamps == null ? 2 : o.lamps;
+  for (let i = 0; i < n; i++) lampJalan(120 + i * 560, 1240, 720, o.lampA == null ? 1 : o.lampA);
+}
+
+/** kamar malam: dinding, jendela bulan, kasur. Meja digambar shot. */
+export function kamarMalam(o = {}) {
+  fillAll('#0D1624');
+  ctx.fillStyle = '#101B2B'; ctx.fillRect(-300, 0, W + 600, 1240);
+  if (o.window !== false) {
+    rr(610, 210, 400, 470, 14); ctx.fillStyle = '#0A1220'; ctx.fill();
+    rr(630, 230, 360, 430, 10); ctx.fillStyle = '#122238'; ctx.fill();
+    circle(812, 372, 58, C.moon);
+    ctx.fillStyle = '#0A1220'; ctx.fillRect(802, 230, 12, 430); ctx.fillRect(630, 430, 360, 12);
+    ctx.save(); ctx.globalAlpha = 0.07; ctx.fillStyle = C.moon;
+    ctx.beginPath(); ctx.moveTo(630, 430); ctx.lineTo(990, 430); ctx.lineTo(1100, 1240); ctx.lineTo(300, 1240); ctx.closePath(); ctx.fill(); ctx.restore();
+  }
+  if (o.bed !== false) {
+    ctx.fillStyle = '#16202F'; rr(-80, 1080, 560, 300, 24); ctx.fill();
+    ctx.fillStyle = '#1D2A3D'; rr(-60, 1030, 230, 100, 20); ctx.fill();
+    ctx.fillStyle = '#0B1220'; ctx.fillRect(-80, 1360, 560, 34);
+  }
+  ctx.fillStyle = '#0A111C'; ctx.fillRect(-300, 1380, W + 600, 600);
+  ctx.fillStyle = '#0C1521'; ctx.fillRect(-300, 1360, W + 600, 24);
+}
+
+/** rumah lama malam. o = { lit 0..1 (jendela dapur), door, sign } */
+export function rumahMalam(o = {}) {
+  night(0, { roofs: false });
+  ctx.fillStyle = '#0A111C'; ctx.fillRect(-300, 1240, W + 600, 700);
+  // pagar rendah + gerbang
+  ctx.fillStyle = '#0C1420'; ctx.fillRect(-300, 1180, W + 600, 16);
+  for (let i = 0; i < 20; i++) ctx.fillRect(-280 + i * 78, 1180, 12, 60);
+  rr(60, 1140, 240, 100, 6); ctx.strokeStyle = '#1A2433'; ctx.lineWidth = 9; ctx.stroke();
+  // badan rumah
+  const hx = 120, hw = 840, top = 520;
+  ctx.fillStyle = '#16202F'; ctx.fillRect(hx, top, hw, 720);
+  ctx.fillStyle = '#101826'; ctx.beginPath(); ctx.moveTo(hx - 80, top); ctx.lineTo(hx + hw / 2, top - 210); ctx.lineTo(hx + hw + 80, top); ctx.closePath(); ctx.fill();
+  // rim bulan di tepi atap, supaya bentuk rumah terbaca di malam
+  ctx.save(); ctx.globalAlpha = 0.22; ctx.strokeStyle = C.moon; ctx.lineWidth = 6;
+  ctx.beginPath(); ctx.moveTo(hx - 80, top); ctx.lineTo(hx + hw / 2, top - 210); ctx.lineTo(hx + hw + 80, top); ctx.stroke(); ctx.restore();
+  // jendela mati
+  for (const wx of [hx + 70, hx + 640]) { rr(wx, top + 130, 150, 180, 8); ctx.fillStyle = '#0B1626'; ctx.fill(); }
+  // pintu
+  rr(hx + 380, top + 540, 140, 180, 6); ctx.fillStyle = '#0A1220'; ctx.fill();
+  // jendela dapur menyala
+  const lit = clamp(o.lit || 0);
+  if (lit > 0) {
+    const wx = hx + 410, wy = top + 300;
+    rr(wx, wy, 180, 160, 8); ctx.fillStyle = `rgba(255,201,107,${0.18 + 0.82 * lit})`; ctx.fill();
+    ctx.fillStyle = '#111A28'; ctx.fillRect(wx + 84, wy, 12, 160); ctx.fillRect(wx, wy + 74, 180, 12);
+    ctx.save(); ctx.globalAlpha = 0.15 * lit; ctx.fillStyle = C.lamp;
+    ctx.beginPath(); ctx.moveTo(wx, wy + 160); ctx.lineTo(wx - 150, 1240); ctx.lineTo(wx + 330, 1240); ctx.lineTo(wx + 180, wy + 160); ctx.closePath(); ctx.fill(); ctx.restore();
+  }
+  if (o.sign) {
+    ctx.save(); ctx.translate(hx + 60, top + 640); ctx.rotate(-0.05);
+    rr(0, 0, 320, 110, 8); ctx.fillStyle = '#E8E2CF'; ctx.fill();
+    ctx.fillStyle = '#C0392B'; ctx.font = '900 52px Inter'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(o.sign, 160, 58); ctx.restore();
+  }
+}
+
+/** pintu dekat: panel terbuka, cahaya hangat tumpah. o = { open 0..1 } */
+export function pintu(o = {}) {
+  const open = clamp(o.open || 0);
+  fillAll('#070C15');
+  ctx.fillStyle = '#101A28'; ctx.fillRect(-300, 0, W + 600, H + 600);
+  rr(150, 240, 780, 1440, 10); ctx.fillStyle = '#0A111C'; ctx.fill();
+  rr(180, 270, 720, 1380, 6); ctx.fillStyle = C.lampDeep; ctx.fill();
+  const w = 720 * (1 - open * 0.58);
+  ctx.save(); ctx.translate(180, 270);
+  rr(0, 0, w, 1380, 6); ctx.fillStyle = '#2A3444'; ctx.fill();
+  rr(26, 44, Math.max(20, w - 52), 580, 8); ctx.fillStyle = '#243040'; ctx.fill();
+  rr(26, 700, Math.max(20, w - 52), 580, 8); ctx.fillStyle = '#243040'; ctx.fill();
+  circle(Math.max(28, w - 62), 720, 16, C.lampDeep);
+  ctx.restore();
+  ctx.save(); ctx.globalAlpha = 0.14 + 0.46 * open; ctx.fillStyle = C.lamp;
+  ctx.beginPath(); ctx.moveTo(180 + w, 1600); ctx.lineTo(1120, 1920); ctx.lineTo(-120, 1920); ctx.closePath(); ctx.fill(); ctx.restore();
+}
+
+/** kamar kosong: kursi, kardus, bohlam, debu */
+export function kamarKosong(t = 0) {
+  fillAll('#0C1420');
+  ctx.fillStyle = '#101A28'; ctx.fillRect(-300, 0, W + 600, 1300);
+  ctx.fillStyle = '#0A111C'; ctx.fillRect(-300, 1300, W + 600, 700);
+  ctx.fillStyle = '#0D1521'; ctx.fillRect(-300, 1270, W + 600, 34);
+  rr(160, 300, 300, 360, 10); ctx.fillStyle = '#0A1220'; ctx.fill();
+  ctx.fillStyle = '#1A2433'; ctx.fillRect(150, 420, 320, 24); ctx.fillRect(150, 520, 320, 24);
+  // kursi
+  ctx.fillStyle = '#243040'; rr(600, 980, 220, 30, 10); ctx.fill();
+  ctx.fillStyle = '#2A3444'; rr(600, 780, 220, 210, 16); ctx.fill();
+  line([[620, 1010], [600, 1240]], '#1A2433', 16); line([[800, 1010], [820, 1240]], '#1A2433', 16);
+  // kardus
+  rr(-40, 1080, 240, 160, 10); ctx.fillStyle = '#8A6A3E'; ctx.fill();
+  rr(-40, 1140, 240, 16, 0); ctx.fillStyle = '#6E5330'; ctx.fill();
+  rr(60, 1020, 170, 120, 8); ctx.fillStyle = '#9A7A4A'; ctx.fill();
+  // bohlam (di kanan, supaya tidak memotong wajah karakter di tengah)
+  line([[850, 0], [850, 250]], '#2A3444', 6); circle(850, 276, 26, '#3A4658');
+  ctx.save(); ctx.globalAlpha = 0.10; circle(850, 300, 170, C.lamp); ctx.restore();
+  for (let i = 0; i < 16; i++) {
+    ctx.save(); ctx.globalAlpha = 0.08 + 0.12 * Math.abs(Math.sin(t * 0.8 + i)); circle(180 + rnd(i) * 720, 380 + rnd(i + 7) * 760, 2.5, C.moon); ctx.restore();
+  }
+}
+
+/** warung bubur malam: gerobak, panci, uap, lampu, bangku */
+export function warungMalam(t = 0) {
+  night(t, { roofs: false });
+  ctx.fillStyle = '#121A26'; ctx.fillRect(-300, 1240, W + 600, 700);
+  ctx.fillStyle = '#0F1621'; ctx.fillRect(-300, 1240, W + 600, 20);
+  rr(160, 900, 760, 340, 18); ctx.fillStyle = '#2E4A3E'; ctx.fill();
+  rr(160, 900, 760, 62, 18); ctx.fillStyle = '#243B32'; ctx.fill();
+  rr(200, 962, 680, 220, 10); ctx.fillStyle = 'rgba(255,255,255,0.05)'; ctx.fill();
+  ell(350, 990, 96, 40, '#3A4658'); ell(350, 968, 96, 40, '#4A5A70');
+  ell(610, 990, 96, 40, '#3A4658'); ell(610, 968, 96, 40, '#4A5A70');
+  for (let i = 0; i < 5; i++) {
+    ctx.save(); ctx.globalAlpha = 0.16; ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 7;
+    const x = 320 + i * 70, y = 940 - ((t * 70 + i * 46) % 210);
+    ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo(x + 22, y - 40, x, y - 80); ctx.stroke(); ctx.restore();
+  }
+  rr(240, 752, 600, 96, 10); ctx.fillStyle = C.lampDeep; ctx.fill();
+  ctx.fillStyle = '#1A1A1E'; ctx.font = '900 56px Inter'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText('BUBUR AYAM', 540, 800);
+  line([[540, 690], [540, 752]], C.ink, 7); circle(540, 730, 28, C.lamp);
+  ctx.save(); ctx.globalAlpha = 0.12; ctx.fillStyle = C.lamp;
+  ctx.beginPath(); ctx.moveTo(540, 730); ctx.lineTo(300, 1240); ctx.lineTo(780, 1240); ctx.closePath(); ctx.fill(); ctx.restore();
+  for (const x of [120, 960]) {
+    rr(x - 70, 1196, 140, 22, 8); ctx.fillStyle = '#8A5A32'; ctx.fill();
+    line([[x - 44, 1218], [x - 56, 1330]], '#5A3A20', 11); line([[x + 44, 1218], [x + 56, 1330]], '#5A3A20', 11);
+  }
+}
+
+/** potong teks per lebar */
+function wrapLines(text, maxW, font) {
+  ctx.font = font;
+  const out = []; let cur = '';
+  for (const w of String(text).split(' ')) {
+    const t = cur ? cur + ' ' + w : w;
+    if (ctx.measureText(t).width > maxW && cur) { out.push(cur); cur = w; } else cur = t;
+  }
+  if (cur) out.push(cur);
+  return out;
+}
+
+/** HP dengan layar aplikasi order. o = { name, nameHi, item, detail, note, noteAt, state, clock } */
+export function orderPhone(x, y, s, o = {}) {
+  phone(x, y, s, {
+    screen: '#0D1420',
+    draw(sx, sy, sw, sh) {
+      statusBar(sx, sy, sw, true, o.clock || '02.00');
+      ctx.fillStyle = '#111B2B'; ctx.fillRect(sx, sy + 72, sw, 132);
+      ctx.fillStyle = C.lamp; ctx.font = '900 30px Inter'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      ctx.fillText('PESANAN BARU', sx + 30, sy + 138);
+      rr(sx + 22, sy + 232, sw - 44, 610, 22); ctx.fillStyle = '#16202F'; ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,0.48)'; ctx.font = '700 22px Inter';
+      ctx.fillText('PEMESAN', sx + 50, sy + 286);
+      ctx.fillStyle = o.nameHi ? C.lamp : '#FFFFFF'; ctx.font = '900 62px Inter';
+      ctx.fillText(o.name || 'IBU', sx + 50, sy + 356);
+      ctx.fillStyle = 'rgba(255,255,255,0.08)'; ctx.fillRect(sx + 50, sy + 398, sw - 100, 3);
+      ctx.fillStyle = 'rgba(255,255,255,0.48)'; ctx.font = '700 22px Inter';
+      ctx.fillText('PESANAN', sx + 50, sy + 442);
+      ctx.fillStyle = '#FFFFFF'; ctx.font = '800 38px Inter';
+      ctx.fillText(o.item || 'Bubur ayam', sx + 50, sy + 492);
+      ctx.fillStyle = 'rgba(255,255,255,0.62)'; ctx.font = '600 26px Inter';
+      ctx.fillText(o.detail || 'Tanpa seledri · sambal dipisah', sx + 50, sy + 536);
+      ctx.fillStyle = 'rgba(255,255,255,0.48)'; ctx.font = '700 22px Inter';
+      ctx.fillText('CATATAN', sx + 50, sy + 594);
+      if (o.noteHi) { ctx.save(); ctx.globalAlpha = 0.85 * o.noteHi; rr(sx + 38, sy + 610, sw - 76, 112, 12); ctx.strokeStyle = C.lamp; ctx.lineWidth = 4; ctx.stroke(); ctx.restore(); }
+      if (o.cursor) { ctx.save(); ctx.globalAlpha = 0.55 + 0.45 * Math.sin((o.t || 0) * 8); ctx.fillStyle = C.lamp; ctx.fillRect(sx + 52, sy + 632, 6, 42); ctx.restore(); }
+      if (o.note) {
+        const lines = wrapLines(o.note, sw - 110, 'italic 700 30px Inter');
+        lines.forEach((ln, i) => {
+          ctx.save(); ctx.globalAlpha = clamp((o.noteAt == null ? 1 : o.noteAt) * lines.length - i);
+          ctx.fillStyle = C.lamp; ctx.font = 'italic 700 30px Inter';
+          ctx.fillText(ln, sx + 50, sy + 640 + i * 40); ctx.restore();
+        });
+      }
+      const by = sy + sh - 132, bw = (sw - 96) / 2;
+      rr(sx + 32, by, bw, 86, 20); ctx.strokeStyle = '#D62839'; ctx.lineWidth = 4; ctx.stroke();
+      ctx.fillStyle = '#D62839'; ctx.font = '800 28px Inter'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('TOLAK', sx + 32 + bw / 2, by + 45);
+      const acc = o.state === 'accept';
+      rr(sx + 64 + bw, by, bw, 86, 20); ctx.fillStyle = acc ? '#2E9E5B' : '#1D7A47'; ctx.fill();
+      ctx.fillStyle = '#FFFFFF'; ctx.fillText(acc ? 'DITERIMA' : 'TERIMA', sx + 64 + bw + bw / 2, by + 45);
+      if (acc) { ctx.save(); ctx.globalAlpha = 0.3; rr(sx + 54 + bw, by - 10, bw + 20, 106, 26); ctx.strokeStyle = '#2E9E5B'; ctx.lineWidth = 6; ctx.stroke(); ctx.restore(); }
+      ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    },
+  });
+}
+
+/** semangkuk bubur ayam. o = { celery, cross, sambal, steam, spoon } */
+export function bubur(x, y, s, o = {}) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  ctx.beginPath(); ctx.moveTo(-215, 0); ctx.quadraticCurveTo(-190, 170, 0, 182); ctx.quadraticCurveTo(190, 170, 215, 0); ctx.closePath();
+  ctx.fillStyle = C.white; ctx.fill(); ctx.lineWidth = 9; ctx.strokeStyle = C.ink; ctx.stroke();
+  ell(0, 0, 215, 62, '#EFE7D2');
+  ell(0, -8, 200, 54, '#FBF3DF');
+  for (let i = 0; i < 9; i++) ell(-140 + i * 34, -14 + Math.sin(i * 1.7) * 16, 24, 12, '#D9A45B', 0.25 * i);
+  if (o.celery) for (let i = 0; i < 4; i++) ell(-92 + i * 56, 4, 12, 26, C.leaf, -0.5 + i * 0.25);
+  if (o.cross) { K_redXLocal(0, 0, 0.55, o.cross); }
+  if (o.sambal) {
+    const sx = 300 + 40 * clamp(o.sambal);
+    ell(sx, 40, 66, 26, '#3A4658'); ell(sx, 30, 62, 24, '#D62839'); ell(sx, 24, 40, 14, '#E85A3A');
+  }
+  if (o.spoon) { ctx.save(); ctx.translate(250, -40); ctx.rotate(0.6); rr(-14, 0, 28, 210, 14); ctx.fillStyle = '#C9C2B5'; ctx.fill(); ell(0, -10, 34, 48, '#D9D2C5'); ctx.restore(); }
+  if (o.steam) for (let i = 0; i < 3; i++) {
+    ctx.save(); ctx.globalAlpha = 0.22; ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 8;
+    const px = -70 + i * 70, py = -60 - ((o.steam * 90 + i * 30) % 120);
+    ctx.beginPath(); ctx.moveTo(px, py); ctx.quadraticCurveTo(px + 26, py - 34, px, py - 68); ctx.stroke(); ctx.restore();
+  }
+  ctx.restore();
+}
+function K_redXLocal(x, y, s, a) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.globalAlpha = clamp(a); ctx.lineCap = 'round';
+  for (const [w, c] of [[70, C.ink], [52, C.red]]) {
+    ctx.strokeStyle = c; ctx.lineWidth = w;
+    ctx.beginPath(); ctx.moveTo(-150, -150); ctx.lineTo(150, 150); ctx.moveTo(150, -150); ctx.lineTo(-150, 150); ctx.stroke();
+  }
+  ctx.restore();
+}
+
+/** buku catatan terbuka. o = { lines, repeat, repeatText, hi, rot, cover } */
+export function buku(x, y, s, o = {}) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(o.rot || 0); ctx.scale(s, s);
+  ctx.save(); ctx.globalAlpha = 0.28; rr(-336, -214, 672, 470, 22); ctx.fillStyle = '#000'; ctx.fill(); ctx.restore();
+  rr(-336, -236, 672, 470, 20); ctx.fillStyle = o.cover || '#2C3E58'; ctx.fill();
+  rr(-316, -216, 632, 430, 8); ctx.fillStyle = '#F7F0DD'; ctx.fill();
+  ctx.fillStyle = '#DCCFB2'; ctx.fillRect(-10, -216, 20, 430);
+  for (let i = 0; i < 7; i++) { ctx.fillStyle = 'rgba(60,70,90,0.10)'; ctx.fillRect(-286, -160 + i * 56, 570, 2); }
+  const lines = o.lines || [];
+  lines.forEach((ln, i) => {
+    ctx.save(); ctx.translate(-264, -176 + i * 56); ctx.rotate((rnd(i + 3) - 0.5) * 0.02);
+    ctx.font = 'italic 700 34px Inter'; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = o.hi === i ? C.ink : '#2E3C52'; ctx.fillText(ln, 0, 0); ctx.restore();
+  });
+  if (o.repeat) for (let i = 0; i < o.repeat; i++) {
+    ctx.save(); ctx.translate(-264, -176 + i * 50); ctx.rotate((rnd(i + 9) - 0.5) * 0.02);
+    ctx.font = 'italic 700 34px Inter'; ctx.fillStyle = '#2E3C52';
+    ctx.fillText(o.repeatText || 'Raka sudah makan belum, ya?', 0, 0); ctx.restore();
+  }
+  ctx.restore();
+}
+
+/** motor bebek dari samping. o = { rider, light 0..1, bounce } */
+export function motor(x, y, s, o = {}) {
+  ctx.save(); ctx.translate(x, y + Math.sin((o.bounce || 0) * 6) * 4); ctx.scale(s, s);
+  if (o.light) {
+    ctx.save(); ctx.globalAlpha = 0.16 * clamp(o.light); ctx.fillStyle = C.lamp;
+    ctx.beginPath(); ctx.moveTo(230, -110); ctx.lineTo(620, -230); ctx.lineTo(620, 20); ctx.closePath(); ctx.fill(); ctx.restore();
+  }
+  circle(-150, 0, 80, C.ink); circle(-150, 0, 52, '#2A3444'); circle(-150, 0, 18, '#4A5A70');
+  circle(160, 0, 80, C.ink); circle(160, 0, 52, '#2A3444'); circle(160, 0, 18, '#4A5A70');
+  rr(-130, -90, 290, 70, 26); ctx.fillStyle = '#2E9E5B'; ctx.fill();
+  rr(-90, -150, 170, 70, 22); ctx.fillStyle = '#1F7343'; ctx.fill();
+  line([[-120, -40], [120, -40]], '#1A1A1E', 14);
+  line([[150, -40], [170, -170]], '#3A4658', 16);
+  line([[170, -170], [240, -180]], '#3A4658', 14);
+  circle(236, -108, 22, C.lamp);
+  ctx.save(); ctx.globalAlpha = 0.18; circle(236, -108, 52, C.lamp); ctx.restore();
+  if (o.rider) {
+    line([[-20, -60], [30, 10], [70, 60]], '#1F2A44', 34);
+    rr(-46, -268, 112, 200, 30); ctx.fillStyle = '#3EBE6B'; ctx.fill();
+    rr(-46, -210, 112, 26, 8); ctx.fillStyle = '#D8E8B0'; ctx.fill();       // strip reflektor
+    line([[40, -238], [190, -172]], '#3EBE6B', 30);
+    circle(18, -318, 54, C.skin);
+    ctx.beginPath(); ctx.arc(18, -322, 62, Math.PI * 0.92, Math.PI * 2.08); ctx.fillStyle = '#1A2433'; ctx.fill();
+    rr(4, -344, 58, 26, 10); ctx.fillStyle = '#3A4658'; ctx.fill();          // visor
+    ell(-8, -300, 8, 10, C.ink); ell(38, -300, 8, 10, C.ink);
+    ctx.beginPath(); ctx.moveTo(2, -282); ctx.quadraticCurveTo(18, -270, 34, -282); ctx.strokeStyle = C.mouth; ctx.lineWidth = 6; ctx.stroke();
+  }
+  ctx.restore();
+}
+
+/** foto berbingkai. o = { look, ribbon, rot, frame } */
+export function foto(x, y, s, o = {}) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(o.rot || 0); ctx.scale(s, s);
+  rr(-192, -242, 384, 484, 14); ctx.fillStyle = o.frame || '#8A6A3E'; ctx.fill();
+  rr(-170, -220, 340, 440, 8); ctx.fillStyle = '#E9DCC2'; ctx.fill();
+  ctx.save(); rr(-170, -220, 340, 440, 8); ctx.clip();
+  ctx.fillStyle = '#E4D3B4'; ctx.fillRect(-170, -220, 340, 440);
+  man({ x: 0, y: 118, s: 0.44, look: o.look || 'ibu', mouth: o.mouth || 'smile', brow: 0.1 });
+  ctx.restore();
+  ctx.save(); ctx.globalAlpha = 0.10; ctx.fillStyle = '#FFFFFF';
+  ctx.beginPath(); ctx.moveTo(-170, -220); ctx.lineTo(-30, -220); ctx.lineTo(-170, 40); ctx.closePath(); ctx.fill(); ctx.restore();
+  if (o.ribbon !== false) {
+    ctx.fillStyle = '#1A1A1E'; ctx.fillRect(-200, -266, 400, 28);
+    ctx.beginPath(); ctx.moveTo(-200, -266); ctx.lineTo(-136, -266); ctx.lineTo(-200, -202); ctx.closePath(); ctx.fill();
+  }
+  ctx.restore();
+}
+
+/** hujan: garis miring, a = kekuatan */
+export function hujan(t = 0, a = 1) {
+  ctx.save(); ctx.globalAlpha = 0.26 * clamp(a); ctx.strokeStyle = '#BFD8E8'; ctx.lineWidth = 4; ctx.lineCap = 'round';
+  for (let i = 0; i < 44; i++) {
+    const x = (rnd(i) * (W + 200) + t * 140) % (W + 200) - 100;
+    const y = (rnd(i + 50) * H + t * 980) % H;
+    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - 16, y + 52); ctx.stroke();
+  }
+  ctx.restore();
 }

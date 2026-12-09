@@ -9,6 +9,9 @@ struktur `tanya`, penutup `loop`). Video panjang: `example-panjang/` = **EMPAT S
 `example/` = contoh minimal upstream (KALAU KAMU MENELAN PERMEN KARET, 30 s, tanpa narasi).
 Style sheet: `style-sheet.png`.
 
+**Mode `cerita`** (naratif orang pertama): `example-cerita/` = **ORDER MASUK JAM DUA MALAM** (98 s, 28 shot,
+struktur `cerita`, penutup `tanya`, music `sad`). Palet malam dan ritme yang lebih tenang — aturannya di §1b.
+
 ## 1. Tampilan (aturan dari sheet: jangan dilanggar)
 - **Hanya bentuk flat.** Tanpa gradien, tekstur, atau pencahayaan realistis. Kedalaman datang dari tone flat yang
   lebih gelap/terang dari warna yang sama (bayangan baju, highlight organ), bukan dari blur atau glow.
@@ -27,6 +30,24 @@ Style sheet: `style-sheet.png`.
   `K.trotoar()` + `K.ruko(...)`. Ruangan hanya untuk adegan yang memang di dalam (meja, HP, x-ray). Video yang
   seluruhnya di dalam ruangan gagal — penonton bosan.
 - Mood: ingin tahu, sedikit bikin kaget, memuaskan. Sains akurat, tanpa gore, tanpa cedera di layar.
+
+## 1b. Mode `cerita`: malam, lampu, dan kesunyian
+
+- **Palet tambahan:** `night #0B1220` · `nightDeep #070C15` · `nightMid #101B2B` · `nightSoft #16202F` ·
+  `lamp #FFC96B` · `lampDeep #D99A3E` · `warm #F6D9A8` · `concrete #2A3444` · `moon #E8E2CF`.
+- **Cahaya = bentuk datar transparan**, bukan gradient. Kerucut lampu, glow jendela, tumpahan pintu: satu
+  bentuk `globalAlpha` 0.08–0.18. Tidak ada blur, tidak ada radial gradient.
+- **Malam tidak boleh hitam total.** Dinding `#101B2B`, jalan `#141C28`, jendela mati `#0A1220`. Kalau frame
+  terlihat seperti lubang hitam, naikkan satu tone. Kontras datang dari lampu kuning, bukan dari menggelapkan
+  semuanya.
+- **Karakter tetap warna aslinya.** Malam datang dari latar dan rim bulan, bukan dari menggelapkan karakter.
+  Wajah harus tetap terbaca di frame 1080.
+- **Caption 92 px** (`"captionSize": 92`) supaya wajah close-up tidak tertutup. Zona caption tetap
+  y 1250–1550.
+- **Kamera lebih tenang:** punch 5%, drift 3,5%, flash cut 0,14. `main.js` membaca `script.mode` dan
+  menurunkan ketiganya otomatis.
+- **Teks tulisan tangan** (`K.buku`, kertas catatan): minimal 40 px efektif pada kanvas 1080. Kalau tidak
+  kebaca di layar HP, perbesar bukunya — jangan mengecilkan teks.
 
 ## 2. Format
 - **1080x1920, 30 fps, default 35–50 s** (90–110 kata; sampai 2 menit / 340 kata bila cerita butuh — `NASKAH.md` §3). Jeda awal 0,45 s, outro 1,0 s (ada di `script.json`).
@@ -120,6 +141,16 @@ berkelok · `K.gutTube(y, t)` close-up usus lurus.
 **Grafis** `K.pill(text, x, y, size, bg, fg, scale)` · `K.tag(text, x, y, targetX, targetY, size, scale)` · `K.redX(x, y, s, alpha)`
 · `K.arrow(x, y, len, angle, alpha)` · `K.warning(x, y, s)` · `K.chomper(x, y, r, open, flip)` (enzim) · `K.burst(x, y, s, a)`
 · `K.speedLines(x, y, a)` · `K.shockLines(x, y, r, a)` · `bigText(text, x, y, size, fill, rot, scale)` (mis. "GULP!").
+**Naratif (mode `cerita`)**
+`K.night(t, o)` langit malam + bulan + silhouette atap · `K.jalanMalam(t, o)` jalan + ruko gelap + lampu ·
+`K.kamarMalam(o)` kamar + jendela bulan + kasur · `K.rumahMalam({ lit, door, sign })` rumah + jendela dapur ·
+`K.pintu({ open })` pintu dekat + cahaya tumpah · `K.kamarKosong(t)` kursi/kardus/bohlam ·
+`K.warungMalam(t)` gerobak bubur + uap + lampu · `K.orderPhone(x, y, s, o)` HP + kartu pesanan
+(`name`, `item`, `detail`, `note`, `noteAt`, `noteHi`, `cursor`, `state`) · `K.bubur(x, y, s, o)` mangkuk +
+seledri + sambal + uap · `K.buku(x, y, s, o)` buku terbuka (`lines`, `repeat`, `repeatText`, `hi`) ·
+`K.motor(x, y, s, o)` motor + rider + lampu · `K.foto(x, y, s, o)` foto berbingkai + pita · `K.hujan(t, a)`.
+Karakter: `CHAR.ojol` (jaket hijau + tas), `CHAR.ibu`, `CHAR.nenek`.
+
 **Latar** `K.room()` (A, dalam ruangan) · `K.jalan()` (luar ruangan: deret ruko + trotoar + jalan, sudah lengkap) ·
 `K.trotoar()` (trotoar + jalan saja, untuk menyusun latar sendiri) · `K.ruko(x, w, h, col, shade, name, signBg, signFg)`
 (satu bangunan toko: papan nama + kanopi bergaris + jendela; dasar y 1240) · `K.xray(t)` (B, film x-ray + garis scan) ·
@@ -164,3 +195,10 @@ sesuai desain.
 - Wajah karakter sama dari awal sampai akhir shot → pakai `K.emo` dengan langkah di `w('kata')` kejadian.
 - Semua shot di dalam ruangan → ganti sebagian ke `K.jalan()`/`K.ruko`, cerita tidak harus di kamar.
 - Caption berubah warna di kata yang salah → `T.words` harus sejajar dengan kata `caps`; cek `capture.mjs check`.
+- Teks buku/tulisan terlalu kecil → perbesar `K.buku` (s 1,3+), jangan mengecilkan teks.
+- Reveal tulisan terpotong di tengah kata → reveal **per baris** (dua clip terpisah), bukan satu clip untuk
+  dua baris. Ini pernah kejadian: baris kedua terbaca "Ibu tur".
+- Shot malam jadi lubang hitam → naikkan tone latar, tambah lampu/rim bulan; jangan menggelapkan karakter.
+- Jempol/tangan mengambang jauh dari tombol → ujung jari harus menyentuh tepi tombol, tambah lengan dari
+  bawah layar supaya terbaca sebagai tangan.
+- Foto/buku kecil di tengah frame kosong → skala 1,3+, isi ruang dengan meja, lampu, atau jendela.

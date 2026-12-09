@@ -1,8 +1,14 @@
 # shorts-2d-id
 
-Bikin YouTube Shorts / TikTok / Reels **Bahasa Indonesia**, animasi **2D flat**, default **35–50 detik**
-(1–2 menit / 200+ kata sah bila ceritanya butuh), full di kode. Tanpa AI image/video generator, tanpa API key, tanpa kredit.
-Narasi pakai `edge-tts` (gratis), timing kata dari WordBoundary, render lewat Chrome headless + ffmpeg.
+Bikin YouTube Shorts / TikTok / Reels **Bahasa Indonesia**, animasi **2D flat**, full di kode. Tanpa AI
+image/video generator, tanpa API key, tanpa kredit. Narasi pakai `edge-tts` (gratis), timing kata dari
+WordBoundary, render lewat Chrome headless + ffmpeg.
+
+Dua mode:
+- **`explainer`** — 35–50 detik (90–110 kata), satu ide + satu twist, aturan "satu objek baru tiap baris".
+- **`cerita`** — 1:30–3:00 (150–450 kata), cerita naratif orang pertama, palet malam, ritme lebih tenang,
+  dan protokol **Klaritas A-Z** (`NASKAH.md` §0c): penonton harus bisa menjawab siapa, apa, bagaimana,
+  kenapa, dan apa artinya tanpa menebak.
 
 Ini versi terkurasi dari [Faceless Shorts](https://github.com/kritagyadubey/Faceless-Shorts-Skill) — hanya style
 2D yang diambil, ditambah pipeline Bahasa Indonesia dan aturan "video aktif" yang lahir dari video contohnya.
@@ -23,13 +29,14 @@ Perbaikan nomor 2 jadi aturan inti di repo ini:
 
 ```
 SKILL.md                        aturan kerja lengkap (baca ini dulu)
-NASKAH.md                       aturan penulisan naskah
-STYLE.md                        aturan look + peta engine (satu-satunya style: Inside Out)
-AKTIF.md                        aturan "jangan diam" + hook visual
+NASKAH.md                       aturan penulisan naskah + Klaritas A-Z + struktur `cerita`
+STYLE.md                        aturan look + peta engine (Inside Out + palet malam mode cerita)
+AKTIF.md                        aturan "jangan diam", hook visual, jangkar klaritas
 CONTOH-SCRIPT.md                bentuk script.json + alasan ritmenya
 style-sheet.png                 lembar visual style
-example-aktif/                  template default: Kenapa Harga Berakhiran Sembilan, 36 s, 13 shot, 38 cue
+example-aktif/                  template explainer: Kenapa Harga Berakhiran Sembilan, 36 s, 13 shot, 38 cue
 example-panjang/                contoh video panjang: Empat Saudara, 1:59
+example-cerita/                 template mode cerita: Order Masuk Jam Dua Malam, 1:43, 30 shot
 example/                        contoh minimal upstream (30 s, tanpa narasi)
 scripts/voice_id.py             narasi multi-bahasa + timing kata (edge-tts) — INI yang dipakai
 scripts/voice.py                narasi Inggris (Kokoro)
@@ -61,7 +68,8 @@ Untuk Bahasa Indonesia model Whisper tidak perlu — cukup `edge_tts numpy scipy
 
 ```bash
 S=~/.hermes/skills/shorts-2d-id
-bash $S/scripts/new_video.sh video-baru                # salin example-aktif
+bash $S/scripts/new_video.sh video-baru                # salin example-aktif (explainer)
+bash $S/scripts/new_video.sh cerita-baru --story       # salin example-cerita (naratif)
 cd ~/faceless-shorts/video-baru
 # 0. baca NASKAH.md; target default 35-50 detik = 90-110 kata, struktur beda dari 2 video terakhir
 # 1. tulis script.json (bentuknya: CONTOH-SCRIPT.md), cek jumlah kata
@@ -91,9 +99,33 @@ $S/scripts/py $S/scripts/voice_id.py --list id        # id-ID-ArdiNeural (pria),
 - Baris angka boleh diberi `"pre": 0.3` untuk jeda ±0,3 detik sebelum diucapkan.
 - Detail lengkap: `NASKAH.md`.
 
+## Mode cerita (naratif)
+
+`"mode": "cerita"` di `script.json` mengubah ritme, palet, dan aturan QA:
+
+| | `explainer` | `cerita` |
+|---|---|---|
+| durasi | 35–50 dtk | 1:30–3:00 |
+| kata | 90–110 (maks 340) | 220–280 (rentang 150–450) |
+| cut | 2,5–3,5 dtk | 2,5–4,5 dtk |
+| struktur | `twist`/`hitung`/`tanya`/`banding`/`tebak` | `cerita` |
+| penutup | `loop`/`tanya` | `tanya` |
+| musik | `bed`/`tension` | `sad` |
+| kamera | punch 13% | punch 5%, flash 0,14 |
+| caption | 104 px | 92 px (`captionSize`) |
+
+**Klaritas A-Z** (wajib, `NASKAH.md` §0c): lima pertanyaan harus terjawab — siapa tokohnya, apa yang
+mustahil, siapa yang melakukannya dan bagaimana, kenapa sekarang, apa artinya. Mekanisme tidak boleh
+disimpulkan penonton; tulis satu baris eksplisit ("Dia yang kirim order itu. Dari hape Ibu") dan tampilkan
+satu visual rantai.
+
+Komponen baru: `K.night`, `K.jalanMalam`, `K.kamarMalam`, `K.rumahMalam`, `K.pintu`, `K.kamarKosong`,
+`K.warungMalam`, `K.orderPhone`, `K.bubur`, `K.buku`, `K.motor`, `K.foto`, `K.hujan`, `CHAR.ojol`.
+
 ## Aturan yang tidak boleh dilanggar
 
 - Jangan generate gambar/video pakai AI.
+- Jangan biarkan penonton menebak mekanisme cerita; kalau perlu, ucapkan satu baris eksplisit.
 - Jangan pakai skrip, shot, atau frame kreator lain. Format boleh ditiru.
 - Jangan kirim frame yang belum dilihat.
 - Jangan upload ke mana pun tanpa diminta dan dikonfirmasi.

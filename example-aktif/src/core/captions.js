@@ -16,6 +16,9 @@ function autoChunks(text) {
 
 export function buildCaptions(script) {
   caps = [];
+  // mode "cerita" boleh memakai caption lebih kecil / lebih lebar supaya wajah tidak tertutup
+  if (script.captionSize) CAP.size = script.captionSize;
+  if (script.captionMaxW) CAP.maxW = script.captionMaxW;
   script.lines.forEach((ln, i) => {
     const chunks = (ln.caps ? ln.caps.split('|') : autoChunks(ln.text)).map((s) => s.trim()).filter(Boolean);
     const ws = lineWords(i); if (!ws.length) return;

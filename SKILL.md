@@ -1,20 +1,29 @@
 ---
 name: shorts-2d-id
-description: Use when making a faceless YouTube Short / TikTok / Reels in Bahasa Indonesia with flat 2D animation (no 3D). Builds script, Indonesian voice (edge-tts), word-synced captions, busy "one new object every beat" shots, sound and render to MP4, fully in code, $0. Use for explainer/story shorts in Indonesian, "what happens if" in Indonesian, business or money explainers, history, survival steps — anything that should look hand-drawn flat and stay visually busy every second.
+description: Use when making a faceless YouTube Short / TikTok / Reels in Bahasa Indonesia with flat 2D animation (no 3D). Builds script, Indonesian voice (edge-tts), word-synced captions, shots, sound and render to MP4, fully in code, $0. Two modes: explainer (90-340 words, busy "one new object every beat") and cerita (150-450 words, first-person narrative, night palette, emotional beats, 1:30-3:00). Use for explainer/story shorts in Indonesian, "what happens if", business or money explainers, history, survival steps, and narrative shorts with a twist.
 ---
 
 # Shorts 2D · Bahasa Indonesia
 
-Bikin Short **35 detik–2 menit** penuh di kode: skrip, narasi Indonesia, caption sinkron kata, shot 2D yang
-bergerak tiap detik, efek suara, render MP4. Tanpa AI image/video, tanpa API key, tanpa kredit.
-`SKILL` = folder file ini. Project jadi di `~/faceless-shorts/<nama>/`.
-Default 35–50 detik; 1–2 menit / 200+ kata sah bila ceritanya memang butuh.
+Bikin Short penuh di kode: skrip, narasi Indonesia, caption sinkron kata, shot 2D, efek suara, render MP4.
+Tanpa AI image/video, tanpa API key, tanpa kredit. `SKILL` = folder file ini. Project jadi di
+`~/faceless-shorts/<nama>/`.
+
+**Dua mode:**
+- **`explainer`** (default): 35–50 detik, 90–110 kata, satu ide + satu twist, "satu objek baru tiap baris".
+- **`cerita`**: 1:30–3:00, 150–450 kata (default 220–280), naratif orang pertama, palet malam, ritme lebih
+  tenang. Wajib lolos **Klaritas A-Z** (`NASKAH.md` §0c): penonton harus bisa menjawab siapa, apa,
+  bagaimana, kenapa, dan apa artinya tanpa menebak.
 
 Aturan inti skill ini, dan alasan kenapa dia ada:
 
 > **Setiap baris narasi = satu shot. Setiap shot wajib punya objek baru yang muncul, bergerak, atau berubah
 > tepat di kata yang diucapkan. Kalau satu baris tidak bisa diberi objek baru, baris itu terlalu panjang —
 > pecah jadi dua.**
+
+> **Untuk mode `cerita`, aturan ini dilonggarkan:** setiap shot tetap wajib berubah, tapi perubahannya boleh
+> internal — ekspresi wajah, cahaya yang menyala, hujan, kamera, atau objek yang sama berubah arti. Shot
+> yang benar-benar diam tetap gagal. Lihat `AKTIF.md` §0.
 
 Penonton Shorts memutuskan dalam 1–2 detik. Video yang "bagus tapi diam" tetap di-skip. Video yang tiap
 detiknya ada yang muncul, tumbuh, atau berubah, ditonton sampai habis. Lihat `AKTIF.md`.
@@ -58,6 +67,8 @@ bagian 3** — jangan berhenti untuk minta persetujuan "Bangun?"; user minta vid
   Bukan pertanyaan konsep ("Kenapa X?"), bukan pengenalan tokoh. Lihat `NASKAH.md` bagian 5.
 - **90–340 kata** (35 detik–2 menit); 90–110 default. 200+ sah kalau tiap baris membawa kejadian baru.
   `voice_id.py` memperingatkan kalau di atas 340 atau di bawah 90.
+- **Mode `cerita`: 150–450 kata (default 220–280).** Catat `"mode": "cerita"` dan `"structure": "cerita"`.
+  Isi lima pertanyaan Klaritas A-Z (`NASKAH.md` §0c) sebelum menulis; kalau ada yang kosong, naskah belum siap.
 - Satu baris = satu shot, dipecah di koma; angka ditulis seperti diucapkan.
 - Pilih struktur dan penutup, catat di `script.json` (`"structure"`, `"closing"`).
 - Tokoh bernama opsional; narasi langsung ke "kamu" juga sah.
@@ -65,8 +76,8 @@ bagian 3** — jangan berhenti untuk minta persetujuan "Bangun?"; user minta vid
 - Fakta dicek ke sumber yang bisa dibuka, tulis di `script.json` → `sources`.
 
 ## 3. Bangun
-1. `bash SKILL/scripts/new_video.sh <nama>` — menyalin `example-aktif` (sudah berisi semua pola
-   aktif). Kalau mau versi polos: tambah `--plain` untuk menyalin `example/`.
+1. `bash SKILL/scripts/new_video.sh <nama>` — menyalin `example-aktif` (explainer). Untuk naratif:
+   tambah `--story` (menyalin `example-cerita`). Versi polos: `--plain` (menyalin `example/`).
 2. Tulis `script.json` (bentuknya lihat `CONTOH-SCRIPT.md`). Wajib berisi `"structure"`
    dan `"closing"`. `"voice"`/`"speed"` **diisi otomatis** oleh `voice_id.py` (langkah 4).
 3. **Cek jumlah kata dulu**: `SKILL/scripts/py -c "import json;print(sum(len(l['text'].split()) for l in json.load(open('script.json'))['lines']))"`
@@ -105,6 +116,9 @@ lalu lihat tiap frame. Untuk tiap frame tanya:
   dengan frame sebelumnya). Tidak ada → tambahkan langkah `K.emo` di kata kejadian.
 - **Latar:** bukan semua di dalam ruangan. Cerita jualan/toko/jalan wajib pakai latar luar (`K.jalan`).
 - **Angka:** angka di layar harus sama dengan yang diucapkan di baris itu.
+- **Klaritas (mode `cerita`):** dengan audio dimatikan, apakah urutan gambar masih menjawab siapa, apa,
+  bagaimana, kenapa, dan apa artinya? Kalau penonton harus menyimpulkan mekanisme, tambahkan satu baris
+  eksplisit + satu visual rantai (HP di tangan siapa, buku, `HAPE IBU → BU TINI → ORDER`).
 Perbaiki → render ulang frame → cek lagi. Sebut ke user apa yang ditemukan dan diperbaiki.
 
 ## 5. Kirim
@@ -136,6 +150,12 @@ Perbaiki → render ulang frame → cek lagi. Sebut ke user apa yang ditemukan d
   gitu-itu aja". Pakai `K.emo` dengan langkah di kata kejadian (sekarang aturan wajib, `AKTIF.md` §1).
 - **Semua shot di dalam ruangan** — video terasa membosankan. `K.jalan()`/`K.ruko` untuk luar ruangan
   (`AKTIF.md` §11). Caption terlalu besar → sekarang 104 px (`CAP.size`), jangan dinaikkan lagi.
+- **Penonton bertanya "jadi siapa yang kirim?"** — mekanisme hanya disimpulkan. Tulis satu baris eksplisit
+  ("Dia yang kirim order itu. Dari hape Ibu") dan tampilkan HP/rantai. Ini kesalahan paling mahal di mode
+  `cerita`.
+- **Reveal tulisan terpotong di tengah kata** — reveal per baris (dua clip), bukan satu clip untuk dua baris.
+- **Shot malam jadi lubang hitam** — naikkan tone latar, tambah lampu/rim bulan; jangan menggelapkan karakter.
+- **Buku/foto terlalu kecil** — skala 1,3+, isi ruang dengan meja/lampu/jendela.
 - **Jangan pakai `sleep` >420 s di satu perintah terminal** (timeout keras). Pakai `sleep 400` berulang.
 
 ## Never

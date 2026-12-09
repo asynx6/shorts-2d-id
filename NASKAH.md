@@ -60,6 +60,44 @@ Bukan sekadar hook kuat. Yang membuat orang bertahan sampai akhir:
 Sumber: Horace, *Ars Poetica* (in medias res); pola 6 poin ini adalah cara praktis menerapkannya di video
 pendek — bukan hasil penelitian empiris soal retensi.
 
+## 0c. Klaritas A-Z: penonton harus bisa menjawab lima pertanyaan ini
+
+Cerita yang "bagus tapi bingung" tetap gagal. Sebelum menulis, isi lima kotak ini. Kalau ada satu kotak
+kosong, naskahnya belum siap diproduksi.
+
+| pertanyaan | kapan dijawab | bentuk di naskah |
+|---|---|---|
+| Siapa tokohnya, dan apa yang dia inginkan? | baris 2–3 | nama + pekerjaan + satu luka |
+| Apa yang mustahil, dan kenapa mustahil? | baris 1 | benda konkret + satu fakta yang menolaknya |
+| Siapa yang melakukannya, dan bagaimana caranya? | 50–65% durasi | satu baris eksplisit + satu visual rantai |
+| Kenapa sekarang? | 50–65% durasi | satu pemicu yang terlihat (capek, hujan, ulang tahun) |
+| Apa artinya? | 2 baris terakhir | makna + pertanyaan |
+
+**Enam aturan yang membuat cerita jelas dari A-Z:**
+
+1. **Satu nama untuk satu orang.** Jangan memakai kata yang sama untuk dua orang. "Ibu" untuk almarhumah
+   dan "Ibu" untuk Bu Tini = penonton bingung. Ganti salah satunya dengan nama.
+2. **Mekanisme tidak boleh disimpulkan.** Kalau penonton harus berpikir "berarti Bu Tini yang kirim", itu
+   terlalu jauh. Tulis satu baris eksplisit: "Dia yang kirim order itu. Dari hape Ibu."
+3. **Setiap perpindahan benda ditunjukkan.** HP, buku, mangkuk, uang: gambar tangan yang menyerahkan dan
+   tangan yang menerima. Jangan melompat dari pemilik A ke pemilik B tanpa gambar.
+4. **Satu visual rantai untuk mekanisme.** Tiga ikon + panah: HAPE IBU → BU TINI → ORDER. Boleh berupa
+   pill, bukan diagram penuh. Muncul tepat di baris yang menjelaskan mekanisme.
+5. **Jangan mengandalkan caption.** Kalau audio dimatikan, urutan gambar masih harus bercerita. Caption
+   adalah penguat, bukan satu-satunya pembawa informasi.
+6. **Uji "tanpa suara".** Tunjukkan ke orang lain tanpa audio. Kalau dia bertanya "jadi siapa yang kirim?"
+   atau "kenapa dia di sana?", ada yang belum jelas.
+
+**Tiga jangkar klaritas** (wajib ada di setiap `cerita`):
+- **Jangkar 1 — 0–3 detik:** benda + nama + hal mustahil. Penonton harus bisa menebak pertanyaan utama.
+- **Jangkar 2 — 50–65% durasi:** mekanisme. Siapa, bagaimana, kenapa sekarang. Satu baris eksplisit +
+  satu visual (HP di tangan siapa, buku, rantai).
+- **Jangkar 3 — 2 baris terakhir:** makna + pertanyaan. Penonton harus bisa menutup cerita dengan satu
+  kalimat sendiri.
+
+Kalau salah satu jangkar tidak ada, penonton akan bertanya "jadi gimana?" di komentar — dan itu tanda
+naskahnya belum selesai.
+
 ## 1. Gaya dasar
 
 - Bahasa Indonesia ngobrol, bukan bahasa artikel. "Kamu", "lo", "gue", "bapak" — pilih **satu register** dan
@@ -86,6 +124,9 @@ pendek — bukan hasil penelitian empiris soal retensi.
 - **90–340 kata, 35 detik–2 menit.** Dua-duanya sah; pilih yang membuat ceritanya tidak membosankan.
   90–110 kata (35–50 detik) masih default untuk satu ide + satu twist. **200+ kata diterima** bila ceritanya
   memang butuh jalan — bukan diisi pengulangan. Patokan: ±2,5 kata/detik pada speed 1,05.
+- **Mode `cerita`: 150–450 kata, 1:30–3:00.** Default 220–280 kata. Cerita naratif butuh ruang untuk adegan,
+  bukti, dan jeda emosional; jangan dipaksa 90 kata. Tapi tetap padat: kalau satu baris bisa dihapus tanpa
+  kehilangan cerita, hapus. Catat `"mode": "cerita"` di `script.json`.
 - Video panjang **wajib tetap padat**: tiap baris membawa kejadian, dan di 40–50% durasi ada pertanyaan yang
   belum dijawab (lihat `AKTIF.md` bagian 6). Kalau sebuah baris bisa dihapus tanpa kehilangan cerita, hapus.
 - Bentuk **dua tokoh/dua jalan paralel** butuh 200+ kata (dua jalur dijalankan penuh). Di bawah 150 kata
@@ -178,6 +219,62 @@ Kerangka:
 > Jawabannya: air dari mata air yang cuma mengalir sebelum matahari terbit.
 > Yang dia kejar bukan airnya. Yang dia kejar harga yang tidak pernah naik.
 
+### (f) `cerita` — cerita naratif orang pertama
+
+Bentuk paling kuat untuk channel ini: satu tokoh, satu malam, satu hal yang tidak mungkin, lalu satu
+penjelasan yang membuat semuanya terasa manusiawi. Bukan explainer. Penonton menonton untuk **tahu apa yang
+terjadi**, bukan untuk dapat fakta.
+
+Kerangka 7 beat:
+
+1. **Hal yang tidak mungkin** di detik 0, ditempel ke benda konkret: HP, nama, jam, pintu. Bukan "aku
+   sedih", tapi "jam dua malam ada order masuk, nama pemesannya Ibu."
+2. **Tokoh menyebut dirinya** setelah hook, plus satu luka yang dijelaskan tanpa mengasihani diri
+   ("Namaku Raka. Driver ojol. Tiga tahun ini aku narik tiap malam.").
+3. **Rantai bukti kecil** yang membuat hal mustahil itu makin masuk akal: detail pesanan, kebiasaan, nomor
+   yang hafal, catatan yang persis sama.
+4. **Keputusan** tokoh untuk masuk lebih dalam, walaupun logikanya menolak. Ini titik tengah; taruh satu
+   pertanyaan yang belum dijawab di sini.
+5. **Temuan** yang mengubah arti semua bukti tadi. Twist yang baik bukan "ternyata hantu", tapi "ternyata
+   ada orang hidup yang menepati janji".
+6. **Makna** satu-dua baris, lalu **satu detail terakhir** yang menutup loop dan mengubah arti adegan
+   pembuka.
+7. **Pertanyaan** ke penonton yang bisa dijawab satu kata. Untuk `cerita`, `"closing": "tanya"` hampir
+   selalu lebih kuat daripada `loop`.
+
+**Contoh format, bukan fakta** — tokoh dan kejadiannya karangan; ganti dengan cerita sendiri:
+> Jam dua malam, ada order masuk ke hape-ku. Nama pemesannya... Ibu.
+> Padahal Ibu sudah meninggal tiga tahun lalu.
+> Pesanannya bubur ayam. Tanpa seledri. Sambal dipisah.
+> Rumah itu sudah kujual setahun lalu. Sekarang, kosong.
+> Ternyata itu Bu Tini. Tetangga kami dulu. Rumah itu dia yang beli.
+> Setiap halaman buku catatan Ibu berisi kalimat yang sama: "Raka sudah makan belum, ya?"
+> Kapan terakhir kali kamu tanya kabar orang tuamu?
+
+Aturan mode `cerita`:
+
+- **Sudut pandang "aku" konsisten.** Jangan berpindah ke "dia" untuk tokoh utama. Orang lain boleh punya
+  dialog, tapi narasi tetap milik satu orang.
+- **Satu detail yang bisa dirasakan per baris** — bau, suhu, suara, tekstur. "Bubur tanpa seledri, sambal
+  dipisah" jauh lebih kuat dari "makanan kesukaanku".
+- **Tutup semua lubang logika dengan satu baris.** Siapa yang mengirim pesan terakhir? Kenapa dia ada di
+  rumah itu? Kenapa sekarang? Kalau penonton bertanya "kok bisa?", jawabannya harus sudah ada di naskah,
+  bukan di komentar.
+- **Twist harus fair.** Semua petunjuk sudah ditanam sebelum twist. Jangan menyembunyikan informasi yang
+  membuat twist terasa curang.
+- **Jangan menjelaskan emosi.** Tulis kejadiannya, biar penonton yang merasa. "Aku menangis" lebih lemah
+  dari "tanganku gemetar waktu menerima buburnya".
+- **Dialog wajib punya `speaker`** di `script.json`; narator tidak membaca dialog. Kalau belum ada suara
+  kedua, dialog tetap ditulis sebagai kutipan dan dibacakan narator dengan jeda `"pre": 0.2`.
+- **Satu video = satu cerita.** Jangan campur dua konflik. Kalau ada dua, satu dibuang.
+
+**Lubang logika yang paling sering muncul** (cek sebelum produksi):
+1. Benda yang jadi bukti berpindah tangan tanpa dijelaskan.
+2. Tokoh ada di tempat yang seharusnya tidak bisa dia masuki.
+3. Pesan terakhir dikirim oleh orang yang tidak mungkin menulisnya.
+4. Kejadian penting terjadi "kebetulan" tanpa petunjuk sebelumnya.
+5. Tokoh tahu sesuatu yang belum pernah dia lihat.
+
 **Tokoh bernama itu opsional.** Kamu boleh bercerita langsung ke penonton ("kamu") tanpa tokoh. Kalau memakai
 tokoh (Bu Rina, Pak Harjo, Raka), kewajiban yang sama dengan narasi langsung: rasa penasaran dulu, pengenalan
 belakangan.
@@ -215,6 +312,11 @@ Baris pertama wajib memuat minimal **dua** dari ini, dan **tidak boleh** berupa 
 
 Yang dilarang di baris pertama: "Kenapa X?", "Tahukah kamu bahwa…", "Pernahkah kamu merasa…", pengenalan
 tokoh sebelum ada yang aneh ("Pak Harjo punya peternakan sapi" — bukan hook), dan ringkasan topik.
+
+**Untuk mode `cerita`**, hook yang sah adalah **hal yang tidak mungkin yang menimpa "aku"**, ditempel ke
+benda konkret. Bukan pertanyaan konsep, bukan definisi. Bentuknya: "Jam dua malam, ada order masuk ke
+hape-ku. Nama pemesannya... Ibu." Adegan + benda + satu hal yang salah, semuanya di baris pertama. Tokoh
+baru boleh memperkenalkan diri di baris kedua — setelah penonton punya alasan untuk bertahan.
 
 ### 5b. Angka jangan disembunyikan sampai akhir
 
@@ -308,3 +410,16 @@ Ajakan berkomentar panjang ("tulis di komentar", "like dan subscribe") tidak dip
 - Apakah naskah terdengar alami saat dibacakan keras-keras?
 - Apakah akhir cerita terasa tuntas?
 - Apakah naskah cukup berbeda dari contoh yang diberikan?
+
+### 10b. Tambahan untuk mode `cerita`
+
+- Apakah baris pertama berisi **hal yang tidak mungkin** + satu benda konkret (HP, nama, jam, pintu)?
+- Apakah **semua lubang logika** sudah ditutup: siapa mengirim, kenapa dia di sana, kenapa sekarang?
+- Apakah twist **tidak mengkhianati** bukti yang sudah ditanam di baris-baris sebelumnya?
+- Apakah ada **satu detail sensorik** per baris, bukan kata sifat umum?
+- Apakah emosi **ditunjukkan lewat kejadian**, bukan dijelaskan ("aku sedih")?
+- Apakah setiap dialog punya `speaker`, dan narator tidak membaca dialog?
+- Apakah penutupnya **pertanyaan satu kata** (`"closing": "tanya"`), bukan ringkasan pelajaran?
+- Apakah cerita masih bisa diikuti **tanpa membaca caption**? Kalau tidak, gambarannya belum cukup.
+- Apakah **lima pertanyaan §0c** terjawab semua, dan apakah **tiga jangkar** (0–3 dtk, 50–65%, 2 baris
+  terakhir) ada di gambar — bukan hanya di narasi?

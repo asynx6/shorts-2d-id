@@ -3,6 +3,14 @@
 Semua aturan di bawah lahir dari keluhan penonton: *"setiap detiknya harus ada yang muncul"*. Video yang
 kalah retensi bukan video jelek — video **diam**. Ini daftar yang harus dipenuhi shot per shot.
 
+## 0. Dua mode, dua ritme
+
+- **`explainer`** (default): aturan di file ini apa adanya. Cut 2,5–3,5 detik, objek baru tiap baris.
+- **`cerita`**: cerita naratif orang pertama (`NASKAH.md` §4f). Cut 2,5–4,5 detik, boleh 5 detik untuk
+  beat emosional. Perubahannya boleh **internal**: ekspresi wajah, cahaya yang menyala, hujan, kamera,
+  atau objek yang sama berubah arti. Yang tetap dilarang: shot yang benar-benar diam. Satu perubahan yang
+  terlihat per shot wajib ada — kalau tidak ada, shot itu gagal.
+
 ## 1. Satu baris narasi = satu shot, dan shot itu wajib punya kejadian
 Setiap shot minimal punya **satu** dari ini, dan kejadiannya jatuh di kata yang diucapkan:
 
@@ -57,6 +65,10 @@ Detik 0–3 memuat **adegan yang sedang berjalan** + **angka/benda konkret** + *
 Contoh: "Empat bersaudara dapat modal yang sama persis" → 4 pria + 4 lembar uang + tanda "=" sudah di layar
 di detik 0, lalu "kamu yang mana?" muncul di detik berikutnya.
 
+Untuk `cerita`: detik 0–3 memuat **jam/benda konkret + nama + satu hal yang tidak mungkin**. Contoh:
+angka "02.00" besar + HP menyala + notif "PESANAN BARU / IBU" sudah ada sebelum suara mulai. Jangan buka
+dengan wajah tokoh yang belum dikenal — buka dengan benda yang salah.
+
 **Hook visual:** pada detik 0–1, angka atau benda besar sudah ada di layar **sebelum suara mulai**
 (`lead` 0,45 s) — bukan layar kosong, bukan fade-in lambat. Nilai dan label besar yang menyampaikan hook
 (angka di judul, uang, barang) ditaruh tanpa animasi masuk; yang boleh muncul belakangan hanya tambahan.
@@ -69,7 +81,9 @@ Di sekitar 40–50% durasi, taruh **pertanyaan yang belum dijawab** ("Koperasi b
 bagaimana?") lalu jawab 20–30 detik kemudian. Ini yang membuat orang bertahan sampai akhir.
 
 ## 7. Ritme cut
-- Rata-rata shot **2,5–3,5 detik**. Di bawah 2 detik terasa panik; di atas 4 detik terasa mati.
+- Rata-rata shot **2,5–3,5 detik** (`explainer`) atau **2,5–4,5 detik** (`cerita`). Di bawah 2 detik
+  terasa panik; di atas 4 detik terasa mati — kecuali satu beat emosional di mode `cerita` yang memang
+  butuh ditahan (maksimal 5 detik, dan wajah/cahayanya tetap berubah).
 - Baris panjang (> 5 detik) wajib dipecah dua shot.
 - Cut selalu disertai `whoosh` (otomatis dari cue).
 
@@ -98,3 +112,29 @@ trotoar, depan rumah — pakai latar luar:
 - Ruangan (`K.room()`, latar meja/HP) hanya untuk adegan yang **memang** di dalam. X-ray tetap x-ray.
 Maksimal 2 shot berturut-turut memakai latar yang sama persis. Video yang setiap shotnya di dalam ruangan
 ditolak di QA.
+
+## 12. QA tambahan mode `cerita`
+
+- **Frame 0**: jam, nama, atau benda mustahil sudah terbaca sebelum suara mulai.
+- **Tiap shot**: wajah atau cahaya berubah. Wajah statis 4 detik = shot gagal, sama seperti shot diam.
+- **Tulisan tangan**: muncul per baris, tidak terpotong di tengah kata. Kalau satu baris panjang, bagi
+  jadi dua baris kertas, bukan satu clip yang dipotong.
+- **Buku/HP**: teks minimal ~40 px pada kanvas 1080 supaya kebaca di layar HP.
+- **Emosi**: air mata, mulut, dan alis terlihat — jangan hanya mengandalkan narasi.
+- **Logika**: siapa yang mengirim, kenapa dia ada di sana, kenapa sekarang — terjawab oleh gambar + naskah,
+  bukan oleh komentar penonton.
+- **Tidak ada teks yang menabrak caption** (zona y 1250–1550 tetap terlarang).
+
+## 13. Tiga jangkar klaritas (`cerita`)
+
+Penonton harus bisa menjawab "apa, siapa, bagaimana, kenapa, artinya" tanpa menebak. Tiga jangkar ini
+wajib ada di gambar, bukan hanya di narasi:
+
+1. **0–3 detik** — benda + nama + hal mustahil. Contoh: jam "02.00" + notif "PESANAN BARU" + nama "IBU".
+2. **50–65% durasi** — mekanisme. Satu baris eksplisit ("Dia yang kirim order itu. Dari hape Ibu") + satu
+   visual: HP di tangan siapa, buku catatan, atau rantai `HAPE IBU → BU TINI → ORDER`.
+3. **2 baris terakhir** — makna + pertanyaan, dengan satu objek yang menyatukan cerita (foto, buku, dua
+   mangkuk).
+
+Kalau penonton masih bertanya "jadi siapa yang kirim?" atau "kenapa dia di sana?", jangkar 2 belum
+selesai. Perbaiki naskahnya dulu, jangan menambah efek.

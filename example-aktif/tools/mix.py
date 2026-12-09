@@ -133,6 +133,35 @@ def music_tension():
     x = lp(x, 2200); fade = np.ones(N); fo = int(1.5 * SR); fade[-fo:] = np.linspace(1, 0, fo); fi = int(0.8 * SR); fade[:fi] *= np.linspace(0, 1, fi)
     return x / (np.abs(x).max() + 1e-9) * fade
 
+def music_sad():
+    """slow minor pad + sparse piano, 60 BPM, for mode "cerita" (emotional narrative).
+    Lots of space, no arpeggio: the voice carries the scene."""
+    bpm = 60; beat = 60 / bpm; bar = beat * 4
+    chords = [[220.0, 261.63, 329.63], [174.61, 220.0, 261.63], [261.63, 329.63, 392.0], [196.0, 246.94, 293.66]]
+    t = np.arange(N) / SR; x = np.zeros(N)
+    for f, g in [(110, 0.16), (164.81, 0.05)]:
+        x += np.sin(2 * np.pi * f * t + np.sin(t * 0.15) * 0.4) * g
+    nb = int(np.ceil(DUR / bar)) + 1
+    for b in range(nb):
+        ch = chords[b % 4]; st = int(b * bar * SR); n = int(bar * SR)
+        if st >= N: break
+        tt_ = np.arange(n) / SR
+        e = np.minimum(1, tt_ / 1.2) * np.minimum(1, (bar - tt_) / 1.0)
+        pad = sum(np.sin(2 * np.pi * f * tt_) + 0.2 * np.sin(2 * np.pi * f * 2 * tt_) for f in ch) * e * 0.055
+        m = min(n, N - st); x[st:st + m] += pad[:m]
+        for k in (0, 2):
+            f = ch[k % len(ch)] * 2
+            ps = st + int(k * beat * SR); pn = int(1.6 * SR)
+            if ps + pn >= N: continue
+            pt = np.arange(pn) / SR
+            pl = (np.sin(2 * np.pi * f * pt) + 0.25 * np.sin(4 * np.pi * f * pt)) * np.exp(-pt * 2.6) * 0.10
+            x[ps:ps + pn] += pl
+    x = lp(x, 2400)
+    fade = np.ones(N); fi = int(1.5 * SR); fade[:fi] *= np.linspace(0, 1, fi)
+    fo = int(2.5 * SR); fade[-fo:] *= np.linspace(1, 0, fo)
+    return x / (np.abs(x).max() + 1e-9) * fade
+
+
 def load_audio(f):
     out = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(f), '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-'], capture_output=True, check=True).stdout
     a = np.frombuffer(out, dtype=np.float32).reshape(-1, 2).astype(np.float64); return a
@@ -149,7 +178,7 @@ if vf.exists():
 # music
 mus = script.get('music', 'bed')
 if mus and mus != 'none':
-    m = music_bed() if mus == 'bed' else music_tension() if mus == 'tension' else None
+    m = music_bed() if mus == 'bed' else music_tension() if mus == 'tension' else music_sad() if mus == 'sad' else None
     if m is None:
         a = load_audio(P / mus)[:N]; m = np.zeros(N); m[:len(a)] = a.mean(1); m /= np.abs(m).max() + 1e-9
     m = np.stack([m, m], 1) * db(-24 if voice is not None else -20)

@@ -13,6 +13,10 @@ export const C = {
   ink: '#1A1A1E', mouth: '#6B2A2A', gum: '#F7F4EE', gumEdge: '#C9C2B5', white: '#FFFFFF',
   stomachBg: '#B83A55', stomachBgDark: '#A3304A', stomachFold: '#D4637C', floor: '#E4DCCB', sky: '#BFE3F2',
   leaf: '#5BAE6A', pot: '#C8734A', watch: '#1E2A44',
+  // ── mode "cerita": malam, lampu kuning, beton, jendela mati ──
+  night: '#0B1220', nightDeep: '#070C15', nightMid: '#101B2B', nightSoft: '#16202F',
+  moon: '#E8E2CF', lamp: '#FFC96B', lampDeep: '#D99A3E', warm: '#F6D9A8', warmDeep: '#C98F4E',
+  concrete: '#2A3444', concreteHi: '#3A4658', windowDark: '#0A1220',
 };
 
 // ---------- math ----------

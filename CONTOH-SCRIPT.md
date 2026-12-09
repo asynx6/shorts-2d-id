@@ -59,6 +59,43 @@ penutup `loop` (empat papan harga di frame terakhir = frame pertama). `"pre": 0.
 sebelum "sembilan puluh sembilan ribu" diucapkan, supaya penonton sempat menebak. Dua contoh di dalam naskah
 sama-sama efek angka kiri: 99 vs 100 (digit kiri 9 vs 1) dan 199 vs 200 (1 vs 2), bukan pasangan acak.
 
+## Contoh mode cerita: Order Masuk Jam Dua Malam (`example-cerita/`)
+
+Bentuknya sama; tambah `mode`, `captionSize`, dan `music`:
+
+```json
+{
+  "title": "Order Masuk Jam Dua Malam, Nama Pemesanannya Ibu",
+  "mode": "cerita",
+  "structure": "cerita",
+  "closing": "tanya",
+  "voice": "id-ID-ArdiNeural",
+  "speed": 1.01,
+  "pitch": 2,
+  "lead": 0.6,
+  "outro": 1.2,
+  "gap": 0.24,
+  "music": "sad",
+  "captionSize": 92,
+  "captionMaxW": 900,
+  "lines": [ { "text": "...", "caps": "..." } ]
+}
+```
+
+247 kata, 102,9 detik, 30 shot. Kenapa ritmenya begitu:
+
+- **Hook 0–3 detik:** jam `02.00` + notif "PESANAN BARU" + nama "IBU" sudah di layar sebelum suara mulai.
+  Penonton langsung punya satu pertanyaan: kok bisa?
+- **Jangkar klaritas 1:** foto Ibu + kalender "3 TAHUN"; kalau tidak ada, penonton tidak tahu kenapa order
+  itu mustahil.
+- **Jangkar klaritas 2 (50–65%):** "Dia yang kirim order itu. Dari hape Ibu." Satu baris eksplisit, lalu
+  shot HP yang menunjukkan `PESANAN BARU / IBU / Bubur ayam`. Ini yang membuat cerita jelas dari A-Z.
+- **Jangkar klaritas 3 (2 baris terakhir):** makna + pertanyaan; foto Ibu di meja, dua mangkuk, kursi kosong.
+- **Cut 2,5–4,5 detik.** Lebih tenang dari explainer, tapi tidak ada shot yang benar-benar diam.
+- **Musik `sad`, caption 92 px.** Wajah close-up tidak tertutup caption.
+
+Aturan lengkap mode ini ada di `NASKAH.md` §0c (Klaritas A-Z) dan §4f (struktur `cerita`).
+
 ## Isi video panjang (untuk dipelajari ritmenya)
 
 0.55 Empat bersaudara dapat modal yang sama persis.

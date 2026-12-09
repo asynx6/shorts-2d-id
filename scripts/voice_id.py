@@ -12,7 +12,9 @@ script.json: { "voice": "id-ID-ArdiNeural", "speed": 1.0, "pitch": 0, "lead": 0.
 "voice", "speed" and "pitch" are RECORDS of what was used, not a choice: speed is randomised 1.05-1.15 and pitch
 -6..+6 Hz on every run so no two videos sound the same; they are written back to script.json. Pin with
 --voice / --speed / --pitch. A line may carry "pre": 0.3 for a short pause before it (e.g. before a key number).
-Word count: warns above 340 (over ~2 min) and below 90 (too short); 90-340 is allowed, 200+ is fine when the story earns it.
+
+"mode": "cerita" switches to the narrative range: 150-450 words, speed 1.00-1.06, pitch -3..+3 (calmer).
+Default mode is "explainer": 90-340 words, speed 1.05-1.15, pitch -6..+6.
 """
 import argparse, asyncio, json, random, re, subprocess, sys, tempfile
 from pathlib import Path
@@ -22,7 +24,14 @@ from scipy.io import wavfile
 
 # Male Indonesian voice only: Gadis (id-ID-GadisNeural) was tried and sounds bad on this channel.
 VOICES = ['id-ID-ArdiNeural']
-MAX_WORDS = 340             # 1-2 min is allowed: 340 words ~ 2 min at speed ~1.05 incl lead/gap/outro
+# mode: explainer (default) vs cerita (narrative). Each has its own length + delivery range.
+#   explainer: 90-340 kata, speed 1.05-1.15, pitch -6..+6 (busy, energetic)
+#   cerita   : 150-450 kata, speed 1.00-1.06, pitch -3..+3 (slower, calmer, room to breathe)
+MODES = {
+    'explainer': dict(minw=90, maxw=340, s0=1.05, s1=1.15, p0=-6, p1=6, step=0.05, target='35-50 s = 90-110 kata'),
+    'cerita':    dict(minw=150, maxw=450, s0=1.00, s1=1.06, p0=-3, p1=3, step=0.01, target='1:30-3:00 = 200-420 kata'),
+}
+MAX_WORDS = 340             # kept for callers that import it; runtime uses the mode table
 MIN_WORDS = 90
 
 SR = 24000
@@ -105,25 +114,27 @@ def main():
 
     P = Path(a.project)
     S = json.loads((P / 'script.json').read_text())
+    mode = S.get('mode', 'explainer')
+    M = MODES.get(mode, MODES['explainer'])
 
     # voice: rotate only across VOICES (one entry = always Ardi)
     # speed / pitch: randomised every run so no two videos sound the same. Pin with --voice / --speed / --pitch.
     voice = a.voice or VOICES[0]
-    speed = a.speed or round(round(random.uniform(1.05, 1.15) / 0.05) * 0.05, 2)
-    pitch = float(a.pitch) if a.pitch is not None else round(random.uniform(-6, 6))
-    pitch = max(-6.0, min(6.0, pitch))
+    speed = a.speed or round(round(random.uniform(M['s0'], M['s1']) / M['step']) * M['step'], 2)
+    pitch = float(a.pitch) if a.pitch is not None else round(random.uniform(M['p0'], M['p1']))
+    pitch = max(float(M['p0']), min(float(M['p1']), pitch))
     if S.get('voice') != voice or S.get('speed') != speed or S.get('pitch') != pitch:
         S['voice'], S['speed'], S['pitch'] = voice, speed, pitch
         (P / 'script.json').write_text(json.dumps(S, ensure_ascii=False, indent=1) + '\n')
         print(f'script.json: voice={voice} speed={speed} pitch={pitch:+.0f}Hz (ditulis balik)')
     nw = sum(len(ln['text'].split()) for ln in S['lines'])
     # 2.27 words/s at speed 1.0, measured on example-panjang (297 words / 118.97 s at x1.1)
-    print(f'{nw} kata ~ {nw / (2.27 * speed):.0f} detik (target 35-50 s = 90-110 kata)')
-    if nw > MAX_WORDS:
-        print(f'PERINGATAN: {nw} kata, di atas {MAX_WORDS}. Kalau user tidak minta video panjang, pangkas dulu '
-              '(jangan turunkan speed untuk mengakali).', file=sys.stderr)
-    elif nw < MIN_WORDS:
-        print(f'PERINGATAN: {nw} kata, di bawah {MIN_WORDS}. Tambah satu detail atau satu baris; '
+    print(f'[{mode}] {nw} kata ~ {nw / (2.27 * speed):.0f} detik (target {M["target"]})')
+    if nw > M['maxw']:
+        print(f'PERINGATAN: {nw} kata, di atas {M["maxw"]} untuk mode {mode}. Pangkas dulu, '
+              'jangan turunkan speed untuk mengakali.', file=sys.stderr)
+    elif nw < M['minw']:
+        print(f'PERINGATAN: {nw} kata, di bawah {M["minw"]} untuk mode {mode}. Tambah satu detail atau satu baris; '
               'video akan terasa kosong.', file=sys.stderr)
     rate = f'{round((speed - 1) * 100):+d}%'
     pitch_s = f'{pitch:+.0f}Hz'

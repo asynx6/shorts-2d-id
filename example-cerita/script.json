@@ -1,0 +1,192 @@
+{
+ "title": "Order Masuk Jam Dua Malam, Nama Pemesanannya Ibu",
+ "mode": "cerita",
+ "structure": "cerita",
+ "closing": "tanya",
+ "voice": "id-ID-ArdiNeural",
+ "speed": 1.01,
+ "pitch": 2,
+ "lead": 0.6,
+ "outro": 1.2,
+ "gap": 0.24,
+ "music": "sad",
+ "captionSize": 92,
+ "captionMaxW": 900,
+ "sources": [
+  "Tokoh, rumah, dan kejadian dalam naskah ini rekaan. Mekanisme yang dipakai nyata: aplikasi ojek online menampilkan nama pemesan dan catatan; pesanan bisa dibuat dari nomor lain yang masih aktif."
+ ],
+ "lines": [
+  {
+   "text": "Jam dua malam, ada order masuk ke hape-ku.",
+   "caps": "JAM DUA MALAM | ORDER MASUK | KE HAPE-KU"
+  },
+  {
+   "text": "Nama pemesannya... Ibu.",
+   "caps": "NAMA PEMESANNYA | IBU"
+  },
+  {
+   "text": "Padahal Ibu sudah meninggal tiga tahun lalu.",
+   "caps": "IBU SUDAH MENINGGAL | TIGA TAHUN LALU"
+  },
+  {
+   "text": "Namaku Raka. Driver ojol.",
+   "caps": "NAMAKU RAKA | DRIVER OJOL"
+  },
+  {
+   "text": "Tiga tahun ini aku narik tiap malam.",
+   "caps": "TIGA TAHUN | NARIK TIAP MALAM"
+  },
+  {
+   "text": "Bukan karena kuat.",
+   "caps": "BUKAN KARENA KUAT"
+  },
+  {
+   "text": "Tapi karena rumah terasa terlalu sepi.",
+   "caps": "RUMAH TERASA | TERLALU SEPI"
+  },
+  {
+   "text": "Dan nomor itu... aku hafal.",
+   "caps": "NOMOR ITU | AKU HAFAL"
+  },
+  {
+   "text": "Itu nomor Ibu.",
+   "caps": "ITU NOMOR IBU"
+  },
+  {
+   "text": "Pesanannya bubur ayam.",
+   "caps": "PESANANNYA | BUBUR AYAM"
+  },
+  {
+   "text": "Tanpa seledri. Sambal dipisah.",
+   "caps": "TANPA SELEDRI | SAMBAL DIPISAH"
+  },
+  {
+   "text": "Itu persis pesanan Ibu, setiap kali aku sakit.",
+   "caps": "PERSIS PESANAN IBU | SETIAP AKU SAKIT"
+  },
+  {
+   "text": "Dan di kolom catatan, tertulis...",
+   "caps": "DI KOLOM CATATAN"
+  },
+  {
+   "text": "\"Anter ke rumah ya, Nak. Ibu tunggu.\"",
+   "caps": "ANTER KE RUMAH YA, NAK | IBU TUNGGU"
+  },
+  {
+   "text": "Rumah itu sudah kujual setahun lalu.",
+   "caps": "RUMAH ITU | KUDIJUAL SETAHUN LALU"
+  },
+  {
+   "text": "Sekarang, kosong.",
+   "caps": "SEKARANG | KOSONG"
+  },
+  {
+   "text": "Semua logikaku bilang, tolak.",
+   "caps": "LOGIKAKU BILANG | TOLAK"
+  },
+  {
+   "text": "Tapi ada satu suara kecil yang bilang... gimana kalau ini beneran?",
+   "caps": "SATU SUARA KECIL | GIMANA KALAU | INI BENERAN?"
+  },
+  {
+   "text": "Jadi aku terima.",
+   "caps": "JADI AKU TERIMA"
+  },
+  {
+   "text": "Sambil gemetar, aku beli buburnya.",
+   "caps": "SAMBIL GEMETAR | AKU BELI BUBURNYA"
+  },
+  {
+   "text": "Lalu jalan ke rumah lama.",
+   "caps": "LALU JALAN | KE RUMAH LAMA"
+  },
+  {
+   "text": "Rumah itu gelap.",
+   "caps": "RUMAH ITU GELAP"
+  },
+  {
+   "text": "Tapi lampu dapurnya menyala.",
+   "caps": "TAPI LAMPU DAPURNYA | MENYALA"
+  },
+  {
+   "text": "Pintunya terbuka sedikit.",
+   "caps": "PINTUNYA | TERBUKA SEDIKIT"
+  },
+  {
+   "text": "Dan aku dengar suara... seseorang menyebut namaku.",
+   "caps": "AKU DENGAR SUARA | MENYEBUT NAMAKU"
+  },
+  {
+   "text": "Ternyata itu Bu Tini.",
+   "caps": "TERNYATA ITU | BU TINI"
+  },
+  {
+   "text": "Tetangga kami dulu.",
+   "caps": "TETANGGA KAMI DULU"
+  },
+  {
+   "text": "Rumah itu sekarang dia yang beli.",
+   "caps": "RUMAH ITU | DIA YANG BELI"
+  },
+  {
+   "text": "Dia menangis, lalu bilang...",
+   "caps": "DIA MENANGIS | LALU BILANG"
+  },
+  {
+   "text": "\"Ibumu titip hape-nya ke saya. Dia yang kirim order itu.\"",
+   "caps": "IBUMU TITIP HAPENYA | KE SAYA | DIA YANG KIRIM | ORDER ITU"
+  },
+  {
+   "text": "\"Katanya, kalau suatu hari kamu terlihat capek, pesankan bubur kesukaanmu.\"",
+   "caps": "KALAU KAMU TERLIHAT CAPEK | PESANKAN BUBUR KESUKAANMU"
+  },
+  {
+   "text": "Lalu dia kasih aku buku catatan Ibu.",
+   "caps": "DIA KASIH AKU | BUKU CATATAN IBU"
+  },
+  {
+   "text": "Setiap halamannya berisi satu kalimat yang sama, ditulis berulang-ulang.",
+   "caps": "SATU KALIMAT YANG SAMA | DITULIS BERULANG-ULANG"
+  },
+  {
+   "text": "\"Raka sudah makan belum, ya?\"",
+   "caps": "RAKA SUDAH MAKAN | BELUM, YA?"
+  },
+  {
+   "text": "Malam itu aku sadar.",
+   "caps": "MALAM ITU | AKU SADAR"
+  },
+  {
+   "text": "Orang yang sayang sama kita, nggak pernah benar-benar pergi.",
+   "caps": "ORANG YANG SAYANG KITA | TIDAK PERNAH PERGI"
+  },
+  {
+   "text": "Mereka titip kasih sayangnya, lewat orang lain.",
+   "caps": "MEREKA TITIP KASIH SAYANGNYA | LEWAT ORANG LAIN"
+  },
+  {
+   "text": "Dan tepat jam dua malam... hape-ku bunyi lagi.",
+   "caps": "TEPAT JAM DUA MALAM | HAPE-KU BUNYI LAGI"
+  },
+  {
+   "text": "Nama pemesannya masih sama.",
+   "caps": "NAMA PEMESANNYA | MASIH SAMA"
+  },
+  {
+   "text": "Kali ini, catatannya bukan untukku. Masih dari hape yang sama.",
+   "caps": "KALI INI | BUKAN UNTUKKU | MASIH DARI | HAPE YANG SAMA"
+  },
+  {
+   "text": "\"Besok temani Bu Tini makan, ya.\"",
+   "caps": "BESOK TEMANI | BU TINI MAKAN, YA"
+  },
+  {
+   "text": "Halaman terakhir itu, Ibu tulis untuk dia.",
+   "caps": "HALAMAN TERAKHIR ITU | IBU TULIS UNTUK DIA"
+  },
+  {
+   "text": "Kapan terakhir kali kamu tanya kabar orang tuamu?",
+   "caps": "KAPAN TERAKHIR KALI | KAMU TANYA KABAR | ORANG TUAMU?"
+  }
+ ]
+}

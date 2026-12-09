@@ -15,18 +15,23 @@ function draw(t) {
   ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
   const S = OP._shots; let i = S.length - 1; while (i > 0 && S[i].at > t) i--;
   const sh = S[i], end = i < S.length - 1 ? S[i + 1].at : T.dur, d = end - sh.at, lt = t - sh.at;
+  // mode "cerita": kamera lebih tenang (punch 5%, drift 3.5%), kilatan cut lebih redup.
+  const story = OP.script && OP.script.mode === 'cerita';
   // camera: punch-in on the cut + a slow push across the shot ("camera always moving")
-  const punch = 1 + 0.13 * (1 - eo(clamp(lt / 0.32)));
-  const drift = 1 + (sh.zoom ?? 0.06) * eio(clamp(lt / d));
+  const punchAmt = sh.punch ?? (story ? 0.05 : 0.13);
+  const punch = 1 + punchAmt * (1 - eo(clamp(lt / (story ? 0.5 : 0.32))));
+  const drift = 1 + (sh.zoom ?? (story ? 0.035 : 0.06)) * eio(clamp(lt / d));
   const [cx, cy] = sh.cam || [540, 900];
   ctx.save(); ctx.translate(cx, cy); ctx.scale(punch * drift, punch * drift); ctx.translate(-cx, -cy);
   sh.draw(lt, d, t);
   ctx.restore();
   ctx.globalAlpha = 1; ctx.letterSpacing = '0px';
-  if (i > 0 && lt < 0.12) { ctx.fillStyle = '#FFFFFF'; ctx.globalAlpha = 0.55 * (1 - lt / 0.12); ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
+  const flashA = sh.flash ?? (story ? 0.14 : 0.55);
+  if (i > 0 && lt < 0.12) { ctx.fillStyle = '#FFFFFF'; ctx.globalAlpha = flashA * (1 - lt / 0.12); ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
   // fade to black at the end only: frame 0 must already show the hook object (no fade-in).
   // closing "loop" = no fade at all, otherwise the last frame is black instead of frame 0.
-  const fade = OP.script && OP.script.closing === 'loop' ? 1 : clamp((T.dur - t) / 0.35);
+  const fadeDur = story ? 0.8 : 0.35;
+  const fade = OP.script && OP.script.closing === 'loop' ? 1 : clamp((T.dur - t) / fadeDur);
   if (fade < 1) { ctx.fillStyle = '#000'; ctx.globalAlpha = 1 - fade; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
   drawCaption(t);
 }
