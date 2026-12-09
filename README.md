@@ -36,7 +36,7 @@ CONTOH-SCRIPT.md                bentuk script.json + alasan ritmenya
 style-sheet.png                 lembar visual style
 example-aktif/                  template explainer: Kenapa Harga Berakhiran Sembilan, 36 s, 13 shot, 38 cue
 example-panjang/                contoh video panjang: Empat Saudara, 1:59
-example-cerita/                 template mode cerita: Order Masuk Jam Dua Malam, 1:43, 30 shot
+example-cerita/                 template mode cerita: Order Masuk Jam Dua Malam, 1:43, 33 shot
 example-cerita/fonts/PatrickHand-Regular.ttf   font tulisan tangan (OFL)
 example/                        contoh minimal upstream (30 s, tanpa narasi)
 scripts/voice_id.py             narasi multi-bahasa + timing kata (edge-tts) — INI yang dipakai

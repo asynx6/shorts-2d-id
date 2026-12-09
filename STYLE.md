@@ -9,7 +9,7 @@ struktur `tanya`, penutup `loop`). Video panjang: `example-panjang/` = **EMPAT S
 `example/` = contoh minimal upstream (KALAU KAMU MENELAN PERMEN KARET, 30 s, tanpa narasi).
 Style sheet: `style-sheet.png`.
 
-**Mode `cerita`** (naratif orang pertama): `example-cerita/` = **ORDER MASUK JAM DUA MALAM** (98 s, 28 shot,
+**Mode `cerita`** (naratif orang pertama): `example-cerita/` = **ORDER MASUK JAM DUA MALAM** (1:43, 33 shot,
 struktur `cerita`, penutup `tanya`, music `sad`). Palet malam dan ritme yang lebih tenang — aturannya di §1b.
 
 ## 1. Tampilan (aturan dari sheet: jangan dilanggar)

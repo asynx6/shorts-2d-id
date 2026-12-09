@@ -82,7 +82,7 @@ Bentuknya sama; tambah `mode`, `captionSize`, dan `music`:
 }
 ```
 
-247 kata, 102,9 detik, 30 shot. Kenapa ritmenya begitu:
+247 kata, 102,9 detik, 33 shot. Kenapa ritmenya begitu:
 
 - **Hook 0–3 detik:** jam `02.00` + notif "PESANAN BARU" + nama "IBU" sudah di layar sebelum suara mulai.
   Penonton langsung punya satu pertanyaan: kok bisa?
