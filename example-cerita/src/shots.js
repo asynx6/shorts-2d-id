@@ -174,7 +174,7 @@ export function buildShots() {
       draw(lt) {
         K.kamarKosong(lt);
         ctx.save(); ctx.globalAlpha = 0.2; ctx.fillStyle = '#070C15'; ctx.fillRect(-300, -300, W + 600, H + 600); ctx.restore();
-        K.stand(540, 2200, 1.75, { look: 'ojol', light: { side: 1, rim: 0.28, shadow: 0.2 }, tilt: -0.03,
+        K.stand(540, 2200, 1.75, { look: 'ojol', light: { side: 1, rim: 0.28, shadow: 0.2 }, tilt: -0.03, slump: 0.45,
           ...K.emo(lt, { mouth: 'flat', brow: 0.25, eyes: 'n' },
             [w('kuat', 5, -0.15), { mouth: 'flat', brow: 0.55, eyes: 'closed' }],
             [w('sepi', 6, -0.15), { mouth: 'flat', brow: 0.72, eyes: 'n' }],
@@ -440,7 +440,7 @@ export function buildShots() {
       draw(lt) {
         fillAll('#0A111C');
         ctx.save(); ctx.globalAlpha = 0.12; ctx.fillStyle = C.lamp; ctx.fillRect(-300, -300, 900, H + 600); ctx.restore();
-        K.stand(480, 2200, 1.7, { look: 'nenek', light: { side: -1, rim: 0.45 }, tilt: -0.07,
+        K.stand(480, 2200, 1.7, { look: 'nenek', light: { side: -1, rim: 0.45 }, tilt: -0.07, slump: 0.38, lean: -0.12,
           ...K.emo(lt, { mouth: 'flat', brow: 0.8, eyes: 'closed' }, [w('menangis', 28, -0.25), { mouth: 'o', brow: 0.9 }]) });
         K.fgFrame(-1, 0.9);
         tears(420, 620, lt, 1); tears(548, 620, lt, 1);
@@ -529,8 +529,8 @@ export function buildShots() {
         fillAll('#0A111C');
         const m = eo(seg(lt, w('pergi', 35, -0.35), w('pergi', 35, 0.3)));
         if (m > 0) { ctx.save(); ctx.globalAlpha = 0.16 * m; K.man({ x: 810, y: 1280, s: 0.9, look: 'ibu', mouth: 'smile' }); ctx.restore(); }
-        K.stand(210, 1840, 0.8, { look: 'nenek', mouth: 'flat', brow: 0.7, arm: K.ARM.point, light: { side: -1, rim: 0.2 } });
-        K.stand(560, 2200, 1.6, { look: 'ojol', light: { side: 1, rim: 0.3 }, tilt: 0.05,
+        K.stand(190, 1840, 1.0, { look: 'nenek', mouth: 'flat', brow: 0.7, arm: K.ARM.point, light: { side: -1, rim: 0.2 } });
+        K.stand(560, 2200, 1.6, { look: 'ojol', light: { side: 1, rim: 0.3 }, tilt: 0.05, slump: 0.55,
           ...K.emo(lt, { mouth: 'flat', brow: 0.5, eyes: 'n' },
             [w('sadar', 34, -0.2), { mouth: 'flat', brow: 0.85, eyes: 'closed' }],
             [w('pergi', 35, -0.2), { mouth: 'flat', brow: 0.95, eyes: 'closed' }]) });
@@ -545,9 +545,9 @@ export function buildShots() {
         fillAll('#0A111C');
         const m = 1 - eo(seg(lt, 0, 0.9));
         if (m > 0) { ctx.save(); ctx.globalAlpha = 0.14 * m; K.man({ x: 420, y: 1300, s: 0.9, look: 'ibu', mouth: 'smile' }); ctx.restore(); }
-        K.stand(350, 1840, 1.0, { look: 'nenek', light: { side: -1, rim: 0.3 },
+        K.stand(350, 1840, 1.0, { look: 'nenek', light: { side: -1, rim: 0.3 }, lean: -0.22,
           ...K.emo(lt, { mouth: 'flat', brow: 0.6, eyes: 'n' }, [w('orang', 36, -0.2), { mouth: 'smile', brow: 0.35, eyes: 'n' }]) });
-        K.stand(780, 1840, 1.0, { look: 'ojol', mouth: 'flat', brow: 0.7, eyes: 'closed', light: { side: 1, rim: 0.3 } });
+        K.stand(780, 1840, 1.0, { look: 'ojol', mouth: 'flat', brow: 0.7, eyes: 'closed', light: { side: 1, rim: 0.3 }, slump: 0.45 });
         const h = eo(seg(lt, w('orang', 36, -0.25), w('orang', 36, 0.2)));
         if (h > 0) { ctx.save(); ctx.globalAlpha = 0.95 * h; ell(650, 1000, 84, 36, C.skin, -0.35); ctx.restore(); }
       } });
@@ -646,7 +646,7 @@ export function buildShots() {
         K.bubur(350, 1080, 0.5, { steam: lt, spoon: 1 });
         K.bubur(760, 1080, 0.5, { steam: 0 });
         // Raka
-        K.stand(230, 1840, 0.9, { look: 'ojol', light: { side: 1, rim: 0.35 }, tilt: 0.04,
+        K.stand(230, 1840, 0.9, { look: 'ojol', light: { side: 1, rim: 0.35 }, tilt: 0.04, lean: 0.12, slump: 0.15,
           ...K.emo(lt, { mouth: 'flat', brow: 0.3, eyes: 'n' },
             [w('terakhir', 42, -0.2), { mouth: 'flat', brow: 0.5, eyes: 'n' }],
             [w('orang', 42, -0.2), { mouth: 'flat', brow: 0.65, eyes: 'n' }]) });

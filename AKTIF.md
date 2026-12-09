@@ -149,6 +149,8 @@ Frame yang "bersih" belum tentu hidup. Yang membuat penonton betah:
 - **Ambience:** room tone di dalam, hujan di luar, jalan saat motor. Satu per shot, level −24..−30 dB.
 - **Foreground:** `K.fgFrame` di 2–3 shot kunci, bukan semua.
 - **Lighting:** bayangan lantai + specular rambut. Jangan halo.
+- **Pose:** `slump`/`lean`/`tilt` untuk emosi; `K.sit` untuk duduk; `ARM.hold`/`ARM.holdUp` untuk memegang
+  benda dengan dua tangan. Pose harus berubah di dalam shot, bukan satu pose sampai cut.
 
 Aturan: kalau frame terlihat seperti foto diam, tambahkan **satu** gerakan kecil — napas, uap, hujan, atau
 rambut. Jangan menambah objek baru hanya untuk "ramai".

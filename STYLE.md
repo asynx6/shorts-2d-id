@@ -63,6 +63,10 @@ struktur `cerita`, penutup `tanya`, music `sad`). Palet malam dan ritme yang leb
   (−24..−30 dB). Satu ambience per shot, jangan menumpuk.
 - **Napas & sway:** `K.man`/`K.stand` bernapas otomatis (2 px) dan kepala bergoyang halus. Foto memakai
   `still: true` supaya tidak ikut bergerak.
+- **Body language:** `slump` 0..1 (condong depan), `lean` −1..1 (miring), `tilt` (kepala), `legs`
+  `'stand'|'sit'|'walk'`. Duduk: `K.sit(x, seatY, s, o)` — pinggul di `seatY`, kaki di `seatY + 440*s`.
+  Tangan: `ARM.hold` (memegang mangkuk/buku di perut), `ARM.holdUp` (memegang HP di dada). Jangan pakai
+  `slump` dan `lean` dengan tanda berlawanan — keduanya saling meniadakan.
 
 ## 2. Format
 - **1080x1920, 30 fps, default 35–50 s** (90–110 kata; sampai 2 menit / 340 kata bila cerita butuh — `NASKAH.md` §3). Jeda awal 0,45 s, outro 1,0 s (ada di `script.json`).
@@ -158,6 +162,7 @@ berkelok · `K.gutTube(y, t)` close-up usus lurus.
 · `K.speedLines(x, y, a)` · `K.shockLines(x, y, r, a)` · `bigText(text, x, y, size, fill, rot, scale)` (mis. "GULP!").
 **Lighting & framing** `K.shadow(x, fy, s, a)` bayangan lantai · `K.rim(x, headY, s, side, a)` specular
 rambut · `K.fgFrame(side, a)` tepi gelap foreground.
+**Pose** `K.sit(x, seatY, s, o)` duduk · `o.slump` / `o.lean` / `o.tilt` · `K.ARM.hold` / `K.ARM.holdUp`.
 
 **Naratif (mode `cerita`)**
 `K.night(t, o)` langit malam + bulan + silhouette atap · `K.jalanMalam(t, o)` jalan + ruko gelap + lampu ·
@@ -227,3 +232,7 @@ sesuai desain.
 - Tulisan tangan masih terlihat seperti font → cek `@font-face` Patrick Hand dan `document.fonts.load`;
   jangan pakai Inter italic sebagai pengganti.
 - Ambience menumpuk sampai suara penuh → satu ambience per shot, level −24..−30 dB.
+- Lengan terlihat putus di siku/bahu → gambar sendi siku (r 23) + bahu (r 18/22); sleeve 56 px, 0,58.
+- Sleeve terlihat puff → perkecil shoulder circle dan lebar sleeve; jangan 70+.
+- Karakter condong tapi terlihat tegak → `slump` dan `lean` berlawanan tanda saling meniadakan.
+- Karakter duduk tapi kakinya menggantung → `K.sit` menaruh pinggul di `seatY`; kaki di `seatY + 440*s`.

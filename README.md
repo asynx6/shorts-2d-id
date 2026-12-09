@@ -134,6 +134,8 @@ Komponen baru: `K.night`, `K.jalanMalam`, `K.kamarMalam`, `K.rumahMalam`, `K.pin
   untuk pergantian babak.
 - **Ambience:** `rain`, `room`, `street`, `hum`, `buzz` di `mix.py`; satu per shot, −24..−30 dB.
 - **Life:** napas 2 px, sway kepala, uap, hujan. Foto memakai `still: true`.
+- **Body language:** `slump` (condong depan), `lean` (miring), `tilt` (kepala), `legs` `'stand'|'sit'|'walk'`,
+  `K.sit(x, seatY, s, o)`, dan `ARM.hold`/`ARM.holdUp` untuk memegang benda dengan dua tangan.
 - **Cover:** `node tools/capture.mjs cover review/cover.jpg 5.5 "JUDUL"` — frame tanpa caption + band judul.
 
 ## Aturan yang tidak boleh dilanggar

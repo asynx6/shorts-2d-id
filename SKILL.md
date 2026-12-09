@@ -94,6 +94,9 @@ bagian 3** — jangan berhenti untuk minta persetujuan "Bangun?"; user minta vid
    - Karakter: `K.stand(x, fy, s, o)` (kaki di `fy` 1780–1840, kedip otomatis) + `K.emo(lt, base, ...steps)`
      supaya **wajahnya berubah di kata kejadian**, bukan satu ekspresi sampai cut. Bungkus `add` dengan
      `K.setNow(t)` (lihat `STYLE.md` §6).
+   - Body language: `slump` 0..1 (condong depan), `lean` −1..1 (miring), `tilt` (kepala), `legs`
+     `'stand'|'sit'|'walk'`, `K.sit(x, seatY, s, o)` untuk duduk, `ARM.hold`/`ARM.holdUp` untuk memegang
+     mangkuk/HP dengan dua tangan. Jangan memberi `slump` dan `lean` dengan tanda berlawanan.
    - Latar: pakai `K.jalan()` / `K.ruko` / `K.trotoar()` bila cerita bisa di luar ruangan — jangan semua shot
      di dalam ruangan. Pilih peran `K.CHAR` yang sesuai, jangan `default` untuk semua.
 6. Di folder project: `node tools/capture.mjs check` (harus **CHECK OK**) → `node tools/capture.mjs cues`

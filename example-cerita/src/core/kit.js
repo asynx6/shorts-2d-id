@@ -253,6 +253,8 @@ export const ARM = {
   point: { e: [240, -90], h: [205, -300] },    // index finger up (pass finger: angle)
   wave: { e: [250, -120], h: [300, -330] },
   hip: { e: [250, 20], h: [150, 110] },
+  hold: { e: [180, 10], h: [70, -70] },       // dua tangan ke depan, memegang mangkuk/buku di perut
+  holdUp: { e: [190, -40], h: [70, -170] },   // dua tangan ke depan, memegang HP di dada
 };
 export const armPose = (a, b, t) => ({ e: [lerp(a.e[0], b.e[0], t), lerp(a.e[1], b.e[1], t)], h: [lerp(a.h[0], b.h[0], t), lerp(a.h[1], b.h[1], t)] });
 /** mouth position in the man's local coords (for things going in / out of the mouth) */
@@ -275,7 +277,9 @@ function arm(side, pose, finger, xr, P) {
     return;
   }
   line([sh, e], P.skin, 50); line([e, h], P.skin, 44);
-  line([sh, [lerp(sh[0], e[0], P.sleeve ?? 0.55), lerp(sh[1], e[1], P.sleeve ?? 0.55)]], P.top, 72);  // sleeve
+  circle(e[0], e[1], 23, P.skin);                                      // sendi siku: menutup celah
+  circle(sh[0], sh[1], P.body === 'f' ? 18 : 22, P.top);               // sendi bahu: kecil, tidak puff
+  line([sh, [lerp(sh[0], e[0], P.sleeve ?? 0.58), lerp(sh[1], e[1], P.sleeve ?? 0.58)]], P.top, 56);  // sleeve
   if (finger != null) { ctx.save(); ctx.translate(h[0], h[1]); ctx.rotate(finger); rr(-11, -86, 22, 80, 11); ctx.fillStyle = P.skin; ctx.fill(); ctx.restore(); }
   ctx.save(); ctx.translate(h[0], h[1]); ctx.rotate(ang); ell(6, 0, 34, 28, P.skin); ell(-2, -sx * 22, 15, 10, P.skin, -0.5 * sx); ctx.restore();
 }
@@ -449,16 +453,59 @@ export function stand(x, fy, s, o = {}) {
   return man({ x, y: fy - 620 * s, s,
     ...(((NOW + x * 0.013) % 3.1) < 0.11 ? { eyes: 'closed' } : {}), ...o });
 }
+/** sit(x, seatY, s, o) = K.man duduk, pinggul di seatY. Kaki depan, shin turun. */
+export function sit(x, seatY, s, o = {}) {
+  return man({ x, y: seatY - 180 * s, s, legs: 'sit',
+    ...(((NOW + x * 0.013) % 3.1) < 0.11 ? { eyes: 'closed' } : {}), ...o });
+}
 export function emo(lt, base, ...steps) {
   const o = { ...base };
   for (const [at, ex] of steps) if (lt >= at) Object.assign(o, ex);
   return o;
 }
+/** legs: 'stand' (default) · 'sit' (thighs out, shins down) · 'walk' (subtle alternating lift).
+ *  X-ray legs stay as before. Semua varian berakhir di kaki y 620 supaya `stand`/`sit` konsisten. */
+function drawLegs(o, P, XR) {
+  if (XR) {
+    for (const x of [-128, 6]) {
+      rr(x, 180, 122, 440, 40); ctx.fillStyle = C.xnavy; ctx.fill(); ctx.lineWidth = 7; ctx.strokeStyle = C.cyan; ctx.stroke();
+      const cx = x + 61; line([[cx, 200], [cx, 380]], C.cyan, 16); circle(cx, 400, 20, C.cyan); line([[cx - 9, 420], [cx - 9, 600]], C.cyan, 8); line([[cx + 9, 420], [cx + 9, 600]], C.cyan, 8);
+    }
+    return;
+  }
+  const kind = o.legs || 'stand';
+  if (kind === 'sit') {
+    // paha keluar, shin turun, kaki di y 622
+    rr(-236, 168, 196, 92, 40); ctx.fillStyle = P.bottom; ctx.fill();
+    rr(40, 168, 196, 92, 40); ctx.fill();
+    rr(-246, 228, 104, 392, 40); ctx.fillStyle = P.bottom; ctx.fill();
+    rr(142, 228, 104, 392, 40); ctx.fill();
+    rr(-246, 228, 34, 392, [0, 0, 0, 26]); ctx.fillStyle = P.bottomShade; ctx.fill();
+    rr(212, 228, 34, 392, [0, 0, 0, 26]); ctx.fillStyle = P.bottomShade; ctx.fill();
+    ell(-194, 622, 76, 28, P.bottomShade); ell(194, 622, 76, 28, P.bottomShade);
+    return;
+  }
+  if (kind === 'walk') {
+    const ph = Math.sin(NOW * 5.2 + (o.x || 0) * 0.01);
+    const lL = Math.max(0, ph) * 16, lR = Math.max(0, -ph) * 16;
+    ctx.save(); ctx.translate(-61, 180 - lL);
+    rr(-61, 0, 122, 440, 40); ctx.fillStyle = P.bottom; ctx.fill(); ctx.restore();
+    ctx.save(); ctx.translate(67, 180 - lR);
+    rr(-61, 0, 122, 440, 40); ctx.fillStyle = P.bottom; ctx.fill();
+    rr(-28, 0, 40, 440, [0, 0, 0, 30]); ctx.fillStyle = P.bottomShade; ctx.fill(); ctx.restore();
+    return;
+  }
+  // stand (default): sama persis dengan rig lama
+  rr(-128, 180, 122, 440, 40); ctx.fillStyle = P.bottom; ctx.fill(); rr(6, 180, 122, 440, 40); ctx.fill();
+  rr(6, 180, 40, 440, [0, 0, 0, 30]); ctx.fillStyle = P.bottomShade; ctx.fill();
+}
 /**
  * The hero. o = { x, y, s, look (preset name | overrides), arm (pose), armL, finger (rad or null),
  *   eyes ('n'|'wide'|'closed'), mouth ('smile'|'smirk'|'chew'|'o'|'flat'|'grin'), chew, brow, smirk, frown,
  *   look (-1..1), xray (whole body becomes x-ray, head stays normal), pulse (stomach swell 0..1),
+ *   slump (0..1, condong depan), lean (-1..1, miring), legs ('stand'|'sit'|'walk'), tilt (rad, kepala),
  *   holding: drawFn(x, y) drawn at the right hand, inside: [x, y, rot] a gum drawn inside the body }
+ *   Arm pose tambahan: ARM.hold (dua tangan di perut) · ARM.holdUp (dua tangan di dada).
  */
 export function man(o) {
   const s = o.s || 1, XR = !!o.xray;
@@ -467,28 +514,25 @@ export function man(o) {
   const P = typeof o.look === 'string' ? { ...CHAR.default, ...(CHAR[o.look] || {}) } : { ...CHAR.default, ...(o.look || {}) };
   const sw = (P.body === 'f' ? 136 : 164);
   o.P = P; o._sw = sw;
-  // lighting pass: bayangan lantai + rim hangat, digambar SEBELUM karakter (jadi di belakangnya)
+  const rot = (o.slump || 0) * 0.30 + (o.lean || 0) * 0.14;
+  // lighting pass: bayangan lantai + rim hangat, digambar SEBELUM karakter (jadi di belakangnya).
+  // Posisi kepala ikut rotasi tubuh, supaya rim tidak tertinggal saat karakter condong.
   if (o.light) {
     const L = typeof o.light === 'object' ? o.light : {};
     shadow(o.x, o.y + 620 * s, s, L.shadow == null ? 0.3 : L.shadow);
-    rim(o.x, o.y - 350 * s, s, L.side == null ? 1 : L.side, L.rim == null ? 0.42 : L.rim);
+    const hx = o.x + Math.sin(rot) * 530 * s;
+    const hy = o.y + (180 - Math.cos(rot) * 530) * s;
+    rim(hx, hy, s, L.side == null ? 1 : L.side, L.rim == null ? 0.42 : L.rim);
   }
   // napas: gerak vertikal 2 px, cukup untuk membuat frame terasa hidup
   const br = (o.still || o.breath === false) ? 0 : Math.sin(NOW * 2.1 + o.x * 0.01) * 2.2;
   ctx.save(); ctx.translate(o.x, o.y + br); ctx.scale(s, s);
-  if (XR) {
-    for (const x of [-128, 6]) {
-      rr(x, 180, 122, 440, 40); ctx.fillStyle = C.xnavy; ctx.fill(); ctx.lineWidth = 7; ctx.strokeStyle = C.cyan; ctx.stroke();
-      const cx = x + 61; line([[cx, 200], [cx, 380]], C.cyan, 16); circle(cx, 400, 20, C.cyan); line([[cx - 9, 420], [cx - 9, 600]], C.cyan, 8); line([[cx + 9, 420], [cx + 9, 600]], C.cyan, 8);
-    }
-    rr(-36, -250, 72, 60, 20); ctx.fillStyle = C.xnavy; ctx.fill();
-    for (let y = -246; y < -200; y += 22) { rr(-13, y, 26, 16, 6); ctx.fillStyle = C.cyan; ctx.fill(); }
-  } else {
-    rr(-128, 180, 122, 440, 40); ctx.fillStyle = P.bottom; ctx.fill(); rr(6, 180, 122, 440, 40); ctx.fill();
-    rr(6, 180, 40, 440, [0, 0, 0, 30]); ctx.fillStyle = P.bottomShade; ctx.fill();
-    rr(-36, -250, 72, 60, 20); ctx.fillStyle = P.skin; ctx.fill();
-  }
-  arm(-1, o.armL || ARM.down, null, XR, P);
+  drawLegs(o, P, XR);
+  // rotasi tubuh bagian atas di sekitar pinggul: slump (condong depan) + lean (miring)
+  ctx.save();
+  if (rot) { ctx.translate(0, 180); ctx.rotate(rot); ctx.translate(0, -180 + (o.slump || 0) * 10); }
+  rr(-36, -250, 72, 60, 20); ctx.fillStyle = XR ? C.xnavy : P.skin; ctx.fill();
+  if (XR) for (let y = -246; y < -200; y += 22) { rr(-13, y, 26, 16, 6); ctx.fillStyle = C.cyan; ctx.fill(); }
   if (XR) skeletonTorso(o.pulse || 0, sw);
   else {
     torsoPath(sw); ctx.fillStyle = P.top; ctx.fill();
@@ -498,10 +542,13 @@ export function man(o) {
   }
   head(o);
   accHead(P.acc, P);
+  // kedua lengan digambar setelah torso + kepala: simetris, dan tangan yang terangkat ada di depan
+  arm(-1, o.armL || ARM.down, null, XR, P);
   const ra = o.arm || ARM.down;
   arm(1, ra, o.finger ?? null, XR, P);
   if (o.holding) o.holding(ra.h[0] - 34, ra.h[1] - 14);
   if (o.inside) gum(o.inside[0], o.inside[1], 0.5, o.inside[2] || 0);
+  ctx.restore();
   ctx.restore();
 }
 // ═════════════════════════ PHONE + CHAT ═════════════════════════
