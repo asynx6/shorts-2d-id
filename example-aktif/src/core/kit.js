@@ -278,8 +278,8 @@ function arm(side, pose, finger, xr, P) {
   }
   line([sh, e], P.skin, 50); line([e, h], P.skin, 44);
   circle(e[0], e[1], 23, P.skin);                                      // sendi siku: menutup celah
-  circle(sh[0], sh[1], P.body === 'f' ? 24 : 30, P.top);               // sendi bahu: lebih kecil untuk perempuan
-  line([sh, [lerp(sh[0], e[0], P.sleeve ?? 0.62), lerp(sh[1], e[1], P.sleeve ?? 0.62)]], P.top, 64);  // sleeve
+  circle(sh[0], sh[1], P.body === 'f' ? 18 : 22, P.top);               // sendi bahu: kecil, tidak puff
+  line([sh, [lerp(sh[0], e[0], P.sleeve ?? 0.58), lerp(sh[1], e[1], P.sleeve ?? 0.58)]], P.top, 56);  // sleeve
   if (finger != null) { ctx.save(); ctx.translate(h[0], h[1]); ctx.rotate(finger); rr(-11, -86, 22, 80, 11); ctx.fillStyle = P.skin; ctx.fill(); ctx.restore(); }
   ctx.save(); ctx.translate(h[0], h[1]); ctx.rotate(ang); ell(6, 0, 34, 28, P.skin); ell(-2, -sx * 22, 15, 10, P.skin, -0.5 * sx); ctx.restore();
 }
@@ -309,7 +309,8 @@ function head(o) {
   const P = o.P || CHAR.default, HS = P.hairStyle || 'short';
   ctx.save(); ctx.translate(0, -350);
   const sway = o.still ? 0 : Math.sin(NOW * 1.1 + (o.x || 0) * 0.01) * 0.006;
-  ctx.rotate((o.tilt || 0) + sway);
+  o._tilt = (o.tilt || 0) + sway;
+  ctx.rotate(o._tilt);
   if (HS === 'long') { // hair mass behind the neck, down past the shoulders
     ctx.beginPath(); ctx.moveTo(-112, -60); ctx.quadraticCurveTo(-150, 40, -128, 150);
     ctx.quadraticCurveTo(-60, 186, 0, 178); ctx.quadraticCurveTo(60, 186, 128, 150);
@@ -446,6 +447,26 @@ export function rim(x, headY, s = 1, side = 1, a = 0.42) {
   ctx.beginPath(); ctx.arc(x + side * 4 * s, headY, 104 * s, a0, a1); ctx.stroke();
   ctx.restore();
 }
+/** air mata yang menempel di mata: posisi dihitung dari rotasi tubuh + tilt kepala.
+ *  Pakai: const raka = K.stand(...); K.tears(raka, lt, 1); */
+export function tears(o, t = NOW, a = 1) {
+  if (!o) return;
+  const s = o.s || 1, rot = o._rot || 0, tilt = o._tilt || 0, ang = rot + tilt;
+  const hx = o.x + Math.sin(rot) * 530 * s;
+  const hy = o.y + (180 - Math.cos(rot) * 530) * s;
+  for (const side of [-1, 1]) {
+    const ox = side * 40, oy = 20;                       // kelopak bawah mata (mata di ±40, 6)
+    const ex = hx + (ox * Math.cos(ang) - oy * Math.sin(ang)) * s;
+    const ey = hy + (ox * Math.sin(ang) + oy * Math.cos(ang)) * s;
+    for (let i = 0; i < 2; i++) {
+      const k = (t * 0.5 + i * 0.45 + (side > 0 ? 0.18 : 0)) % 1;
+      ctx.save(); ctx.globalAlpha = a * (1 - k) * 0.9;
+      ell(ex + Math.sin(k * 6 + side) * 3 * s, ey + k * 95 * s, 5 * s, 9 * s, '#BFE3F2');
+      ctx.restore();
+    }
+  }
+}
+
 /** stand(x, fy, s, o) = K.man with the FEET on fy (not the chest origin). fy 1780-1840 keeps the
  *  face above the caption band; eyes blink on a ~3 s cycle with a phase per x, so the face is alive.
  *  emo(lt, base, ...steps) = expression that reacts: emo(lt, { mouth: 'smile' }, [w('tidak'), { mouth: 'flat', brow: 0.6 }]) */
@@ -515,6 +536,7 @@ export function man(o) {
   const sw = (P.body === 'f' ? 136 : 164);
   o.P = P; o._sw = sw;
   const rot = (o.slump || 0) * 0.30 + (o.lean || 0) * 0.14;
+  o._rot = rot;
   // lighting pass: bayangan lantai + rim hangat, digambar SEBELUM karakter (jadi di belakangnya).
   // Posisi kepala ikut rotasi tubuh, supaya rim tidak tertinggal saat karakter condong.
   if (o.light) {
@@ -550,6 +572,7 @@ export function man(o) {
   if (o.inside) gum(o.inside[0], o.inside[1], 0.5, o.inside[2] || 0);
   ctx.restore();
   ctx.restore();
+  return o;   // dipakai K.tears(o): posisi mata ikut rotasi tubuh + tilt kepala
 }
 // ═════════════════════════ PHONE + CHAT ═════════════════════════
 // A real phone on screen, not a grey rectangle. Everything a viewer checks without thinking is drawn:

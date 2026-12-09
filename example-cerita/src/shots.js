@@ -44,14 +44,6 @@ function tangan(x, y, s, rot = 0) {
   ell(-68, -34, 32, 58, C.skin, -0.4);                                       // jempol
   ctx.restore();
 }
-function tears(x, y, t, a = 1) {
-  for (let i = 0; i < 3; i++) {
-    const k = (t * 0.55 + i * 0.34) % 1;
-    ctx.save(); ctx.globalAlpha = a * (1 - k) * 0.9;
-    ell(x + (i - 1) * 12, y + k * 110, 6, 11, '#BFE3F2');
-    ctx.restore();
-  }
-}
 function waves(x, y, t, a = 1) {
   ctx.save(); ctx.strokeStyle = C.lamp; ctx.lineWidth = 7;
   for (let i = 0; i < 3; i++) {
@@ -440,10 +432,10 @@ export function buildShots() {
       draw(lt) {
         fillAll('#0A111C');
         ctx.save(); ctx.globalAlpha = 0.12; ctx.fillStyle = C.lamp; ctx.fillRect(-300, -300, 900, H + 600); ctx.restore();
-        K.stand(480, 2200, 1.7, { look: 'nenek', light: { side: -1, rim: 0.45 }, tilt: -0.07, slump: 0.38, lean: -0.12,
+        const bu = K.stand(480, 2200, 1.7, { look: 'nenek', light: { side: -1, rim: 0.45 }, tilt: -0.07, slump: 0.38, lean: -0.12,
           ...K.emo(lt, { mouth: 'flat', brow: 0.8, eyes: 'closed' }, [w('menangis', 28, -0.25), { mouth: 'o', brow: 0.9 }]) });
         K.fgFrame(-1, 0.9);
-        tears(420, 620, lt, 1); tears(548, 620, lt, 1);
+        K.tears(bu, lt, 1);
         const p = eio(seg(lt, w('hape', 29, -0.25), w('hape', 29, 0.4)));
         if (p > 0) K.phone(lerp(790, 650, p), lerp(1200, 1080, p), 0.32, { screen: '#0A1220' });
       } });
@@ -530,11 +522,11 @@ export function buildShots() {
         const m = eo(seg(lt, w('pergi', 35, -0.35), w('pergi', 35, 0.3)));
         if (m > 0) { ctx.save(); ctx.globalAlpha = 0.16 * m; K.man({ x: 810, y: 1280, s: 0.9, look: 'ibu', mouth: 'smile' }); ctx.restore(); }
         K.stand(190, 1840, 1.0, { look: 'nenek', mouth: 'flat', brow: 0.7, arm: K.ARM.point, light: { side: -1, rim: 0.2 } });
-        K.stand(560, 2200, 1.6, { look: 'ojol', light: { side: 1, rim: 0.3 }, tilt: 0.05, slump: 0.55,
+        const raka = K.stand(560, 2200, 1.6, { look: 'ojol', light: { side: 1, rim: 0.3 }, tilt: 0.05, slump: 0.55,
           ...K.emo(lt, { mouth: 'flat', brow: 0.5, eyes: 'n' },
             [w('sadar', 34, -0.2), { mouth: 'flat', brow: 0.85, eyes: 'closed' }],
             [w('pergi', 35, -0.2), { mouth: 'flat', brow: 0.95, eyes: 'closed' }]) });
-        tears(500, 680, lt, 1); tears(620, 680, lt, 1);
+        K.tears(raka, lt, 1);
       } });
     cue(st, 'whoosh'); cue(st + w('sadar', 34), 'tock'); cue(st + w('pergi', 35), 'sparkle', { dur: 0.8 }); cue(st, 'room', { dur: 4.6 }); }
 

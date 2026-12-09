@@ -236,3 +236,6 @@ sesuai desain.
 - Sleeve terlihat puff → perkecil shoulder circle dan lebar sleeve; jangan 70+.
 - Karakter condong tapi terlihat tegak → `slump` dan `lean` berlawanan tanda saling meniadakan.
 - Karakter duduk tapi kakinya menggantung → `K.sit` menaruh pinggul di `seatY`; kaki di `seatY + 440*s`.
+- Air mata melayang di pipi/hidung → jangan koordinat manual. `const c = K.stand(...); K.tears(c, lt, 1)`
+  menghitung posisi kelopak dari rotasi tubuh + tilt kepala.
+- Caption pecah > 4 kata → pecah chunk `caps` dengan `|`; jangan biarkan satu chunk membungkus 2 baris.

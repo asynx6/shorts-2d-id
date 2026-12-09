@@ -40,6 +40,7 @@ example-cerita/                 template mode cerita: Order Masuk Jam Dua Malam,
 example-cerita/fonts/PatrickHand-Regular.ttf   font tulisan tangan (OFL)
 example/                        contoh minimal upstream (30 s, tanpa narasi)
 scripts/voice_id.py             narasi multi-bahasa + timing kata (edge-tts) — INI yang dipakai
+tools/verify.mjs                pass QA otomatis: naskah, data, audio, video, frame, shot, font, cover
 scripts/voice.py                narasi Inggris (Kokoro)
 scripts/words.py                timing kata via Whisper (Inggris saja, tidak dipakai untuk ID)
 scripts/estimate.py             timing perkiraan kalau belum ada voice
@@ -82,6 +83,7 @@ $S/scripts/py tools/mix.py .                           # data/mix.wav
 QS='&res=0.8&aa=0&shadow=1024' node tools/capture.mjs frames review/a "2,6,10,..."  # QA
 node tools/capture.mjs cover review/cover.jpg 5.5 "JUDUL VIDEO"   # thumbnail
 QS='&res=0.8&aa=0&shadow=1024' FPS=30 node tools/capture.mjs video renders/out.mp4
+node tools/verify.mjs                                             # QA otomatis: harus PASS
 ```
 
 Durasi 2D: ±0,2 detik/frame. 1.500 frame (50 detik) ≈ 5 menit render di VPS tanpa GPU.

@@ -105,6 +105,10 @@ bagian 3** — jangan berhenti untuk minta persetujuan "Bangun?"; user minta vid
    judul. Ambil detik yang memuat hook (nama/benda), bukan frame kosong.
 
 ## 4. QA: jangan pernah kirim frame yang belum dilihat
+
+**Langkah 0 — otomatis:** `node tools/verify.mjs` harus **PASS** (naskah, data, audio, video, frame, shot,
+font, cover). Ini menangkap hal kecil yang tidak terlihat saat kita sudah lelah melihat frame sendiri.
+Panduan lengkap: `VERIFY.md`.
 `node tools/capture.mjs frames review/a "2,6,10,..."` minimal 20 titik (satu per shot untuk video panjang),
 lalu lihat tiap frame. Untuk tiap frame tanya:
 - **Frame di detik 0, 1, dan 2 berisi sesuatu yang konkret?** Angka, nama, atau benda besar harus sudah
@@ -127,6 +131,9 @@ lalu lihat tiap frame. Untuk tiap frame tanya:
 - **Lighting:** ada bayangan lantai? Rim tidak berbentuk halo/band? Karakter tidak terasa "ditempel" di latar?
 - **Tulisan tangan:** memakai Patrick Hand (bukan Inter italic)? Kebaca di layar HP?
 - **Ambience:** ada room tone/hujan/jalan di shot yang seharusnya? Tidak menumpuk sampai suara penuh?
+- **Mata & air mata:** air mata menempel di kelopak dan jatuh di pipi, bukan di hidung/pipi acak. Pakai
+  `const c = K.stand(...); K.tears(c, lt, 1)` — jangan koordinat manual.
+- **Tangan:** tersambung ke lengan (sendi siku/bahu), tidak mengambang di samping buku.
 Perbaiki → render ulang frame → cek lagi. Sebut ke user apa yang ditemukan dan diperbaiki.
 
 ## 5. Kirim
